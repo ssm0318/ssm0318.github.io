@@ -1,0 +1,158 @@
+---
+import Base from "../layouts/Base.astro";
+import PublicationList from "../components/PublicationList.astro";
+import TalksSection from "../components/TalksSection.astro";
+import publications from "../data/publications.json";
+import site from "../data/site.json";
+import talks from "../data/talks.json";
+---
+
+<Base title="JaeWon Kim">
+  <main class="site-shell academic-shell">
+    <section class="about-layout" id="about">
+      <aside class="profile-panel" aria-label="Profile">
+        <img src="/assets/img/prof_pic.jpg" alt="JaeWon Kim" />
+        <div class="profile-actions" aria-label="Contact links">
+          <span class="profile-button-wrap" data-copy-email-wrap>
+            <button class="profile-button" type="button" data-copy-email={site.emailAddress} aria-label="Copy email address" title="Email">
+              <svg class="profile-button-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16v12H4z" />
+                <path d="m4 7 8 6 8-6" />
+              </svg>
+              <span data-button-label>Email</span>
+            </button>
+            <span class="email-copy-feedback" data-copy-status role="status" aria-live="polite"></span>
+          </span>
+          <a class="profile-button" href={site.scholar} target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
+            <svg class="profile-button-icon profile-button-icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 1.5 9 12 15l8-4.57v6.02h1.5V9L12 3Zm0 13.7L5.5 13v3.2C7 17.7 9.45 18.5 12 18.5s5-.8 6.5-2.3V13L12 16.7Z" />
+            </svg>
+            <span>Google Scholar</span>
+          </a>
+          <a class="profile-button" href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg class="profile-button-icon profile-button-icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 .5a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58v-2.04c-3.34.72-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.93.43.38.82 1.12.82 2.26v3.35c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a class="profile-button profile-button-primary" href={site.cv} target="_blank" rel="noopener noreferrer" aria-label="CV" title="CV">
+            <span class="profile-button-text">CV</span>
+          </a>
+        </div>
+      </aside>
+
+      <article class="about-copy">
+        <header class="about-header">
+          <h1>{site.name}</h1>
+          <p>{site.title}</p>
+        </header>
+
+        <p class="about-tags">
+          <a href="/">#HCI</a>, <a href="/">#social computing</a>, <a href="/">#social media</a>, <a href="/">#youth</a>, <a href="/">#usable privacy</a>, <a href="/">#design</a>
+        </p>
+
+        <p class="about-lede">
+          Hi! I'm JaeWon, a PhD candidate at the University of Washington Information School working in <strong>human-computer interaction (HCI)</strong> and <strong>social computing</strong>; I expect to graduate in May 2027. I design and build social media that supports young people's friendships, asking not how platforms can do less harm, but what they would look like if they actively helped teens connect. Most recently, I created <a href={site.youtube}>WhoamI Today (WIT)</a>, a social media platform I deployed with 99 teens across Korea and the US in 2025 and redeployed in 2026 with an iterated design.{" "}
+          <button class="inline-disclosure-toggle about-research-toggle" type="button" aria-expanded="false" aria-controls="about-research-details">
+            <svg class="inline-disclosure-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m4 6 4 4 4-4" />
+            </svg>
+            Why create a new platform?
+          </button>
+        </p>
+
+        <div id="about-research-details" class="about-research-details" hidden>
+          <p><strong>Because individual behavior change only works when platform <em>norms</em> make it possible.</strong></p>
+          <p>
+            That premise guides my dissertation: while most youth social media research and policy focuses on preventing harm, I ask how platform design could actively support young people's friendships. The work builds on one finding: <a href="/assets/pdf/arxiv-socialnorms_paper.pdf">teens do what seems normal on a platform, not what they individually want</a>, so design has to change a platform's norms rather than leave the burden of change to each user.
+          </p>
+          <p>
+            Norms also limit what teens can imagine. Asked to imagine better social media, they mostly tweak Instagram so it harms them less. So my studies take existing apps off the table and <a href="/assets/pdf/dis26-dc_paper.pdf">let youth envision hopeful alternatives</a>: thinking in metaphor, deciding together what "better" social media should mean, and watching their designs play out at scale and over time among LLM agents modeled on themselves and people they know.
+          </p>
+          <p>
+            These studies build toward <a href="/assets/pdf/idc26-dc_paper.pdf">a design framework for friendship-supportive social media</a>: what a platform must provide for the friendships young people seek.
+          </p>
+        </div>
+
+        <p>
+          Because interpersonal dynamics online are entangled with so much else, my work also spans usable privacy, <a href="/assets/pdf/soups25-trust_paper.pdf">trust-enabled privacy (SOUPS '25)</a> and designs that reduce <a href="/assets/pdf/cscw25-fear_paper.pdf">teens' dysfunctional privacy fears (CSCW '25)</a>, as well as spatial and embodied interaction.
+        </p>
+
+        <p class="about-section-label">Beyond research</p>
+        <ul class="about-compact-list">
+          <li><strong><a href="https://positech.github.io/">Positech</a>:</strong> a community I founded, where researchers navigate hard social computing problems, and day-to-day research life, through community and care.</li>
+          <li>Outside of research, you can find me <a href="/fun/">singing</a>, daydreaming, and slowly running, biking, and swimming toward a someday triathlon.</li>
+        </ul>
+      </article>
+    </section>
+
+    <TalksSection talks={talks} />
+    <PublicationList publications={publications} />
+
+    <script>
+      const toggle = document.querySelector(".about-research-toggle");
+      const details = document.getElementById("about-research-details");
+      const emailButton = document.querySelector("[data-copy-email]");
+      const emailButtonWrap = document.querySelector("[data-copy-email-wrap]");
+      const copyStatus = document.querySelector("[data-copy-status]");
+      let copyStatusTimeout;
+
+      const copyText = async (text) => {
+        if (navigator.clipboard?.writeText && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {
+            // Fall back for browsers or contexts that block navigator.clipboard.
+          }
+        }
+
+        const fallback = document.createElement("textarea");
+        fallback.value = text;
+        fallback.setAttribute("readonly", "");
+        fallback.style.position = "fixed";
+        fallback.style.opacity = "0";
+        document.body.appendChild(fallback);
+        fallback.focus();
+        fallback.select();
+        fallback.setSelectionRange(0, fallback.value.length);
+
+        let copiedFromEvent = false;
+        const handleCopy = (event) => {
+          if (!event.clipboardData) return;
+          event.clipboardData.setData("text/plain", text);
+          event.preventDefault();
+          copiedFromEvent = true;
+        };
+
+        document.addEventListener("copy", handleCopy);
+        const copied = document.execCommand("copy");
+        document.removeEventListener("copy", handleCopy);
+        fallback.remove();
+        return copied || copiedFromEvent;
+      };
+
+      toggle?.addEventListener("click", () => {
+        if (!details) return;
+        const open = details.hidden;
+        details.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+
+      emailButton?.addEventListener("click", async () => {
+        const email = emailButton.dataset.copyEmail;
+        if (!email) return;
+
+        await copyText(email);
+
+        if (copyStatusTimeout) window.clearTimeout(copyStatusTimeout);
+        emailButtonWrap?.classList.add("is-copied");
+        if (copyStatus) copyStatus.textContent = "Copied!";
+        copyStatusTimeout = window.setTimeout(() => {
+          emailButtonWrap?.classList.remove("is-copied");
+          if (copyStatus) copyStatus.textContent = "";
+        }, 1800);
+      });
+    </script>
+  </main>
+</Base>

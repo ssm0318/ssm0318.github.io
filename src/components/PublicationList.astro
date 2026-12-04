@@ -1,0 +1,115 @@
+---
+import PublicationCard from "./PublicationCard.astro";
+
+const { publications } = Astro.props;
+const years = [...new Set(publications.map((publication) => publication.year))];
+---
+
+<section class="section publication-section" id="publications" aria-labelledby="publications-title">
+  <div class="section-heading publication-heading">
+    <h2 id="publications-title">Publications</h2>
+    <div class="publication-filter" aria-label="Publication filter">
+      <button class="filter-checkbox" type="button" data-full-paper-filter aria-pressed="false">
+        <span class="filter-checkbox-mark" aria-hidden="true"></span>
+        <span>Peer-reviewed, full papers only</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="publication-years">
+    {
+      years.map((year, yearIndex) => {
+        const yearPublications = publications.filter((publication) => publication.year === year);
+        const isLastYear = yearIndex === years.length - 1;
+
+        return (
+          <div class="publication-year-group" data-year={year}>
+            <div class="publication-year">{year}</div>
+            <div class="publication-stack">
+              {
+                yearPublications.map((publication, publicationIndex) => (
+                  <PublicationCard
+                    publication={publication}
+                    isTerminal={isLastYear && publicationIndex === yearPublications.length - 1}
+                  />
+                ))
+              }
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</section>
+
+<script>
+  const publicationSection = document.querySelector(".publication-section");
+  const fullPaperButton = publicationSection?.querySelector("[data-full-paper-filter]");
+  const detailButtons = publicationSection?.querySelectorAll(".publication-detail-toggle") || [];
+  const cards = publicationSection?.querySelectorAll(".publication-card") || [];
+  const yearGroups = publicationSection?.querySelectorAll(".publication-year-group") || [];
+  let fullPapersOnly = false;
+
+  const updateTerminalPublication = () => {
+    cards.forEach((card) => card.classList.remove("is-terminal-publication"));
+
+    const visibleCards = Array.from(cards).filter((card) => {
+      const group = card.closest(".publication-year-group");
+      return !card.hidden && !group?.hidden;
+    });
+
+    visibleCards.at(-1)?.classList.add("is-terminal-publication");
+  };
+
+  const closePublicationDetails = (card) => {
+    card.querySelectorAll(".publication-detail").forEach((panel) => {
+      panel.hidden = true;
+    });
+
+    card.querySelectorAll(".publication-detail-toggle").forEach((button) => {
+      button.setAttribute("aria-expanded", "false");
+    });
+  };
+
+  const applyPublicationFilters = () => {
+    fullPaperButton?.classList.toggle("is-active", fullPapersOnly);
+    fullPaperButton?.setAttribute("aria-pressed", String(fullPapersOnly));
+
+    cards.forEach((card) => {
+      const visibleByPaperType = !fullPapersOnly || card.dataset.fullPaper === "true";
+      const visible = visibleByPaperType;
+      card.toggleAttribute("hidden", !visible);
+      if (!visible) closePublicationDetails(card);
+    });
+
+    yearGroups.forEach((group) => {
+      const visibleCards = group.querySelectorAll(".publication-card:not([hidden])");
+      group.toggleAttribute("hidden", visibleCards.length === 0);
+    });
+
+    updateTerminalPublication();
+  };
+
+  fullPaperButton?.addEventListener("click", () => {
+    fullPapersOnly = !fullPapersOnly;
+    applyPublicationFilters();
+  });
+
+  detailButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".publication-card");
+      const panel = card?.querySelector(`[data-detail="${button.dataset.panel}"]`);
+      if (!card || !panel) return;
+
+      const shouldOpen = panel.hidden;
+      closePublicationDetails(card);
+
+      if (shouldOpen) {
+        panel.hidden = false;
+        button.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  applyPublicationFilters();
+</script>

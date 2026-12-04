@@ -1,0 +1,86 @@
+---
+import "../styles/site.css";
+import site from "../data/site.json";
+import SiteHeader from "../components/SiteHeader.astro";
+
+const {
+  title = "JaeWon Kim",
+  description = "JaeWon Kim is a PhD candidate at the University of Washington iSchool working in HCI and social computing.",
+  analytics = true,
+  activeNav = "",
+} = Astro.props;
+
+const googleAnalyticsId = site.googleAnalyticsId;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {analytics && googleAnalyticsId && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}></script>
+        <script is:inline define:vars={{ googleAnalyticsId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", googleAnalyticsId);
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <SiteHeader activeNav={activeNav} />
+    <slot />
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-shell site-footer-inner">
+        <p>
+          © Copyright {year} JaeWon Kim. Powered by <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a>. Hosted by <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>.
+        </p>
+      </div>
+    </footer>
+    <script>
+      const shouldOpenInNewTab = (anchor) => {
+        if (anchor.hasAttribute("data-same-tab")) return false;
+
+        const href = anchor.getAttribute("href");
+        if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) {
+          return false;
+        }
+
+        const url = new URL(anchor.href, window.location.href);
+        return url.origin !== window.location.origin || url.pathname.startsWith("/assets/pdf/");
+      };
+
+      document.querySelectorAll("a[href]").forEach((anchor) => {
+        if (!shouldOpenInNewTab(anchor)) return;
+        anchor.setAttribute("target", "_blank");
+        anchor.setAttribute("rel", "noopener noreferrer");
+      });
+
+      document.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+          return;
+        }
+
+        if (event instanceof MouseEvent && event.button > 0) {
+          return;
+        }
+
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        const anchor = target.closest("a[href]");
+        if (!(anchor instanceof HTMLAnchorElement) || !shouldOpenInNewTab(anchor)) return;
+
+        event.preventDefault();
+        window.open(anchor.href, "_blank", "noopener,noreferrer");
+      }, true);
+    </script>
+  </body>
+</html>

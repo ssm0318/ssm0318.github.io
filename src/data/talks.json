@@ -1,0 +1,60 @@
+[
+  {
+    "date": "Apr 2026",
+    "kind": "Invited talk",
+    "title": "Design Matters: Lessons from Field Deployment of Evidence-Based Social Media for Youth Friendship Building",
+    "displayHost": "USC Annenberg School of Communication",
+    "host": "Media As SocioTechnical Systems (MASTS), USC Annenberg School for Communication & Journalism",
+    "hostPerson": "Prof. Angel Hsing-Chi Hwang",
+    "location": "CA, USA",
+    "abstract": "Social media has become a lightning rod for public anxiety about youth well-being, blamed for loneliness, distraction, and eroding self-worth. Yet this framing obscures a more actionable question: how do specific design choices shape social media experiences? This talk presents lessons from a four-week crossover field deployment of WhoamI Today (WIT), a social media platform built around evidence-based principles for supporting friendship-building among youth. Ninety-nine participants aged 15-24 across the United States and South Korea alternated between a control version resembling Instagram and an experimental version with features such as daily prompts and targeted question-sending. Participants on the experimental version shared that their motivation for sharing shifted from external validation toward self-expression and curiosity about others. These findings demonstrate that design matters: social media's effects on youth friendships are contingent on platform design choices, not inherent to the technology."
+  },
+  {
+    "date": "Spring 2026",
+    "kind": "Guest lecture",
+    "title": "Is Social Media Doomed? Lessons from Field Deployment of Evidence-Based Social Media for Youth Friendship Building",
+    "host": "INFO 498: Special Topics in Informatics (Child-Computer Interaction)",
+    "hostPerson": "Dr. Rotem Landesman",
+    "location": "University of Washington"
+  },
+  {
+    "date": "Aug 2025",
+    "kind": "Lightning talk",
+    "title": "Privacy You Can Feel: Youth Visions of Embodied, Playful Boundaries Online",
+    "displayHost": "SOUPS Lightning Talk",
+    "host": "USENIX Symposium on Usable Privacy and Security (SOUPS)",
+    "location": "Seattle, WA, USA"
+  },
+  {
+    "date": "May 2025",
+    "kind": "Guest lecture",
+    "title": "Hopeful by Design: Design Thinking in the Everyday Life of a PhD",
+    "host": "INSC 573: Design Inquiry and Methods in Information Science",
+    "hostPerson": "Prof. Nassim Parvin",
+    "location": "University of Washington"
+  },
+  {
+    "date": "May 2025",
+    "kind": "Invited talk",
+    "title": "Rethinking Social Media for Youth: From Fear-Based Narrative to Relational Design",
+    "displayHost": "Stanford HCI Lunch",
+    "host": "Stanford University HCI Lunch",
+    "location": "Palo Alto, CA, USA"
+  },
+  {
+    "date": "May 2025",
+    "kind": "Invited talk",
+    "title": "Social Media Isn't Just Instagram: Envisioning Relationship-Centered Platform for Youth",
+    "displayHost": "Japan Ministry of Finance",
+    "host": "The Ministry of Finance, Japan, and the Canon Institute for Global Studies",
+    "hostPerson": "Prof. Tatsuyoshi Saijo",
+    "location": "Tokyo, Japan"
+  },
+  {
+    "date": "Jan 2024",
+    "kind": "Invited talk",
+    "title": "Addressing Problematic Social Media Use Through Social Media Design Literacy",
+    "displayHost": "Korea Foundation for the Advancement of Science and Creativity",
+    "host": "Korea Foundation for the Advancement of Science and Creativity"
+  }
+]

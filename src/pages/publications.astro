@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import PublicationList from "../components/PublicationList.astro";
+import publications from "../data/publications.json";
+---
+
+<Base title="Publications · JaeWon Kim" activeNav="publications">
+  <main class="site-shell academic-shell">
+    <PublicationList publications={publications} />
+  </main>
+</Base>

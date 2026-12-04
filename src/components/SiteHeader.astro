@@ -1,0 +1,14 @@
+---
+const { activeNav = "" } = Astro.props;
+---
+
+<header class="topbar">
+  <div class="site-shell topbar-inner">
+    <a class="wordmark" href="/">JaeWon Kim</a>
+    <nav class="site-navigation" aria-label="Primary">
+      <a href="/publications/" target="_blank" rel="noopener noreferrer" aria-current={activeNav === "publications" ? "page" : undefined}>Publications</a>
+      <a href="/tools/" target="_blank" rel="noopener noreferrer" aria-current={activeNav === "tools" ? "page" : undefined}>Tools</a>
+      <a href="/fun/" aria-label="Singing" title="Singing">♪♫♪</a>
+    </nav>
+  </div>
+</header>

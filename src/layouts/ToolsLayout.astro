@@ -1,0 +1,45 @@
+---
+import Base from "./Base.astro";
+import {
+  buildTools,
+} from "../lib/latex-tools/registry.mjs";
+import "../styles/tools.css";
+
+const {
+  activeTool,
+  title,
+  description = "Browser-based utilities for preparing manuscripts and documents.",
+} = Astro.props;
+
+const tools = buildTools();
+---
+
+<Base title={`${title} · JaeWon Kim`} description={description} analytics={true} activeNav="tools">
+  <main class="tools-page">
+    <div class="tools-shell site-shell">
+      <header class="tools-title">
+        <h1>Tools</h1>
+      </header>
+
+      <nav class="tools-tabs" role="navigation" aria-label="Tools">
+        <ul>
+          {tools.map((tool) => (
+            <li>
+              <a
+                href={tool.href}
+                aria-current={tool.id === activeTool ? "page" : undefined}
+                data-same-tab={tool.sameTab ? "" : undefined}
+              >
+                {tool.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="tools-workspace">
+        <slot />
+      </div>
+    </div>
+  </main>
+</Base>

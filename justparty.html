@@ -1,0 +1,948 @@
+---
+layout: none
+permalink: /justparty/
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>그냥 파티 안내</title>
+    <meta name="description" content="6월 19일 금요일 강남파티룸 조이어스에서 열리는 그냥 파티 안내 카드뉴스입니다." />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-92J2RCJ43E"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-92J2RCJ43E");
+    </script>
+    <script>
+      if (window.location.protocol !== "file:") {
+        document.write('<base href="/">');
+      }
+    </script>
+    <meta property="og:title" content="그냥 파티 안내" />
+    <meta property="og:description" content="6월 19일 금요일, 그냥 파티에서 만나요." />
+    <meta property="og:image" content="/assets/img/justparty/slide0.png" />
+    <style>
+      :root {
+        --ink: #171717;
+        --muted: #585858;
+        --paper: #fffdf8;
+        --paper-soft: rgba(255, 253, 248, 0.9);
+        --line: rgba(23, 23, 23, 0.14);
+        --blue: #0c8de8;
+        --pink: #ff4f8b;
+        --green: #19a66a;
+        --yellow: #ffd84d;
+        --shadow: 0 22px 70px rgba(18, 18, 18, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+        color: var(--ink);
+        background: linear-gradient(125deg, rgba(255, 216, 77, 0.35), transparent 30%),
+          linear-gradient(215deg, rgba(12, 141, 232, 0.22), transparent 34%), linear-gradient(330deg, rgba(255, 79, 139, 0.18), transparent 38%),
+          #f4f1e8;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", ui-sans-serif, sans-serif;
+        letter-spacing: 0;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .party-shell {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 44px;
+      }
+
+      .party-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 18px;
+        align-items: end;
+        margin-bottom: 22px;
+      }
+
+      .party-kicker {
+        margin: 0 0 8px;
+        font-size: 0.88rem;
+        font-weight: 800;
+        color: var(--muted);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.2rem, 7vw, 5.8rem);
+        line-height: 0.95;
+        letter-spacing: 0;
+      }
+
+      .event-chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        background: var(--paper);
+        box-shadow: 5px 5px 0 var(--ink);
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .party-grid {
+        display: grid;
+        grid-template-columns: minmax(320px, 0.94fr) minmax(320px, 0.78fr);
+        gap: 26px;
+        align-items: start;
+      }
+
+      .carousel-panel,
+      .caption-panel {
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        background: var(--paper-soft);
+        box-shadow: var(--shadow);
+      }
+
+      .carousel-panel {
+        overflow: hidden;
+      }
+
+      .post-topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 54px;
+        padding: 12px 16px;
+        border-bottom: 2px solid var(--ink);
+        background: #fff;
+      }
+
+      .profile {
+        display: inline-flex;
+        align-items: center;
+        min-width: 0;
+        gap: 10px;
+        font-weight: 900;
+      }
+
+      .profile-mark {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--yellow), var(--pink) 52%, var(--blue));
+        color: #fff;
+        font-size: 0.86rem;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+      }
+
+      .slide-count {
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .carousel {
+        position: relative;
+        background: #111;
+      }
+
+      .slide-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+      }
+
+      .slide-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      .slide {
+        display: grid;
+        flex: 0 0 100%;
+        min-width: 100%;
+        margin: 0;
+        place-items: center;
+        scroll-snap-align: center;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), transparent 18%), #111;
+      }
+
+      .slide img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1545 / 2000;
+        max-height: min(78vh, 820px);
+        object-fit: contain;
+      }
+
+      .carousel-nav {
+        position: absolute;
+        top: 50%;
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.38);
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 1.8rem;
+        font-weight: 900;
+        line-height: 1;
+        transform: translateY(-50%);
+        transition:
+          transform 150ms ease,
+          box-shadow 150ms ease;
+      }
+
+      .carousel-nav:hover,
+      .carousel-nav:focus-visible {
+        box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+        transform: translateY(-50%) translate(2px, 2px);
+      }
+
+      .carousel-nav:focus-visible,
+      .dot:focus-visible,
+      .quick-link:focus-visible,
+      .instagram-link:focus-visible,
+      .copy-account-button:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+
+      .carousel-nav.prev {
+        left: 14px;
+      }
+
+      .carousel-nav.next {
+        right: 14px;
+      }
+
+      .dots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        padding: 14px 14px 16px;
+        background: #fff;
+        border-top: 2px solid var(--ink);
+      }
+
+      .dot {
+        width: 11px;
+        height: 11px;
+        padding: 0;
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      .dot[aria-current="true"] {
+        width: 32px;
+        border-radius: 999px;
+        background: var(--ink);
+      }
+
+      .caption-panel {
+        padding: 22px;
+      }
+
+      .caption-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .caption-name {
+        display: block;
+        font-size: 1.05rem;
+        font-weight: 900;
+      }
+
+      .caption-tag {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .caption-copy {
+        margin-top: 20px;
+        color: #333;
+        font-size: clamp(1rem, 1.4vw, 1.1rem);
+        line-height: 1.78;
+        word-break: keep-all;
+      }
+
+      .caption-copy p {
+        margin: 0 0 16px;
+      }
+
+      .instagram-link {
+        color: #d22f76;
+        font-weight: 900;
+        text-decoration: underline;
+        text-decoration-thickness: 0.08em;
+        text-underline-offset: 0.16em;
+      }
+
+      .instagram-link:hover {
+        color: #0c72bd;
+      }
+
+      .account-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        margin-top: 14px;
+        padding: 12px;
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+
+      .account-label,
+      .account-owner,
+      .copy-status {
+        color: var(--muted);
+        font-size: 0.86rem;
+        font-weight: 800;
+      }
+
+      .account-number {
+        display: block;
+        margin: 3px 0;
+        font-size: clamp(1rem, 1.8vw, 1.18rem);
+        line-height: 1.35;
+        word-break: keep-all;
+      }
+
+      .copy-account-button {
+        display: grid;
+        width: 46px;
+        height: 46px;
+        place-items: center;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: var(--yellow);
+        box-shadow: 3px 3px 0 var(--ink);
+        color: var(--ink);
+        cursor: pointer;
+        transition:
+          transform 150ms ease,
+          box-shadow 150ms ease,
+          background 150ms ease;
+      }
+
+      .copy-account-button:hover,
+      .copy-account-button.copied {
+        background: #dff7eb;
+        box-shadow: 1px 1px 0 var(--ink);
+        transform: translate(2px, 2px);
+      }
+
+      .copy-icon {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2.4;
+      }
+
+      .copy-status {
+        grid-column: 1 / -1;
+        min-height: 1.2em;
+      }
+
+      .contacts {
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .contacts li {
+        margin: 8px 0;
+      }
+
+      .thanks {
+        margin-top: 18px;
+      }
+
+      .quick-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .quick-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 56px;
+        padding: 8px 12px;
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 4px 4px 0 var(--ink);
+        font-weight: 900;
+        text-decoration: none;
+        line-height: 1.25;
+        transition:
+          transform 150ms ease,
+          box-shadow 150ms ease,
+          background 150ms ease;
+      }
+
+      .quick-link-wide {
+        margin-top: 14px;
+      }
+
+      .quick-link-main {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        gap: 8px;
+      }
+
+      .quick-link-main span:last-child {
+        min-width: 0;
+      }
+
+      .quick-icon {
+        display: grid;
+        flex: 0 0 30px;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      .quick-icon svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .quick-link:hover {
+        background: #fff6c7;
+        box-shadow: 2px 2px 0 var(--ink);
+        transform: translate(2px, 2px);
+      }
+
+      .quick-link:nth-child(2):hover {
+        background: #dff4ff;
+      }
+
+      .quick-link:nth-child(3):hover {
+        background: #dff7eb;
+      }
+
+      .quick-link:nth-child(4):hover {
+        background: #ffe1ed;
+      }
+
+      .party-credit {
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 800;
+        text-align: center;
+        word-break: keep-all;
+      }
+
+      .party-credit a {
+        color: #d22f76;
+        text-decoration: underline;
+        text-decoration-thickness: 0.08em;
+        text-underline-offset: 0.16em;
+      }
+
+      @media (max-width: 900px) {
+        .party-shell {
+          width: min(100% - 22px, 640px);
+          padding: 18px 0 28px;
+        }
+
+        .party-hero,
+        .party-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .party-hero {
+          gap: 14px;
+        }
+
+        .event-chip {
+          justify-self: start;
+          white-space: normal;
+        }
+
+        .caption-panel {
+          padding: 18px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .party-shell {
+          width: min(100% - 14px, 420px);
+        }
+
+        .party-kicker {
+          font-size: 0.8rem;
+        }
+
+        .post-topline {
+          min-height: 48px;
+          padding: 9px 10px;
+        }
+
+        .profile-mark {
+          width: 28px;
+          height: 28px;
+          font-size: 0.76rem;
+        }
+
+        .slide-count {
+          font-size: 0.82rem;
+        }
+
+        .carousel-nav {
+          width: 36px;
+          height: 36px;
+          font-size: 1.5rem;
+        }
+
+        .carousel-nav.prev {
+          left: 8px;
+        }
+
+        .carousel-nav.next {
+          right: 8px;
+        }
+
+        .dots {
+          gap: 6px;
+          padding: 12px 10px 14px;
+        }
+
+        .quick-links {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="party-shell">
+      <header class="party-hero">
+        <div>
+          <p class="party-kicker">#justparty #justzeoni</p>
+          <h1>그냥 파티 안내</h1>
+        </div>
+        <div class="event-chip">6월 19일 금요일 · 강남파티룸 조이어스</div>
+      </header>
+
+      <div class="party-grid">
+        <section class="carousel-panel" aria-label="그냥파티 카드뉴스">
+          <div class="post-topline">
+            <div class="profile">
+              <span class="profile-mark" aria-hidden="true">J</span>
+              <span>justzeoni</span>
+            </div>
+            <span class="slide-count"><span id="active-slide">01</span> / 16</span>
+          </div>
+
+          <div class="carousel" tabindex="0" aria-label="그냥파티 카드뉴스">
+            <button class="carousel-nav prev" type="button" aria-label="이전 카드">‹</button>
+            <div class="slide-track" id="slide-track">
+              <figure class="slide" aria-label="카드 1 / 16">
+                <img src="assets/img/justparty/slide0.png" alt="그냥 파티 안내 카드 1" width="1545" height="1999" />
+              </figure>
+              <figure class="slide" aria-label="카드 2 / 16">
+                <img src="assets/img/justparty/slide1.png" alt="그냥 파티 안내 카드 2" width="720" height="931" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 3 / 16">
+                <img src="assets/img/justparty/slide2.png" alt="그냥 파티 안내 카드 3" width="720" height="931" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 4 / 16">
+                <img src="assets/img/justparty/slide3.png" alt="그냥 파티 안내 카드 4" width="720" height="931" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 5 / 16">
+                <img src="assets/img/justparty/slide4.png" alt="그냥 파티 안내 카드 5" width="720" height="931" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 6 / 16">
+                <img src="assets/img/justparty/slide5.png" alt="그냥 파티 안내 카드 6" width="720" height="931" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 7 / 16">
+                <img src="assets/img/justparty/slide6.png" alt="그냥 파티 안내 카드 7" width="720" height="931" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 8 / 16">
+                <img src="assets/img/justparty/slide7.png" alt="그냥 파티 안내 카드 8" width="720" height="931" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 9 / 16">
+                <img src="assets/img/justparty/slide8.png" alt="그냥 파티 안내 카드 9" width="720" height="931" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 10 / 16">
+                <img src="assets/img/justparty/slide9.png" alt="그냥 파티 안내 카드 10" width="720" height="931" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 11 / 16">
+                <img src="assets/img/justparty/slide10.png" alt="그냥 파티 안내 카드 11" width="720" height="931" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 12 / 16">
+                <img src="assets/img/justparty/slide11.png" alt="그냥 파티 안내 카드 12" width="720" height="931" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 13 / 16">
+                <img src="assets/img/justparty/slide12.png" alt="그냥 파티 안내 카드 13" width="1545" height="2000" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 14 / 16">
+                <img src="assets/img/justparty/slide13.png" alt="그냥 파티 안내 카드 14" width="1545" height="2000" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 15 / 16">
+                <img src="assets/img/justparty/slide14.png" alt="그냥 파티 안내 카드 15" width="1545" height="2000" loading="lazy" />
+              </figure>
+              <figure class="slide" aria-label="카드 16 / 16">
+                <img src="assets/img/justparty/slide15.png" alt="그냥 파티 안내 카드 16" width="1545" height="2000" loading="lazy" />
+              </figure>
+            </div>
+            <button class="carousel-nav next" type="button" aria-label="다음 카드">›</button>
+          </div>
+
+          <div class="dots" aria-label="카드 선택">
+            <button class="dot" type="button" aria-label="1번 카드 보기" aria-current="true"></button>
+            <button class="dot" type="button" aria-label="2번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="3번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="4번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="5번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="6번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="7번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="8번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="9번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="10번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="11번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="12번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="13번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="14번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="15번 카드 보기"></button>
+            <button class="dot" type="button" aria-label="16번 카드 보기"></button>
+          </div>
+        </section>
+
+        <aside class="caption-panel" aria-label="파티 공지 본문">
+          <div class="caption-header">
+            <span class="profile-mark" aria-hidden="true">J</span>
+            <div>
+              <span class="caption-name">justzeoni</span>
+              <span class="caption-tag">그냥 파티 안내 · 6월 19일 금요일</span>
+            </div>
+          </div>
+
+          <div class="caption-copy">
+            <p>
+              이번에 한국에 아주 잠깐만 있을 예정이라 그냥 파티 엽니다. 앞으로 한국에 자주/오래 들르지 못할 가능성이 높으니 최대한 많이들 얼굴 보고
+              싶어요! 자세한 사항은 위 게시글을 참고해주세요~
+            </p>
+            <p>구글시트 및 오픈채팅방 등 각종 링크는 제 프로필에 있습니다.</p>
+            <p>참석 관련 문의는 오픈채팅방에서 하셔도 좋고 파티 당일 참석 예정인 아래 파준위분들께 해주셔도 좋습니다:</p>
+            <ul class="contacts">
+              <li>
+                🦋BAB 임상원 (<a class="instagram-link" href="https://www.instagram.com/sangw_im/" target="_blank" rel="noopener">@sangw_im</a>)
+              </li>
+              <li>
+                👩🏻‍💻멋사 이가경 (<a class="instagram-link" href="https://www.instagram.com/gakyunggg297/" target="_blank" rel="noopener"
+                  >@gakyunggg297</a
+                >)
+              </li>
+              <li>
+                🏫자전 양지원 (<a class="instagram-link" href="https://www.instagram.com/owo_wonywoni/" target="_blank" rel="noopener"
+                  >@owo_wonywoni</a
+                >) &amp; 서민주 (<a class="instagram-link" href="https://www.instagram.com/slow.democ/" target="_blank" rel="noopener">@slow.democ</a
+                >)
+              </li>
+              <li>
+                🇲🇾ISKL Julie 이경선 (<a class="instagram-link" href="https://www.instagram.com/julieksl/" target="_blank" rel="noopener">@julieksl</a
+                >)
+              </li>
+              <li>
+                🤖HCS 서현아 (<a class="instagram-link" href="https://www.instagram.com/hyuna._.aaaaa/" target="_blank" rel="noopener"
+                  >@hyuna._.aaaaa</a
+                >)
+              </li>
+            </ul>
+            <p class="thanks">
+              그리고 파티 준비 과정에서의 명석한 두뇌를 담당해주고 계신 파준위장 양기창 (<a
+                class="instagram-link"
+                href="https://www.instagram.com/yanggit/"
+                target="_blank"
+                rel="noopener"
+                >@yanggit</a
+              >) 님께 특별한 감사를 드립니다! 🙇‍♀️
+            </p>
+            <p>그럼 6월 19일 금요일에 다들 보아요!!! 🤩🥳</p>
+          </div>
+
+          <a class="quick-link quick-link-wide" href="http://qr.kakaopay.com/Ej83fTtcW" target="_blank" rel="noopener">
+            <span class="quick-link-main">
+              <span class="quick-icon kakao-money-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" focusable="false">
+                  <rect width="36" height="36" fill="#fee500"></rect>
+                  <path d="M8 13h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V16a3 3 0 0 1 3-3Z" fill="#191919"></path>
+                  <path d="M10 10h17v4H10a2 2 0 0 1 0-4Z" fill="#fff"></path>
+                  <circle cx="25" cy="22" r="3.5" fill="#fee500"></circle>
+                  <path d="M13 18v7M18 18v7M11 20h8M11 23h8" stroke="#fee500" stroke-width="1.7" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span>카카오 송금 (혹은 아래 입금 계좌)</span>
+            </span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <div class="account-card" aria-label="입금 계좌">
+            <div>
+              <span class="account-label">입금 계좌</span>
+              <strong class="account-number">하나은행 238-910257-26707</strong>
+              <span class="account-owner">예금주: 김재원</span>
+            </div>
+            <button class="copy-account-button" type="button" data-copy-value="238-910257-26707" aria-label="계좌번호 복사">
+              <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="11" height="11" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+            <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+
+          <nav class="quick-links" aria-label="파티 링크">
+            <a
+              class="quick-link"
+              href="https://docs.google.com/spreadsheets/d/16rBakbzWohGB3rWEXeylhqk1Oo9sw4-qVII4DiT5JrU/edit?gid=6023521#gid=6023521"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="quick-link-main">
+                <span class="quick-icon google-sheets-icon" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" focusable="false">
+                    <rect x="7" y="4" width="20" height="28" rx="3" fill="#188038"></rect>
+                    <path d="M21 4v8h6" fill="#a8dab5"></path>
+                    <path d="M12 15h13M12 20h13M12 25h13M16 15v10M21 15v10" stroke="#fff" stroke-width="1.8"></path>
+                  </svg>
+                </span>
+                <span>구글시트 (RSVP)</span>
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="quick-link" href="https://open.kakao.com/o/grdm1txi" target="_blank" rel="noopener">
+              <span class="quick-link-main">
+                <span class="quick-icon kakao-chat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" focusable="false">
+                    <rect width="36" height="36" fill="#fee500"></rect>
+                    <path
+                      d="M18 9c-7 0-12 4.1-12 9.1 0 3.2 2.1 6 5.3 7.6l-1 4.3 4.7-2.7c1 .2 2 .3 3 .3 7 0 12-4.1 12-9.1S25 9 18 9Z"
+                      fill="#191919"
+                    ></path>
+                  </svg>
+                </span>
+                <span>오픈채팅 (공지방)</span>
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="quick-link" href="https://naver.me/5wWes3NT" target="_blank" rel="noopener">
+              <span class="quick-link-main">
+                <span class="quick-icon naver-map-icon" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" focusable="false">
+                    <rect width="36" height="36" fill="#03c75a"></rect>
+                    <path d="M18 5c-5.4 0-9.8 4.2-9.8 9.5 0 6.7 9.8 17 9.8 17s9.8-10.3 9.8-17C27.8 9.2 23.4 5 18 5Z" fill="#fff"></path>
+                    <path d="M14 12h4.1l3.9 6.8V12h4v12h-4.1L18 17.2V24h-4V12Z" fill="#03c75a"></path>
+                  </svg>
+                </span>
+                <span>파티 장소 (네이버 지도)</span>
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </nav>
+        </aside>
+      </div>
+
+      <p class="party-credit">
+        포스터와 이 사이트는 Princess 작가님의
+        <a href="https://e.kakao.com/t/i-am-a-princess-anyway" target="_blank" rel="noopener">공주티콘</a>과 클로드코드에게 공을 돌립니다.
+      </p>
+    </main>
+
+    <script>
+      (() => {
+        const track = document.getElementById("slide-track");
+        const slides = Array.from(track.querySelectorAll(".slide"));
+        const counter = document.getElementById("active-slide");
+        const prevButton = document.querySelector(".carousel-nav.prev");
+        const nextButton = document.querySelector(".carousel-nav.next");
+        const dots = Array.from(document.querySelectorAll(".dot"));
+        const carousel = document.querySelector(".carousel");
+        const copyButtons = Array.from(document.querySelectorAll(".copy-account-button"));
+        const copyStatus = document.getElementById("copy-status");
+        let activeIndex = 0;
+        let scrollTicking = false;
+
+        function updateChrome(index) {
+          activeIndex = Math.max(0, Math.min(slides.length - 1, index));
+          counter.textContent = String(activeIndex + 1).padStart(2, "0");
+          dots.forEach((dot, dotIndex) => {
+            if (dotIndex === activeIndex) {
+              dot.setAttribute("aria-current", "true");
+            } else {
+              dot.removeAttribute("aria-current");
+            }
+          });
+        }
+
+        function goToSlide(index) {
+          const targetIndex = (index + slides.length) % slides.length;
+          slides[targetIndex].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+          updateChrome(targetIndex);
+        }
+
+        function syncFromScroll() {
+          const width = track.clientWidth || 1;
+          const index = Math.round(track.scrollLeft / width);
+          updateChrome(index);
+          scrollTicking = false;
+        }
+
+        prevButton.addEventListener("click", () => goToSlide(activeIndex - 1));
+        nextButton.addEventListener("click", () => goToSlide(activeIndex + 1));
+        dots.forEach((dot, index) => dot.addEventListener("click", () => goToSlide(index)));
+
+        track.addEventListener("scroll", () => {
+          if (!scrollTicking) {
+            scrollTicking = true;
+            window.requestAnimationFrame(syncFromScroll);
+          }
+        });
+
+        carousel.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            goToSlide(activeIndex - 1);
+          }
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            goToSlide(activeIndex + 1);
+          }
+        });
+
+        async function copyAccountNumber(copyValue) {
+          if (typeof window.navigator !== "undefined" && window.navigator.clipboard) {
+            try {
+              await window.navigator.clipboard.writeText(copyValue);
+              return true;
+            } catch {
+              // Fall through to the selection-based copy path.
+            }
+          }
+
+          const textArea = document.createElement("textarea");
+          textArea.value = copyValue;
+          textArea.setAttribute("readonly", "");
+          textArea.style.position = "fixed";
+          textArea.style.top = "-1000px";
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          textArea.setSelectionRange(0, textArea.value.length);
+          let copied = false;
+
+          try {
+            copied = typeof document.execCommand === "function" && document.execCommand("copy");
+          } catch {
+            copied = false;
+          }
+
+          textArea.remove();
+
+          if (copied) {
+            return true;
+          }
+
+          window.prompt("계좌번호를 복사해주세요", copyValue);
+          return false;
+        }
+
+        copyButtons.forEach((button) => {
+          button.addEventListener("click", async () => {
+            const copyValue = button.dataset.copyValue;
+            try {
+              const copied = await copyAccountNumber(copyValue);
+              button.classList.add("copied");
+              copyStatus.textContent = copied ? "계좌번호가 복사됐어요" : "복사창을 열었어요. 계좌번호를 복사해주세요";
+              window.setTimeout(() => {
+                button.classList.remove("copied");
+                copyStatus.textContent = "";
+              }, 2200);
+            } catch {
+              window.prompt("계좌번호를 복사해주세요", copyValue);
+              copyStatus.textContent = "복사창을 열었어요. 계좌번호를 복사해주세요";
+            }
+          });
+        });
+
+        window.addEventListener("resize", () => goToSlide(activeIndex));
+        updateChrome(0);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "overleaf-source-relay",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-07-15",
+  "workers_dev": true,
+  "vars": {
+    "ALLOWED_ORIGINS": "https://jaewonkim.me,https://citation-registry.jaewonk.workers.dev,http://localhost:4321,http://127.0.0.1:4321",
+    "MAX_SOURCE_BYTES": "104857600"
+  }
+}

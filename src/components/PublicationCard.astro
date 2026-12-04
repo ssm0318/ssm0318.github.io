@@ -1,0 +1,127 @@
+---
+const { publication, isTerminal = false } = Astro.props;
+
+const doiUrl = publication.doi ? `https://doi.org/${publication.doi}` : null;
+const links = [
+  publication.pdf && { label: "PDF", href: publication.pdf, kind: "pdf" },
+  doiUrl && { label: "DOI", href: doiUrl, kind: "doi" },
+  publication.slides && { label: "Slides", href: publication.slides, kind: "slides" },
+  publication.video && { label: "Video", href: publication.video, kind: "video" },
+].filter(Boolean);
+
+const thumbnailSrc = publication.thumbnail ? `${publication.thumbnail}?v=thumb1200` : null;
+
+const actionIcons = {
+  abstract: [
+    "M4 6h16",
+    "M4 10h16",
+    "M4 14h10",
+    "M4 18h7",
+  ],
+  bibtex: [
+    "M8 5c-1.5 0-2.5 1-2.5 2.5v2c0 1.2-.6 2-1.5 2.5.9.5 1.5 1.3 1.5 2.5v2C5.5 19 6.5 20 8 20",
+    "M16 5c1.5 0 2.5 1 2.5 2.5v2c0 1.2.6 2 1.5 2.5-.9.5-1.5 1.3-1.5 2.5v2c0 1.5-1 2.5-2.5 2.5",
+  ],
+  doi: [
+    "M7 17 17 7",
+    "M9 7h8v8",
+    "M6 11v8h8",
+  ],
+  pdf: [
+    "M6 3h8l4 4v14H6z",
+    "M14 3v5h5",
+    "M8.5 15h2a1.5 1.5 0 0 0 0-3h-2v6",
+    "M13 18v-6h1.3a2 2 0 0 1 0 4H13",
+    "M17 12h2.5",
+    "M17 15h2",
+    "M17 18v-6",
+  ],
+  slides: [
+    "M4 5h16v11H4z",
+    "M12 16v4",
+    "M9 20h6",
+    "M8 9h8",
+    "M8 12h5",
+  ],
+  video: [
+    "M5 5h10v14H5z",
+    "m15 10 4-3v10l-4-3",
+  ],
+};
+---
+
+<article
+  class:list={["publication-card", { "is-terminal-publication": isTerminal }]}
+  data-selected={publication.selected ? "true" : "false"}
+  data-full-paper={publication.fullPaper ? "true" : "false"}
+>
+  {
+    thumbnailSrc && (
+      <a class="publication-thumb" href={doiUrl || publication.html || publication.pdf || "#"} target="_blank" rel="noopener noreferrer" aria-label={`Open ${publication.title}`}>
+        <img src={thumbnailSrc} alt="" loading="lazy" />
+      </a>
+    )
+  }
+  <div class="publication-body">
+    <div class="publication-kicker">{publication.venue}</div>
+    <h3>{publication.title}</h3>
+    <p class="publication-authors">
+      {
+        publication.authors.map((author, index) => (
+          <>
+            {index > 0 && <span>, </span>}
+            {author.isMe ? (
+              <strong>{author.display}</strong>
+            ) : (
+              <span>{author.display}</span>
+            )}
+          </>
+        ))
+      }
+    </p>
+    <div class="publication-links">
+      {
+        publication.abstract && (
+          <button class="publication-action publication-detail-toggle" type="button" data-panel="abstract" aria-expanded="false">
+            <svg class="publication-action-icon" viewBox="0 0 24 24" aria-hidden="true">
+              {actionIcons.abstract.map((path) => <path d={path} />)}
+            </svg>
+            <span>Abs</span>
+          </button>
+        )
+      }
+      {
+        publication.bibtex && (
+          <button class="publication-action publication-detail-toggle" type="button" data-panel="bibtex" aria-expanded="false">
+            <svg class="publication-action-icon" viewBox="0 0 24 24" aria-hidden="true">
+              {actionIcons.bibtex.map((path) => <path d={path} />)}
+            </svg>
+            <span>Bib</span>
+          </button>
+        )
+      }
+      {
+        links.map((link) => (
+          <a class={`publication-action publication-action-${link.kind}`} href={link.href} target="_blank" rel="noopener noreferrer">
+            <svg class="publication-action-icon" viewBox="0 0 24 24" aria-hidden="true">
+              {actionIcons[link.kind].map((path) => <path d={path} />)}
+            </svg>
+            <span>{link.label}</span>
+          </a>
+        ))
+      }
+    </div>
+    {
+      publication.abstract && (
+        <div class="publication-detail publication-detail-abstract" data-detail="abstract" hidden>
+          <p>{publication.abstract}</p>
+        </div>
+      )
+    }
+    {
+      publication.bibtex && (
+        <pre class="publication-detail publication-detail-bibtex" data-detail="bibtex" hidden><code>{publication.bibtex}</code></pre>
+      )
+    }
+  </div>
+</article>

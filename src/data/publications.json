@@ -1,0 +1,1233 @@
+[
+  {
+    "id": "kim2026socialnorms",
+    "type": "inproceedings",
+    "order": 0,
+    "title": "A Social Norms Approach to Youth Social Media Design",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      }
+    ],
+    "venue": "CSCW '26 DC",
+    "venueLong": "Companion Publication of the 2026 Conference on Computer-Supported Cooperative Work and Social Computing",
+    "year": 2026,
+    "abstract": "Young people consistently say they want authentic self-expression, less judgment, and more interpersonal trust on social media, yet they rarely manage to engage that way. My dissertation argues that the obstacle is normative rather than individual: how youth engage is governed less by personal choice than by platform norms, peer perception, and beliefs about how others behave. I take a social norms approach to youth social media design organized around three claims. First, platform norms constrain individual behavior, producing a pluralistic ignorance in which youth enact norms they privately reject. Second, design interventions are themselves shaped by existing norms, so whether a feature works depends on the environment around it, which means relational goals such as privacy must be treated as social norms rather than individual settings. Third, a societal norm about what \"social media\" is - equating it with a few mainstream platforms - confines policy and design to mitigating those platforms rather than actively envisioning supportive alternatives. Together these claims motivate my dissertation research: engaging youth directly in designing and building an evidence-based independent platform whose features consistently signal that building trusted connections is what the space is for.",
+    "bibtex": "@inproceedings{kim2026socialnorms,\n  title = {A Social Norms Approach to Youth Social Media Design},\n  author = {Kim, JaeWon},\n  booktitle = {Companion Publication of the 2026 Conference on Computer-Supported Cooperative Work and Social Computing},\n  publisher = {Association for Computing Machinery},\n  location = {Salt Lake City, Utah, USA},\n  month = {November},\n  year = {2026}\n}",
+    "selected": true,
+    "fullPaper": false,
+    "thumbnail": "/assets/img/publication_preview/arxiv-socialnorms_thumbnail.jpg",
+    "pdf": "/assets/pdf/arxiv-socialnorms_paper.pdf",
+    "slides": null,
+    "html": "https://arxiv.org/abs/2607.01807",
+    "video": null,
+    "doi": "",
+    "keywords": ""
+  },
+  {
+    "id": "kim2026capacitycare",
+    "type": "inproceedings",
+    "order": 1,
+    "title": "The Capacity to Care: Designing Social Technology for Sustained Engagement With Societal Challenges",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Lindsay Popowski",
+        "first": "Lindsay",
+        "last": "Popowski",
+        "isMe": false,
+        "url": "https://lipopowski.github.io/"
+      },
+      {
+        "display": "Louisa Conwill",
+        "first": "Louisa",
+        "last": "Conwill",
+        "isMe": false,
+        "url": "https://louisaconwill.github.io/"
+      },
+      {
+        "display": "Elizabeth \"Lizzie\" Li",
+        "first": "Elizabeth \"Lizzie\"",
+        "last": "Li",
+        "isMe": false,
+        "url": "https://elizabethkli.github.io/"
+      },
+      {
+        "display": "Meryl Ye",
+        "first": "Meryl",
+        "last": "Ye",
+        "isMe": false,
+        "url": "https://merylye.github.io/"
+      },
+      {
+        "display": "Jiaying \"Lizzy\" Liu",
+        "first": "Jiaying \"Lizzy\"",
+        "last": "Liu",
+        "isMe": false,
+        "url": "https://lizzyliu666.github.io/"
+      },
+      {
+        "display": "Jose A. Guridi",
+        "first": "Jose A.",
+        "last": "Guridi",
+        "isMe": false,
+        "url": "https://jaguridi.github.io/index.html"
+      },
+      {
+        "display": "Theia Henderson",
+        "first": "Theia",
+        "last": "Henderson",
+        "isMe": false,
+        "url": "https://cap.csail.mit.edu/engage/spotlights/theia-henderson"
+      },
+      {
+        "display": "Bingxu Han",
+        "first": "Bingxu",
+        "last": "Han",
+        "isMe": false,
+        "url": "https://sml.stanford.edu/people/bingxu-han"
+      },
+      {
+        "display": "Dennis Wang",
+        "first": "Dennis",
+        "last": "Wang",
+        "isMe": false,
+        "url": "https://denniswang.net/"
+      },
+      {
+        "display": "Angel Hsing-Chi Hwang",
+        "first": "Angel Hsing-Chi",
+        "last": "Hwang",
+        "isMe": false,
+        "url": "https://angelhwang.github.io/"
+      },
+      {
+        "display": "Susan Wyche",
+        "first": "Susan",
+        "last": "Wyche",
+        "isMe": false,
+        "url": "https://www.susanwyche.com/"
+      },
+      {
+        "display": "Yasmine Kotturi",
+        "first": "Yasmine",
+        "last": "Kotturi",
+        "isMe": false,
+        "url": "https://ykotturi.github.io/"
+      },
+      {
+        "display": "Gillian R. Hayes",
+        "first": "Gillian R.",
+        "last": "Hayes",
+        "isMe": false,
+        "url": "https://www.gillianhayes.com/"
+      },
+      {
+        "display": "Angela D. R. Smith",
+        "first": "Angela D. R.",
+        "last": "Smith",
+        "isMe": false,
+        "url": "https://angeladrsmith.com/"
+      }
+    ],
+    "venue": "CSCW '26 Workshop Proposal",
+    "venueLong": "Companion Publication of the 2026 Conference on Computer-Supported Cooperative Work and Social Computing",
+    "year": 2026,
+    "abstract": "People care about climate change, injustice, and humanitarian crises. The challenge is not apathy but capacity: sustained engagement with large-scale problems is psychologically costly, and social media architecture often amplifies awareness while providing few pathways to meaningful action. The result is rising distress, overwhelm, and disengagement - particularly among young people who encounter global suffering through platforms designed for attention capture rather than constructive response. This workshop examines how social technology design shapes the conditions for sustained engagement with societal challenges. Drawing on Tronto's care ethics framework and research in moral psychology and platform studies, we ask why caring at scale is difficult and how social media can both exacerbate and potentially mitigate this difficulty. Tronto's framework shows that good care requires more than awareness: it demands responsibility, competence, and community. Dominant social media architectures stall the caring process at its earliest phase. We invite researchers and designers to identify platform designs that deplete or support the capacity to care, and to develop design directions for sustainable care: engagement that people can maintain over time without burning out.",
+    "bibtex": "@inproceedings{kim2026capacitycare,\n  title = {The Capacity to Care: Designing Social Technology for Sustained Engagement With Societal Challenges},\n  author = {JaeWon Kim and Lindsay Popowski and Louisa Conwill and Elizabeth \\\"Lizzie\\\" Li and Meryl Ye and Jiaying \\\"Lizzy\\\" Liu and Jose A. Guridi and Theia Henderson and Bingxu Han and Dennis Wang and Angel Hsing-Chi Hwang and Susan Wyche and Yasmine Kotturi and Gillian R. Hayes and Angela D. R. Smith},\n  booktitle = {Companion Publication of the 2026 Conference on Computer-Supported Cooperative Work and Social Computing},\n  publisher = {Association for Computing Machinery},\n  location = {Salt Lake City, Utah, USA},\n  month = {November},\n  year = {2026}\n}",
+    "selected": false,
+    "fullPaper": false,
+    "thumbnail": "/assets/img/publication_preview/cscw26-workshop-care_thumbnail.jpg",
+    "pdf": "/assets/pdf/cscw26-workshop-care_paper.pdf",
+    "slides": null,
+    "html": "https://arxiv.org/abs/2605.05651",
+    "video": null,
+    "doi": "",
+    "keywords": ""
+  },
+  {
+    "id": "kim2026mapping",
+    "type": "inproceedings",
+    "order": 2,
+    "title": "Mapping the Design Space for Youth Social Media: A Framework Centered on Friendship Building",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      }
+    ],
+    "venue": "IDC '26 DC",
+    "venueLong": "Proceedings of the 25th Annual ACM Interaction Design and Children Conference",
+    "year": 2026,
+    "abstract": "This dissertation develops a design framework for friendship-supportive youth social media. I conducted a qualitative meta-analysis across my formative, case-study, and co-design work with teens and young adults, synthesizing recurring design themes into three pillars: social understanding (legible norms, intentions, trust, reciprocity, and accountability), placeness (spatial and embodied affordances that make online interaction feel inhabitable), and identity alignment (authentic expression that remains current, plural, and interpretable). The framework is grounded in interpersonal, developmental, and sociotechnical theory, but its contribution is design-oriented: it translates broader accounts of friendship and social development into the specific ways social media platforms can shape youth friendship building. I initially validate parts of this framework through WhoamI Today (WIT), a platform deployed with 99 youth across the United States and Korea. My proposed work extends this validation through a follow-up deployment while refining the framework as a roadmap for cumulative design research on youth social media.",
+    "bibtex": "@inproceedings{kim2026mapping,\n  title = {Mapping the Design Space for Youth Social Media: A Framework Centered on Friendship Building},\n  author = {Kim, JaeWon},\n  booktitle = {Proceedings of the 25th Annual ACM Interaction Design and Children Conference},\n  publisher = {Association for Computing Machinery},\n  location = {Brighton, United Kingdom},\n  pages = {1406-1409},\n  month = {June},\n  year = {2026},\n  doi = {10.1145/3773077.3813777}\n}",
+    "selected": true,
+    "fullPaper": false,
+    "thumbnail": "/assets/img/publication_preview/idc26-dc_thumbnail.jpg",
+    "pdf": "/assets/pdf/idc26-dc_paper.pdf",
+    "slides": null,
+    "html": "https://doi.org/10.1145/3773077.3813777",
+    "video": null,
+    "doi": "10.1145/3773077.3813777",
+    "keywords": ""
+  },
+  {
+    "id": "kim2026placeness",
+    "type": "inproceedings",
+    "order": 3,
+    "title": "Social Understanding, Placeness, and Identity Alignment: A Design Framework for Friendship-Supportive Youth Social Media",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Alexis Hiniker",
+        "first": "Alexis",
+        "last": "Hiniker",
+        "isMe": false,
+        "url": "https://alexishiniker.com/"
+      }
+    ],
+    "venue": "IDC '26 WIP",
+    "venueLong": "Proceedings of the 25th Annual ACM Interaction Design and Children Conference",
+    "year": 2026,
+    "abstract": "We present a design framework for friendship-supportive youth social media, derived from a synthesis of five empirical studies with 331 youth participants (ages 13-25) using interviews, co-design, surveys, diary studies, and a field deployment. Iterative analysis of 209 design-relevant data points identified three pillars: Social Understanding (interaction norms, interaction cues and scaffolding, social accountability and governance), Placeness (third place and community, boundaries and personal spaces, shared presence), and Identity Alignment (identity currency, identity plurality, relational identity signals). The framework maps nine design spaces through which platforms can support the conditions under which youth friendships form, deepen, and are maintained. It offers a shared vocabulary for locating contributions, comparing design interventions, and identifying under-explored areas for future work.",
+    "bibtex": "@inproceedings{kim2026placeness,\n  title = {Social Understanding, Placeness, and Identity Alignment: A Design Framework for Friendship-Supportive Youth Social Media},\n  author = {Kim, JaeWon and Hiniker, Alexis},\n  booktitle = {Proceedings of the 25th Annual ACM Interaction Design and Children Conference},\n  publisher = {Association for Computing Machinery},\n  location = {Brighton, United Kingdom},\n  pages = {974-978},\n  month = {June},\n  year = {2026},\n  doi = {10.1145/3773077.3812190}\n}",
+    "selected": false,
+    "fullPaper": false,
+    "thumbnail": "/assets/img/publication_preview/idc26-wip_thumbnail.jpg",
+    "pdf": "/assets/pdf/idc26-wip_paper.pdf",
+    "slides": "/assets/pdf/idc26-wip_slides.pdf",
+    "html": "https://doi.org/10.1145/3773077.3812190",
+    "video": null,
+    "doi": "10.1145/3773077.3812190",
+    "keywords": ""
+  },
+  {
+    "id": "kim2026sustainablecare",
+    "type": "inproceedings",
+    "order": 4,
+    "title": "Sustainable Care: Designing Technologies That Support Children's Long-Term Engagement with Social Issues",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Aayushi Dangol",
+        "first": "Aayushi",
+        "last": "Dangol",
+        "isMe": false,
+        "url": "https://adango26.github.io/"
+      },
+      {
+        "display": "Rotem Landesman",
+        "first": "Rotem",
+        "last": "Landesman",
+        "isMe": false,
+        "url": "https://rotem.land/"
+      },
+      {
+        "display": "Alexis Hiniker",
+        "first": "Alexis",
+        "last": "Hiniker",
+        "isMe": false,
+        "url": "https://alexishiniker.com/"
+      },
+      {
+        "display": "McKenna F. Parnes",
+        "first": "McKenna F.",
+        "last": "Parnes",
+        "isMe": false,
+        "url": "https://www.seattlechildrens.org/directory/mckenna-parnes/"
+      }
+    ],
+    "venue": "IDC '26 Workshop Proposal",
+    "venueLong": "Proceedings of the 25th Annual ACM Interaction Design and Children Conference",
+    "year": 2026,
+    "abstract": "Children today encounter social issues - climate change, conflict, inequality - through digital technologies, and the design of that encounter shapes whether young people move toward lasting civic engagement or toward anxiety and withdrawal. Much of the content children see is optimized for attention through fear and urgency, with few pathways toward meaningful action - contributing to rising distress and disengagement among young people who care deeply but feel powerless to act. This full-day workshop introduces \"sustainable care\" as a design lens, asking how technology might support children's sustained engagement with social causes without contributing to empathic distress or burnout. We invite researchers and practitioners across child-computer interaction, games, education, and youth mental health to map this landscape together and develop a research agenda for the CCI community.",
+    "bibtex": "@inproceedings{kim2026sustainablecare,\n  title = {Sustainable Care: Designing Technologies That Support Children's Long-Term Engagement with Social Issues},\n  author = {Kim, JaeWon and Dangol, Aayushi and Landesman, Rotem and Hiniker, Alexis and Parnes, McKenna F.},\n  booktitle = {Proceedings of the 25th Annual ACM Interaction Design and Children Conference},\n  publisher = {Association for Computing Machinery},\n  location = {Brighton, United Kingdom},\n  pages = {1432-1434},\n  month = {June},\n  year = {2026},\n  doi = {10.1145/3773077.3816192}\n}",
+    "selected": false,
+    "fullPaper": false,
+    "thumbnail": "/assets/img/publication_preview/idc26-workshop_thumbnail.jpg",
+    "pdf": "/assets/pdf/idc26-workshop_paper.pdf",
+    "slides": null,
+    "html": "https://doi.org/10.1145/3773077.3816192",
+    "video": null,
+    "doi": "10.1145/3773077.3816192",
+    "keywords": ""
+  },
+  {
+    "id": "dis26-kim-attunement",
+    "type": "inproceedings",
+    "order": 5,
+    "title": "Designing Youth Social Media through Problem Space Attunement",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      }
+    ],
+    "venue": "DIS '26 DC",
+    "venueLong": "Companion Publication of the 2026 ACM Designing Interactive Systems Conference",
+    "year": 2026,
+    "abstract": "Social media is central to how young people maintain relationships, develop identity, and access communities, yet dominant platform designs often leave youth feeling disempowered rather than supported. My dissertation argues that youth social media design is shaped by three forms of problem-space misattunement. Conceptual misattunement occurs when the language of “social media” anchors participants to existing platforms' interaction templates. I address this through a Fictional Inquiry design workshop that frees youth from preconceived notions of social media by having them brainstorm ways to “magically connect with remote wizard friends” rather than ideas for “social media.” Definitional misattunement occurs when researchers define what “better” means on youth's behalf. I address this through a Discord-based asynchronous community that supports youth-led collective inquiry. Evaluative misattunement occurs when participants are asked to judge static or hypothetical designs. I address this through an ego-anchored, LLM-agent simulation sandbox. Together, these studies develop youth-grounded criteria and design directions for relationally supportive social media.",
+    "bibtex": "@inproceedings{dis26-kim-attunement,\n  title = {Designing Youth Social Media through Problem Space Attunement},\n  author = {Kim, JaeWon},\n  booktitle = {Companion Publication of the 2026 ACM Designing Interactive Systems Conference},\n  publisher = {Association for Computing Machinery},\n  location = {Singapore},\n  pages = {82-85},\n  numpages = {4},\n  year = {2026},\n  doi = {10.1145/3802974.3807979},\n  url = {https://doi.org/10.1145/3802974.3807979},\n  isbn = {9798400726323},\n  keywords = {social media; youth; co-design; attunement; participatory design; fictional inquiry; simulation},\n  series = {DIS '26 Companion}\n}",
+    "selected": true,
+    "fullPaper": false,
+    "thumbnail": "/assets/img/publication_preview/dis26-dc_thumbnail.jpg",
+    "pdf": "/assets/pdf/dis26-dc_paper.pdf",
+    "slides": "/assets/pdf/dis26-dc_slides.pdf",
+    "html": "https://doi.org/10.1145/3802974.3807979",
+    "video": null,
+    "doi": "10.1145/3802974.3807979",
+    "keywords": "social media; youth; co-design; attunement; participatory design; fictional inquiry; simulation"
+  },
+  {
+    "id": "kim2026metaphors",
+    "type": "inproceedings",
+    "order": 6,
+    "title": "Metaphors as Scaffolds: Spatial, Relational, and Embodied Thinking for Youth Usable Privacy Design",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Alexis Hiniker",
+        "first": "Alexis",
+        "last": "Hiniker",
+        "isMe": false,
+        "url": "https://alexishiniker.com/"
+      }
+    ],
+    "venue": "DIS '26 Provocation",
+    "venueLong": "Companion Publication of the 2026 ACM Designing Interactive Systems Conference",
+    "year": 2026,
+    "abstract": "Drawing on observations from three prior studies with youth aged 13-24, we examine how metaphor shapes the way young people reason about privacy and imagine privacy designs beyond settings panels. Spatial metaphors made complex permission structures feel like movement through rooms and the placing of objects within them. Embodied metaphors gave youth language for shared norms around presence, access, and intrusion. Fantastical metaphors turned privacy work into something playful and discoverable, prompting more generative and granular design ideas. Relational metaphors, however, exposed the same mechanism's downside: when a system feels like a loyal companion while data passes through an institution, youth may disclose more than they otherwise would. This provocation does not argue that some metaphors are good and others bad. It argues that metaphors meaningfully scaffold both the design process and the user experience of usable privacy, and that choosing one is an ethical decision about which norms a privacy interface makes easy to see, imagine, and act on.",
+    "bibtex": "@inproceedings{kim2026metaphors,\n  title = {Metaphors as Scaffolds: Spatial, Relational, and Embodied Thinking for Youth Usable Privacy Design},\n  author = {Kim, JaeWon and Hiniker, Alexis},\n  booktitle = {Companion Publication of the 2026 ACM Designing Interactive Systems Conference},\n  publisher = {Association for Computing Machinery},\n  location = {Singapore},\n  pages = {372-375},\n  month = {June},\n  year = {2026},\n  doi = {10.1145/3802974.3809449}\n}",
+    "selected": true,
+    "fullPaper": false,
+    "thumbnail": "/assets/img/publication_preview/dis26-pwip_thumbnail.jpg",
+    "pdf": "/assets/pdf/dis26-pwip_paper.pdf",
+    "slides": null,
+    "html": "https://doi.org/10.1145/3802974.3809449",
+    "video": null,
+    "doi": "10.1145/3802974.3809449",
+    "keywords": ""
+  },
+  {
+    "id": "ryu2025stigmatized",
+    "type": "article",
+    "order": 7,
+    "title": "Improving Online Communities for Stigmatized Healthcare: Countering In-Group Microaggressions and Fostering Supportive Connections",
+    "authors": [
+      {
+        "display": "Hyeyoung Ryu",
+        "first": "Hyeyoung",
+        "last": "Ryu",
+        "isMe": false,
+        "url": "https://hyeyoungryu.com/"
+      },
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Sungha Kang",
+        "first": "Sungha",
+        "last": "Kang",
+        "isMe": false,
+        "url": "https://sunghakang.com/"
+      },
+      {
+        "display": "Wanda Pratt",
+        "first": "Wanda",
+        "last": "Pratt",
+        "isMe": false,
+        "url": "https://ischool.uw.edu/people/faculty/profile/wpratt"
+      }
+    ],
+    "venue": "CSCW '25",
+    "venueLong": "Proceedings of the ACM on Human-Computer Interaction",
+    "year": 2025,
+    "abstract": "Women face significant challenges in seeking support for sexual and reproductive health (SRH) due to cultural taboos and microaggressions, even within supposedly safe online spaces. This study focuses on unmarried South Korean women who encounter these difficulties and often risk detrimental health outcomes by avoiding timely care. To investigate how to create safer and more supportive spaces for these women, we designed a 9-week study using the Asynchronous Remote Communities method for 26 unmarried Korean women participants. We created structured and unstructured activities to encourage sharing SRH narratives, which led to increased mutual support and understanding among participants. Additionally, we designed educational and reflective interventions that helped participants recognize the nuances and harms of microaggressions. This increased awareness promoted self-reflection and supportive actions among participants. Our approach demonstrates the potential to create supportive, reflective online spaces for people from marginalized communities who face stigmatized healthcare challenges. We hope our research inspires the development of more inclusive online spaces, driving positive social change in stigmatized healthcare support.",
+    "bibtex": "@article{ryu2025stigmatized,\n  title = {Improving Online Communities for Stigmatized Healthcare: Countering In-Group Microaggressions and Fostering Supportive Connections},\n  author = {Ryu, Hyeyoung and Kim, JaeWon and Kang, Sungha and Pratt, Wanda},\n  journal = {Proceedings of the ACM on Human-Computer Interaction},\n  publisher = {Association for Computing Machinery},\n  volume = {9},\n  number = {7},\n  pages = {1-28},\n  articleno = {CSCW302},\n  numpages = {28},\n  month = {November},\n  year = {2025},\n  doi = {10.1145/3757483}\n}",
+    "selected": false,
+    "fullPaper": true,
+    "thumbnail": "/assets/img/publication_preview/cscw25-stigma_thumbnail.jpg",
+    "pdf": "/assets/pdf/cscw25-stigma_paper.pdf",
+    "slides": null,
+    "html": "https://doi.org/10.1145/3757483",
+    "video": null,
+    "doi": "10.1145/3757483",
+    "keywords": ""
+  },
+  {
+    "id": "kim2025positech",
+    "type": "inproceedings",
+    "order": 8,
+    "title": "Design for Hope: Cultivating Deliberate Hope in the Face of Complex Societal Challenges",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Jiaying \"Lizzy\" Liu",
+        "first": "Jiaying \"Lizzy\"",
+        "last": "Liu",
+        "isMe": false,
+        "url": "https://lizzyliu666.github.io/"
+      },
+      {
+        "display": "Lindsay Popowski",
+        "first": "Lindsay",
+        "last": "Popowski",
+        "isMe": false,
+        "url": "https://lipopowski.github.io/"
+      },
+      {
+        "display": "Cassidy Pyle",
+        "first": "Cassidy",
+        "last": "Pyle",
+        "isMe": false,
+        "url": "https://www.si.umich.edu/people/cassidy-pyle"
+      },
+      {
+        "display": "Sowmya Somanath",
+        "first": "Sowmya",
+        "last": "Somanath",
+        "isMe": false,
+        "url": "https://www.uvic.ca/ecs/computerscience/people/faculty/profiles/somanath-sowmya.php"
+      },
+      {
+        "display": "Hua Shen",
+        "first": "Hua",
+        "last": "Shen",
+        "isMe": false,
+        "url": "https://hua-shen.org/"
+      },
+      {
+        "display": "Casey Fiesler",
+        "first": "Casey",
+        "last": "Fiesler",
+        "isMe": false,
+        "url": "https://caseyfiesler.com/"
+      },
+      {
+        "display": "Gillian R. Hayes",
+        "first": "Gillian R.",
+        "last": "Hayes",
+        "isMe": false,
+        "url": "https://www.gillianhayes.com/"
+      },
+      {
+        "display": "Alexis Hiniker",
+        "first": "Alexis",
+        "last": "Hiniker",
+        "isMe": false,
+        "url": "https://alexishiniker.com/"
+      },
+      {
+        "display": "Wendy Ju",
+        "first": "Wendy",
+        "last": "Ju",
+        "isMe": false,
+        "url": "https://www.wendyju.com/"
+      },
+      {
+        "display": "Florian \"Floyd\" Mueller",
+        "first": "Florian \"Floyd\"",
+        "last": "Mueller",
+        "isMe": false,
+        "url": "https://www.florianfloydmueller.com/"
+      },
+      {
+        "display": "Ahmer Arif",
+        "first": "Ahmer",
+        "last": "Arif",
+        "isMe": false,
+        "url": "https://ahmerarif.com/"
+      },
+      {
+        "display": "Yasmine Kotturi",
+        "first": "Yasmine",
+        "last": "Kotturi",
+        "isMe": false,
+        "url": "https://ykotturi.github.io/"
+      }
+    ],
+    "venue": "CSCW '25 Workshop Proposal",
+    "venueLong": "Companion Publication of the 2025 Conference on Computer-Supported Cooperative Work and Social Computing",
+    "year": 2025,
+    "abstract": "Design has the potential to cultivate hope in the face of complex societal challenges, especially those central to CSCW research. These challenges are often addressed through efforts aimed at harm reduction and prevention - essential but sometimes limiting approaches that can unintentionally narrow our collective sense of what is possible. This one-day, in-person workshop builds on the 1st Positech Workshop at CSCW 2024 by offering practical ways to move beyond reactive problem-solving toward building capacity for proactive goal setting and generating pathways forward. We explore how collaborative and reflective design methodologies can help research communities navigate uncertainty, expand possibilities, and foster meaningful change. By connecting design thinking with hope theory, which frames hope as the interplay of \"goal-directed,\" \"pathways,\" and \"agentic\" thinking, we will examine how researchers might chart new directions in the face of complexity and constraint. Through hands-on activities including problem reframing, building a shared taxonomy of design methods that align with hope theory, and reflecting on what it means to sustain hopeful research trajectories, participants will develop strategies to embed a deliberately hopeful approach into their research.",
+    "bibtex": "@inproceedings{kim2025positech,\n  title = {Design for Hope: Cultivating Deliberate Hope in the Face of Complex Societal Challenges},\n  author = {JaeWon Kim and Jiaying \\\"Lizzy\\\" Liu and Lindsay Popowski and Cassidy Pyle and Sowmya Somanath and Hua Shen and Casey Fiesler and Gillian R. Hayes and Alexis Hiniker and Wendy Ju and Florian \\\"Floyd\\\" Mueller and Ahmer Arif and Yasmine Kotturi},\n  booktitle = {Companion Publication of the 2025 Conference on Computer-Supported Cooperative Work and Social Computing},\n  publisher = {ACM},\n  location = {Bergen, Norway},\n  pages = {112-115},\n  month = {October},\n  year = {2025},\n  doi = {10.1145/3715070.3748287},\n  language = {en}\n}",
+    "selected": false,
+    "fullPaper": false,
+    "thumbnail": "/assets/img/publication_preview/cscw25-hope_thumbnail.jpg",
+    "pdf": "/assets/pdf/cscw25-hope_paper.pdf",
+    "slides": "/assets/pdf/cscw25-hope_slides.pdf",
+    "html": "https://dl.acm.org/doi/10.1145/3715070.3748287",
+    "video": null,
+    "doi": "10.1145/3715070.3748287",
+    "keywords": ""
+  },
+  {
+    "id": "wolfe2025needsconscious",
+    "type": "article",
+    "order": 9,
+    "title": "Toward Needs-Conscious Design: Co-Designing a Human-Centered Framework for AI-Mediated Communication",
+    "authors": [
+      {
+        "display": "Robert Wolfe",
+        "first": "Robert",
+        "last": "Wolfe",
+        "isMe": false,
+        "url": "https://wolferobert3.github.io/"
+      },
+      {
+        "display": "Aayushi Dangol",
+        "first": "Aayushi",
+        "last": "Dangol",
+        "isMe": false,
+        "url": "https://adango26.github.io/"
+      },
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Alexis Hiniker",
+        "first": "Alexis",
+        "last": "Hiniker",
+        "isMe": false,
+        "url": "https://alexishiniker.com/"
+      }
+    ],
+    "venue": "AIES '25",
+    "venueLong": "Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society",
+    "year": 2025,
+    "abstract": "We introduce Needs-Conscious Design, a human-centered framework for AI-mediated communication that builds on the principles of Nonviolent Communication (NVC). We conducted an interview study with N=14 certified NVC trainers and a diary study and co-design with N=13 lay users of online communication technologies to understand how NVC might inform design that centers human relationships. We define three pillars of Needs-Conscious Design: Intentionality, Presence, and Receptiveness to Needs. Drawing on participant co-designs, we provide design concepts and illustrative examples for each of these pillars. We further describe a problematic emergent property of AI-mediated communication identified by participants, which we call Empathy Fog, and which is characterized by uncertainty over how much empathy, attention, and effort a user has actually invested via an AI-facilitated online interaction. Finally, because even well-intentioned designs may alter user behavior and process emotional data, we provide guiding questions for consentful Needs-Conscious Design, applying an affirmative consent framework used in social media contexts. Needs-Conscious Design offers a foundation for leveraging AI to facilitate human connection, rather than replacing or obscuring it.",
+    "bibtex": "@article{wolfe2025needsconscious,\n  title = {Toward Needs-Conscious Design: Co-Designing a Human-Centered Framework for AI-Mediated Communication},\n  author = {Wolfe, Robert and Dangol, Aayushi and Kim, JaeWon and Hiniker, Alexis},\n  journal = {Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society},\n  publisher = {Association for the Advancement of Artificial Intelligence (AAAI)},\n  location = {Madrid, Spain},\n  volume = {8},\n  number = {3},\n  pages = {2718-2729},\n  month = {October},\n  year = {2025},\n  doi = {10.1609/aies.v8i3.36751}\n}",
+    "selected": false,
+    "fullPaper": true,
+    "thumbnail": "/assets/img/publication_preview/aies25-needsconscious_thumbnail.jpg",
+    "pdf": "/assets/pdf/aies25-needsconscious_paper.pdf",
+    "slides": null,
+    "html": "https://doi.org/10.1609/aies.v8i3.36751",
+    "video": null,
+    "doi": "10.1609/aies.v8i3.36751",
+    "keywords": ""
+  },
+  {
+    "id": "soups25-kim-trust",
+    "type": "inproceedings",
+    "order": 10,
+    "title": "Trust-Enabled Privacy: Social Media Designs to Support Adolescent User Boundary Regulation",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Robert Wolfe",
+        "first": "Robert",
+        "last": "Wolfe",
+        "isMe": false,
+        "url": "https://wolferobert3.github.io/"
+      },
+      {
+        "display": "Ramya Bhagirathi Subramanian",
+        "first": "Ramya",
+        "last": "Bhagirathi Subramanian",
+        "isMe": false,
+        "url": null
+      },
+      {
+        "display": "Mei-Hsuan Lee",
+        "first": "Mei-Hsuan",
+        "last": "Lee",
+        "isMe": false,
+        "url": null
+      },
+      {
+        "display": "Jessica Colnago",
+        "first": "Jessica",
+        "last": "Colnago",
+        "isMe": false,
+        "url": "https://jessica.colnago.org/"
+      },
+      {
+        "display": "Alexis Hiniker",
+        "first": "Alexis",
+        "last": "Hiniker",
+        "isMe": false,
+        "url": "https://alexishiniker.com/"
+      }
+    ],
+    "venue": "SOUPS 2025",
+    "venueLong": "Twenty-First Symposium on Usable Privacy and Security (SOUPS 2025)",
+    "year": 2025,
+    "abstract": "Through a three-part co-design study involving 19 teens aged 13-18, we identify key barriers to effective boundary regulation on social media, including ambiguous audience expectations, social risks associated with oversharing, and the lack of design affordances that facilitate trust-building. Our findings reveal that while adolescents seek casual, frequent sharing to strengthen relationships, existing platform norms and designs often discourage such interactions, leading to withdrawal. To address these challenges, we introduce trust-enabled privacy as a design framework that recognizes trust, whether building or eroding, as central to boundary regulation. When trust is supported, boundary regulation becomes more adaptive and empowering; when it erodes, users default to self-censorship or withdrawal. We propose concrete design affordances, including guided disclosure, contextual audience segmentation, intentional engagement signaling, and trust-centered norms, to help platforms foster a more dynamic and nuanced privacy experience for teen social media users. By reframing privacy as a trust-driven process rather than a rigid control-based trade-off, this work provides empirical insights and actionable guidelines for designing social media environments that empower teens to manage their online presence while fostering meaningful social connections.",
+    "bibtex": "@inproceedings{soups25-kim-trust,\n  title = {Trust-Enabled Privacy: Social Media Designs to Support Adolescent User Boundary Regulation},\n  author = {Kim, JaeWon and Wolfe, Robert and Bhagirathi Subramanian, Ramya and Lee, Mei-Hsuan and Colnago, Jessica and Hiniker, Alexis},\n  booktitle = {Twenty-First Symposium on Usable Privacy and Security (SOUPS 2025)},\n  publisher = {USENIX Association},\n  address = {Seattle, WA},\n  pages = {495-514},\n  series = {SOUPS '25},\n  month = {September},\n  year = {2025},\n  isbn = {9781939133519},\n  language = {en}\n}",
+    "selected": true,
+    "fullPaper": true,
+    "thumbnail": "/assets/img/publication_preview/soups25-trust_thumbnail.jpg",
+    "pdf": "/assets/pdf/soups25-trust_paper.pdf",
+    "slides": "/assets/pdf/soups25-trust_slides.pdf",
+    "html": "https://www.usenix.org/conference/soups2025/presentation/kim",
+    "video": "https://www.youtube.com/watch?v=Ka_i22fjots",
+    "doi": "",
+    "keywords": ""
+  },
+  {
+    "id": "dangol2025mentalmodels",
+    "type": "inproceedings",
+    "order": 11,
+    "title": "Children's Mental Models of AI Reasoning: Implications for AI Literacy Education",
+    "authors": [
+      {
+        "display": "Aayushi Dangol",
+        "first": "Aayushi",
+        "last": "Dangol",
+        "isMe": false,
+        "url": "https://adango26.github.io/"
+      },
+      {
+        "display": "Robert Wolfe",
+        "first": "Robert",
+        "last": "Wolfe",
+        "isMe": false,
+        "url": "https://wolferobert3.github.io/"
+      },
+      {
+        "display": "Runhua Zhao",
+        "first": "Runhua",
+        "last": "Zhao",
+        "isMe": false,
+        "url": "https://ischool.uw.edu/people/phd/profile/runhz"
+      },
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Trushaa Ramanan",
+        "first": "Trushaa",
+        "last": "Ramanan",
+        "isMe": false,
+        "url": "https://www.trushaaramanan.com/about"
+      },
+      {
+        "display": "Katie Davis",
+        "first": "Katie",
+        "last": "Davis",
+        "isMe": false,
+        "url": "https://katiedavisresearch.com/"
+      },
+      {
+        "display": "Julie A. Kientz",
+        "first": "Julie A.",
+        "last": "Kientz",
+        "isMe": false,
+        "url": "https://ischool.uw.edu/people/faculty/profile/jkientz"
+      }
+    ],
+    "venue": "IDC '25",
+    "venueLong": "Proceedings of the 24th Interaction Design and Children",
+    "year": 2025,
+    "abstract": "As artificial intelligence (AI) advances in reasoning capabilities, most recently with the emergence of Large Reasoning Models (LRMs), understanding how children conceptualize AI's reasoning processes becomes critical for fostering AI literacy. While one of the \"Five Big Ideas\" in AI education highlights reasoning algorithms as central to AI decision-making, less is known about children's mental models in this area. Through a two-phase approach, consisting of a co-design session with 8 children followed by a field study with 106 children (grades 3-8), we identified three models of AI reasoning: Deductive, Inductive, and Inherent. Our findings reveal that younger children (grades 3-5) often attribute AI's reasoning to inherent intelligence, while older children (grades 6-8) recognize AI as a pattern recognizer. We highlight three tensions that surfaced in children's understanding of AI reasoning and conclude with implications for scaffolding AI curricula and designing explainable AI tools.",
+    "bibtex": "@inproceedings{dangol2025mentalmodels,\n  title = {Children's Mental Models of AI Reasoning: Implications for AI Literacy Education},\n  author = {Dangol, Aayushi and Wolfe, Robert and Zhao, Runhua and Kim, JaeWon and Ramanan, Trushaa and Davis, Katie and Kientz, Julie A.},\n  booktitle = {Proceedings of the 24th Interaction Design and Children},\n  publisher = {Association for Computing Machinery},\n  location = {Reykjavik, Iceland},\n  pages = {106-123},\n  month = {June},\n  year = {2025},\n  doi = {10.1145/3713043.3728856}\n}",
+    "selected": false,
+    "fullPaper": true,
+    "thumbnail": "/assets/img/publication_preview/idc25-aireasoning_thumbnail.jpg",
+    "pdf": "/assets/pdf/idc25-aireasoning_paper.pdf",
+    "slides": null,
+    "html": "https://doi.org/10.1145/3713043.3728856",
+    "video": null,
+    "doi": "10.1145/3713043.3728856",
+    "keywords": ""
+  },
+  {
+    "id": "kim2025dysfunctionalfear",
+    "type": "article",
+    "order": 12,
+    "title": "Privacy as Social Norm: Systematically Reducing Dysfunctional Privacy Concerns on Social Media",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Soobin Cho*",
+        "first": "Soobin",
+        "last": "Cho*",
+        "isMe": false,
+        "url": null
+      },
+      {
+        "display": "Robert Wolfe*",
+        "first": "Robert",
+        "last": "Wolfe*",
+        "isMe": false,
+        "url": null
+      },
+      {
+        "display": "Jishnu Hari Nair",
+        "first": "Jishnu Hari",
+        "last": "Nair",
+        "isMe": false,
+        "url": null
+      },
+      {
+        "display": "Alexis Hiniker",
+        "first": "Alexis",
+        "last": "Hiniker",
+        "isMe": false,
+        "url": "https://alexishiniker.com/"
+      }
+    ],
+    "venue": "CSCW '25",
+    "venueLong": "Proc. ACM Hum.-Comput. Interact.",
+    "year": 2025,
+    "abstract": "Through co-design interviews (N=19) and a design evaluation survey (N=136) with U.S. teens ages 13-18, we investigated teens' privacy management on social media. Our study revealed that 28% of teens with public accounts and 15% with private accounts experience \"dysfunctional fear,\" that is, fear that diminishes their quality of life or paralyzes them from taking necessary precautions. These fears fall into three categories: fear of uncontrolled audience reach, fear of online hostility, and fear of personal privacy missteps. While current approaches often emphasize individual vigilance and restrictive measures, our findings show this can paradoxically lead teens to either withdraw from beneficial social interactions or resign themselves to accept privacy violations, viewing them as inevitable. Drawing on teen input, we developed and evaluated ten design prototypes that emphasize empowerment over fear, system-wide explicit emphasis on privacy, clear privacy norms, and flexible controls. Survey results indicate teens perceive these approaches as effectively reducing privacy concerns while preserving social benefits. Our findings suggest that platforms will be more likely to protect teens' privacy and less likely to manufacture unnecessary fear if they include designs that minimize the impact on other users, have low trade-offs with existing features, require minimal user effort, and function independently of community behavior. Such designs include: 1) alerting users about potentially unintentional personal information disclosure and 2) following up on user reports.",
+    "bibtex": "@article{kim2025dysfunctionalfear,\n  title = {Privacy as Social Norm: Systematically Reducing Dysfunctional Privacy Concerns on Social Media},\n  author = {Kim, JaeWon and Cho, Soobin and Wolfe, Robert and Nair, Jishnu Hari and Hiniker, Alexis},\n  issue_date = {May 2025},\n  year = {2025},\n  publisher = {Association for Computing Machinery},\n  volume = {9},\n  number = {2},\n  pages = {1-39},\n  doi = {10.1145/3711049},\n  journal = {Proc. ACM Hum.-Comput. Interact.},\n  month = {May},\n  articleno = {CSCW151},\n  numpages = {39},\n  keywords = {adolescents, fear, privacy, social media, social norm, teens}\n}",
+    "selected": true,
+    "fullPaper": true,
+    "thumbnail": "/assets/img/publication_preview/cscw25-fear_thumbnail.jpg",
+    "pdf": "/assets/pdf/cscw25-fear_paper.pdf",
+    "slides": "/assets/pdf/cscw25-fear_slides.pdf",
+    "html": "https://dl.acm.org/doi/abs/10.1145/3711049",
+    "video": null,
+    "doi": "10.1145/3711049",
+    "keywords": "adolescents, fear, privacy, social media, social norm, teens"
+  },
+  {
+    "id": "davis2025emotions",
+    "type": "inproceedings",
+    "order": 13,
+    "title": "\"You Go Through So Many Emotions Scrolling Through Instagram\": How Teens Use Instagram To Regulate Their Emotions",
+    "authors": [
+      {
+        "display": "Katie Davis",
+        "first": "Katie",
+        "last": "Davis",
+        "isMe": false,
+        "url": "https://katiedavisresearch.com/"
+      },
+      {
+        "display": "Rotem Landesman",
+        "first": "Rotem",
+        "last": "Landesman",
+        "isMe": false,
+        "url": "https://rotem.land/"
+      },
+      {
+        "display": "Jina Yoon",
+        "first": "Jina",
+        "last": "Yoon",
+        "isMe": false,
+        "url": "https://scholar.google.com/citations?hl=en&user=wU19euwAAAAJ"
+      },
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Daniela E Munoz Lopez",
+        "first": "Daniela E",
+        "last": "Munoz Lopez",
+        "isMe": false,
+        "url": "https://psych.uw.edu/people/9572"
+      },
+      {
+        "display": "Lucia Magis-Weinberg",
+        "first": "Lucia",
+        "last": "Magis-Weinberg",
+        "isMe": false,
+        "url": "https://luciamagisweinberg.com/"
+      },
+      {
+        "display": "Alexis Hiniker",
+        "first": "Alexis",
+        "last": "Hiniker",
+        "isMe": false,
+        "url": "https://alexishiniker.com/"
+      }
+    ],
+    "venue": "CHI '25",
+    "venueLong": "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
+    "year": 2025,
+    "abstract": "Prior work has documented various ways that teens use social media to regulate their emotions. However, little is known about what these processes look like on a moment-by-moment basis. We conducted a diary study to investigate how teens (N=57, Mage=16.3 years) used Instagram to regulate their emotions. We identified three kinds of emotionally-salient drivers that brought teens to Instagram and two types of behaviors that impacted their emotional experiences on the platform. Teens described going to Instagram to escape, to engage, and to manage the demands of the platform. Once on Instagram, their primary behaviors consisted of mindless diversions and deliberate acts. Although teens reported many positive emotional responses, the variety, unpredictability, and habitual nature of their experiences revealed Instagram to be an unreliable tool for emotion regulation (ER). We present a model of teens' ER processes on Instagram and offer design considerations for supporting adolescent emotion regulation.",
+    "bibtex": "@inproceedings{davis2025emotions,\n  title = {\\\"You Go Through So Many Emotions Scrolling Through Instagram\\\": How Teens Use Instagram To Regulate Their Emotions},\n  author = {Davis, Katie and Landesman, Rotem and Yoon, Jina and Kim, JaeWon and Munoz Lopez, Daniela E and Magis-Weinberg, Lucia and Hiniker, Alexis},\n  booktitle = {Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems},\n  publisher = {Association for Computing Machinery},\n  location = {Yokohama, Japan},\n  pages = {1-16},\n  articleno = {1179},\n  numpages = {16},\n  month = {April},\n  year = {2025},\n  doi = {10.1145/3706598.3713844}\n}",
+    "selected": false,
+    "fullPaper": true,
+    "thumbnail": "/assets/img/publication_preview/chi25-emotions_thumbnail.jpg",
+    "pdf": "/assets/pdf/chi25-emotions_paper.pdf",
+    "slides": null,
+    "html": "https://doi.org/10.1145/3706598.3713844",
+    "video": null,
+    "doi": "10.1145/3706598.3713844",
+    "keywords": ""
+  },
+  {
+    "id": "arxiv-kim-hogwarts",
+    "type": "article",
+    "order": 14,
+    "title": "Social Media Should Feel Like Minecraft, Not Instagram: Youth Visions for Meaningful Social Connections through Fictional Inquiry",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Hyunsung Cho",
+        "first": "Hyunsung",
+        "last": "Cho",
+        "isMe": false,
+        "url": "https://hyunsungcho.com/"
+      },
+      {
+        "display": "Fannie Liu",
+        "first": "Fannie",
+        "last": "Liu",
+        "isMe": false,
+        "url": "https://fannieliu.com/"
+      },
+      {
+        "display": "Alexis Hiniker",
+        "first": "Alexis",
+        "last": "Hiniker",
+        "isMe": false,
+        "url": "https://alexishiniker.com/"
+      }
+    ],
+    "venue": "arXiv",
+    "venueLong": "arXiv e-prints",
+    "year": 2025,
+    "abstract": "We investigate youth visions for ideal remote social interactions, drawing on co-design interviews with 23 participants (aged 15-24) experienced with 3D gaming environments. Using a Fictional Inquiry (FI) method set in the Harry Potter universe, this research reveals that young people desire social media that functions more like immersive, navigable shared social spaces. Across these interviews, participants identified six key priorities for meaningful social connection over social media: intuitive social navigation, shared collaborative experiences, communal environments fostering close relationships, flexible self-presentation, intentional engagement, and playful social mechanics. We introduce the spatial integrity framework, a set of four interrelated design principles: spatial presence, spatial composition, spatial configuration, and spatial depth. Together, these principles outline how online spaces can be designed to feel more like meaningful environments, spaces where relationships can grow through shared presence, movement, and intentional interaction. Participants also described the FI process itself as meaningful, not only for generating new ideas but for empowering them to imagine and shape the future of social media.",
+    "bibtex": "@article{arxiv-kim-hogwarts,\n  title = {Social Media Should Feel Like Minecraft, Not Instagram: Youth Visions for Meaningful Social Connections through Fictional Inquiry},\n  author = {Kim, JaeWon and Cho, Hyunsung and Liu, Fannie and Hiniker, Alexis},\n  year = {2025},\n  journal = {arXiv e-prints},\n  pages = {arXiv:2502.06696},\n  eprint = {2502.06696},\n  archiveprefix = {arXiv},\n  primaryclass = {cs.HC}\n}",
+    "selected": true,
+    "fullPaper": false,
+    "thumbnail": "/assets/img/publication_preview/arxiv-hogwarts_thumbnail.jpg",
+    "pdf": "/assets/pdf/arxiv-hogwarts_paper.pdf",
+    "slides": null,
+    "html": "https://arxiv.org/abs/2502.06696",
+    "video": null,
+    "doi": "",
+    "keywords": ""
+  },
+  {
+    "id": "kim2025discord",
+    "type": "article",
+    "order": 15,
+    "title": "Discord's Design Encourages \"Third Place\" Social Media Experiences",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Thea Klein-Balajee",
+        "first": "Thea",
+        "last": "Klein-Balajee",
+        "isMe": false,
+        "url": "https://www.theakleinbalajee.com/"
+      },
+      {
+        "display": "Ryan M Kelly",
+        "first": "Ryan M",
+        "last": "Kelly",
+        "isMe": false,
+        "url": "https://www.rmit.edu.au/profiles/k/ryan-kelly"
+      },
+      {
+        "display": "Alexis Hiniker",
+        "first": "Alexis",
+        "last": "Hiniker",
+        "isMe": false,
+        "url": "https://alexishiniker.com/"
+      }
+    ],
+    "venue": "arXiv",
+    "venueLong": "arXiv e-prints",
+    "year": 2025,
+    "abstract": "In light of the diminishing presence of physical third places - informal gathering spaces essential for social connection - this study explores how the social media platform Discord fosters third-place experiences. Drawing on Oldenburg's conceptual framework, we analyze how Discord's design elements support the creation of virtual third places that foster both dyadic and community-based relationships. Through 25 semi-structured interviews with active Discord users, we identified 21 design elements aligned with Oldenburg's third-place characteristics. These elements cluster around four core principles: providing themed spaces for repeated interactions, supporting user autonomy and customization, facilitating mutually engaging activities, and enabling casual, low-pressure interactions. This work contributes to understanding how intentional platform design can cultivate virtual spaces that support meaningful social connections. The findings have implications for designing future social technologies that can help address growing concerns about social isolation in an increasingly digital world.",
+    "bibtex": "@article{kim2025discord,\n  title = {Discord's Design Encourages \\\"Third Place\\\" Social Media Experiences},\n  author = {Kim, JaeWon and Klein-Balajee, Thea and Kelly, Ryan M and Hiniker, Alexis},\n  journal = {arXiv e-prints},\n  pages = {arXiv: 2501.09951},\n  month = {January},\n  year = {2025},\n  eprint = {2501.09951}\n}",
+    "selected": false,
+    "fullPaper": false,
+    "thumbnail": "/assets/img/publication_preview/arxiv-discord_thumbnail.jpg",
+    "pdf": "/assets/pdf/arxiv-discord_paper.pdf",
+    "slides": null,
+    "html": "https://arxiv.org/abs/2501.09951",
+    "video": null,
+    "doi": "",
+    "keywords": ""
+  },
+  {
+    "id": "kim2024bereal",
+    "type": "article",
+    "order": 16,
+    "title": "\"Sharing, Not Showing Off\": How BeReal Approaches Authentic Self-Presentation on Social Media Through Its Design",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Robert Wolfe",
+        "first": "Robert",
+        "last": "Wolfe",
+        "isMe": false,
+        "url": "https://wolferobert3.github.io/"
+      },
+      {
+        "display": "Ishita Chordia",
+        "first": "Ishita",
+        "last": "Chordia",
+        "isMe": false,
+        "url": "https://scholar.google.com/citations?hl=en&user=FO6vbJQAAAAJ"
+      },
+      {
+        "display": "Katie Davis",
+        "first": "Katie",
+        "last": "Davis",
+        "isMe": false,
+        "url": "https://katiedavisresearch.com/"
+      },
+      {
+        "display": "Alexis Hiniker",
+        "first": "Alexis",
+        "last": "Hiniker",
+        "isMe": false,
+        "url": "https://alexishiniker.com/"
+      }
+    ],
+    "venue": "CSCW '24",
+    "venueLong": "Proceedings of the ACM on Human-Computer Interaction",
+    "year": 2024,
+    "abstract": "Adolescents are particularly vulnerable to the pressures created by social media, such as heightened self-consciousness and the need for extensive self-presentation. In this study, we investigate how BeReal, a social media platform designed to counter some of these pressures, influences adolescents' self-presentation behaviors. We interviewed 29 users aged 13-18 to understand their experiences with BeReal. We found that BeReal's design focuses on spontaneous sharing, including randomly timed daily notifications and reciprocal posting, discourages staged posts, encourages careful curation of the audience, and reduces pressure on self-presentation. The space created by BeReal offers benefits such as validating an unfiltered life and reframing social comparison, but its approach to self-presentation is sometimes perceived as limited or unappealing and, at times, even toxic. Drawing on this empirical data, we propose design guidelines for platforms that support authentic self-presentation while fostering reciprocity and expanding beyond spontaneous photo-sharing. These guidelines aim to enable users to portray themselves more comprehensively and accurately, ultimately supporting teens' developmental needs, particularly in building authentic relationships.",
+    "bibtex": "@article{kim2024bereal,\n  title = {\\\"Sharing, Not Showing Off\\\": How BeReal Approaches Authentic Self-Presentation on Social Media Through Its Design},\n  author = {Kim, JaeWon and Wolfe, Robert and Chordia, Ishita and Davis, Katie and Hiniker, Alexis},\n  journal = {Proceedings of the ACM on Human-Computer Interaction},\n  publisher = {Association for Computing Machinery (ACM)},\n  volume = {8},\n  number = {CSCW2},\n  pages = {1-32},\n  articleno = {370},\n  numpages = {32},\n  month = {November},\n  year = {2024},\n  doi = {10.1145/3686909},\n  issn = {2573-0142},\n  language = {en}\n}",
+    "selected": true,
+    "fullPaper": true,
+    "thumbnail": "/assets/img/publication_preview/cscw24-bereal_thumbnail.jpg",
+    "pdf": "/assets/pdf/cscw24-bereal_paper.pdf",
+    "slides": "/assets/pdf/cscw24-bereal_slides.pdf",
+    "html": "https://dl.acm.org/doi/10.1145/3686909",
+    "video": null,
+    "doi": "10.1145/3686909",
+    "keywords": ""
+  },
+  {
+    "id": "kim2024positech",
+    "type": "inproceedings",
+    "order": 17,
+    "title": "Envisioning new futures of positive social technology: Beyond paradigms of fixing, protecting, and preventing",
+    "authors": [
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Lindsay Popowski",
+        "first": "Lindsay",
+        "last": "Popowski",
+        "isMe": false,
+        "url": "https://lipopowski.github.io/"
+      },
+      {
+        "display": "Anna Fang",
+        "first": "Anna",
+        "last": "Fang",
+        "isMe": false,
+        "url": "https://annamfang.com/"
+      },
+      {
+        "display": "Cassidy Pyle",
+        "first": "Cassidy",
+        "last": "Pyle",
+        "isMe": false,
+        "url": "https://www.si.umich.edu/people/cassidy-pyle"
+      },
+      {
+        "display": "Guo Freeman",
+        "first": "Guo",
+        "last": "Freeman",
+        "isMe": false,
+        "url": "https://guof.people.clemson.edu/"
+      },
+      {
+        "display": "Ryan M Kelly",
+        "first": "Ryan M",
+        "last": "Kelly",
+        "isMe": false,
+        "url": "https://www.rmit.edu.au/profiles/k/ryan-kelly"
+      },
+      {
+        "display": "Angela Y. Lee",
+        "first": "Angela Y.",
+        "last": "Lee",
+        "isMe": false,
+        "url": "https://sml.stanford.edu/people/angela-lee"
+      },
+      {
+        "display": "Fannie Liu",
+        "first": "Fannie",
+        "last": "Liu",
+        "isMe": false,
+        "url": "https://fannieliu.com/"
+      },
+      {
+        "display": "Angela D. R. Smith",
+        "first": "Angela D. R.",
+        "last": "Smith",
+        "isMe": false,
+        "url": "https://angeladrsmith.com/"
+      },
+      {
+        "display": "Alexandra To",
+        "first": "Alexandra",
+        "last": "To",
+        "isMe": false,
+        "url": "https://www.alexandrato.com/"
+      },
+      {
+        "display": "Amy X. Zhang",
+        "first": "Amy X.",
+        "last": "Zhang",
+        "isMe": false,
+        "url": "https://homes.cs.washington.edu/~axz/"
+      }
+    ],
+    "venue": "CSCW '24 Workshop Proposal",
+    "venueLong": "Companion Publication of the 2024 Conference on Computer-Supported Cooperative Work and Social Computing",
+    "year": 2024,
+    "abstract": "Social technology research today largely focuses on mitigating the negative impacts of technology and, therefore, often misses the potential of technology to enhance human connections and well-being. However, we see a potential to shift towards a holistic view of social technology's impact on human flourishing. We introduce Positive Social Technology (Positech) , a framework that shifts emphasis toward leveraging social technologies to support and augment human flourishing. This workshop is organized around three themes relevant to Positech: 1) \"Exploring Relevant and Adjacent Research\" to define and widen the Positech scope with insights from related fields, 2) \"Projecting the Landscape of Positech\" for participants to outline the domain's key aspects and 3) \"Envisioning the Future of Positech,\" anchored around strategic planning towards a sustainable research community. Ultimately, this workshop will serve as a platform to shift the narrative of social technology research towards a more positive, human-centric approach. It will foster research that goes beyond fixing technologies to protect humans from harm, to also pursue enriching human experiences and connections through technology.",
+    "bibtex": "@inproceedings{kim2024positech,\n  title = {Envisioning new futures of positive social technology: Beyond paradigms of fixing, protecting, and preventing},\n  author = {Kim, JaeWon and Popowski, Lindsay and Fang, Anna and Pyle, Cassidy and Freeman, Guo and Kelly, Ryan M and Lee, Angela Y. and Liu, Fannie and Smith, Angela D. R. and To, Alexandra and Zhang, Amy X.},\n  booktitle = {Companion Publication of the 2024 Conference on Computer-Supported Cooperative Work and Social Computing},\n  publisher = {ACM},\n  location = {San Jose, Costa Rica},\n  pages = {701-704},\n  month = {November},\n  year = {2024},\n  doi = {10.1145/3678884.3681833}\n}",
+    "selected": true,
+    "fullPaper": false,
+    "thumbnail": "/assets/img/publication_preview/cscw24-positech_thumbnail.jpg",
+    "pdf": "/assets/pdf/cscw24-positech_paper.pdf",
+    "slides": null,
+    "html": "https://dl.acm.org/doi/10.1145/3678884.3681833",
+    "video": null,
+    "doi": "10.1145/3678884.3681833",
+    "keywords": ""
+  },
+  {
+    "id": "chordia2024-safety",
+    "type": "inproceedings",
+    "order": 18,
+    "title": "Tuning into the World: Designing Community Safety Technologies to Reduce Dysfunctional Fear of Crime",
+    "authors": [
+      {
+        "display": "Ishita Chordia",
+        "first": "Ishita",
+        "last": "Chordia",
+        "isMe": false,
+        "url": "https://scholar.google.com/citations?hl=en&user=FO6vbJQAAAAJ"
+      },
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Zhuoyan Liu",
+        "first": "Zhuoyan",
+        "last": "Liu",
+        "isMe": false,
+        "url": null
+      },
+      {
+        "display": "Hayley Park",
+        "first": "Hayley",
+        "last": "Park",
+        "isMe": false,
+        "url": "https://ischool.umd.edu/directory/hayley-park/"
+      },
+      {
+        "display": "Lesley Garrett",
+        "first": "Lesley",
+        "last": "Garrett",
+        "isMe": false,
+        "url": null
+      },
+      {
+        "display": "Sheena Erete",
+        "first": "Sheena",
+        "last": "Erete",
+        "isMe": false,
+        "url": null
+      },
+      {
+        "display": "Christopher A. Le Dantec",
+        "first": "Christopher A.",
+        "last": "Le Dantec",
+        "isMe": false,
+        "url": "https://ledantec.net/"
+      },
+      {
+        "display": "Jason C. Yip",
+        "first": "Jason C.",
+        "last": "Yip",
+        "isMe": false,
+        "url": "https://bigyipper.com/"
+      },
+      {
+        "display": "Alexis Hiniker",
+        "first": "Alexis",
+        "last": "Hiniker",
+        "isMe": false,
+        "url": "https://alexishiniker.com/"
+      }
+    ],
+    "venue": "DIS '24",
+    "venueLong": "Designing Interactive Systems Conference",
+    "year": 2024,
+    "abstract": "",
+    "bibtex": "@inproceedings{chordia2024-safety,\n  title = {Tuning into the World: Designing Community Safety Technologies to Reduce Dysfunctional Fear of Crime},\n  author = {Chordia, Ishita and Kim, JaeWon and Liu, Zhuoyan and Park, Hayley and Garrett, Lesley and Erete, Sheena and Le Dantec, Christopher A. and Yip, Jason C. and Hiniker, Alexis},\n  booktitle = {Designing Interactive Systems Conference},\n  publisher = {ACM},\n  location = {Copenhagen, Denmark},\n  pages = {3097-3116},\n  month = {July},\n  year = {2024},\n  doi = {10.1145/3643834.3661578}\n}",
+    "selected": false,
+    "fullPaper": true,
+    "thumbnail": "/assets/img/publication_preview/dis24-safety_thumbnail.jpg",
+    "pdf": "/assets/pdf/dis24-safety_paper.pdf",
+    "slides": null,
+    "html": "https://dl.acm.org/doi/fullHtml/10.1145/3643834.3661578",
+    "video": null,
+    "doi": "10.1145/3643834.3661578",
+    "keywords": ""
+  },
+  {
+    "id": "Landesman-2024-IInstagram-j",
+    "type": "inproceedings",
+    "order": 19,
+    "title": "\"I Just Don't Care Enough To Be Interested\": Teens' Moment-By-Moment Experiences on Instagram",
+    "authors": [
+      {
+        "display": "Rotem Landesman",
+        "first": "Rotem",
+        "last": "Landesman",
+        "isMe": false,
+        "url": "https://rotem.land/"
+      },
+      {
+        "display": "Jina Yoon",
+        "first": "Jina",
+        "last": "Yoon",
+        "isMe": false,
+        "url": "https://scholar.google.com/citations?hl=en&user=wU19euwAAAAJ"
+      },
+      {
+        "display": "JaeWon Kim",
+        "first": "JaeWon",
+        "last": "Kim",
+        "isMe": true,
+        "url": null
+      },
+      {
+        "display": "Daniela E Munoz Lopez",
+        "first": "Daniela E",
+        "last": "Munoz Lopez",
+        "isMe": false,
+        "url": "https://psych.uw.edu/people/9572"
+      },
+      {
+        "display": "Lucia Magis-Weinberg",
+        "first": "Lucia",
+        "last": "Magis-Weinberg",
+        "isMe": false,
+        "url": "https://luciamagisweinberg.com/"
+      },
+      {
+        "display": "Alexis Hiniker",
+        "first": "Alexis",
+        "last": "Hiniker",
+        "isMe": false,
+        "url": "https://alexishiniker.com/"
+      },
+      {
+        "display": "Katie Davis",
+        "first": "Katie",
+        "last": "Davis",
+        "isMe": false,
+        "url": "https://katiedavisresearch.com/"
+      }
+    ],
+    "venue": "IDC '24",
+    "venueLong": "Proceedings of the 23rd Annual ACM Interaction Design and Children Conference",
+    "year": 2024,
+    "abstract": "",
+    "bibtex": "@inproceedings{Landesman-2024-IInstagram-j,\n  title = {\\\"I Just Don't Care Enough To Be Interested\\\": Teens' Moment-By-Moment Experiences on Instagram},\n  author = {Landesman, Rotem and Yoon, Jina and Kim, JaeWon and Munoz Lopez, Daniela E and Magis-Weinberg, Lucia and Hiniker, Alexis and Davis, Katie},\n  booktitle = {Proceedings of the 23rd Annual ACM Interaction Design and Children Conference},\n  publisher = {ACM},\n  location = {Delft, Netherlands},\n  pages = {14-29},\n  month = {June},\n  year = {2024},\n  doi = {10.1145/3628516.3655812}\n}",
+    "selected": false,
+    "fullPaper": true,
+    "thumbnail": "/assets/img/publication_preview/idc24-instagram_thumbnail.jpg",
+    "pdf": "/assets/pdf/idc24-instagram_paper.pdf",
+    "slides": null,
+    "html": "https://dl.acm.org/doi/fullHtml/10.1145/3628516.3655812",
+    "video": null,
+    "doi": "10.1145/3628516.3655812",
+    "keywords": ""
+  }
+]

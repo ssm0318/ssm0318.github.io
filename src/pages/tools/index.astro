@@ -1,0 +1,20 @@
+---
+import LatexFlattenerTool from "../../components/LatexFlattenerTool.astro";
+import ToolsLayout from "../../layouts/ToolsLayout.astro";
+import {
+  DEFAULT_OVERLEAF_RELAY_URL,
+  normalizeOverleafRelayUrl,
+} from "../../lib/latex-tools/registry.mjs";
+
+const relayUrl = normalizeOverleafRelayUrl(
+  import.meta.env.PUBLIC_OVERLEAF_RELAY_URL ?? DEFAULT_OVERLEAF_RELAY_URL,
+);
+---
+
+<ToolsLayout
+  activeTool="latex-flattener"
+  title="LaTeX Project Flattener"
+  description="Turn a public Overleaf project or LaTeX source ZIP into one main.tex, one references.bib, and one attachments folder."
+>
+  <LatexFlattenerTool relayUrl={relayUrl} />
+</ToolsLayout>

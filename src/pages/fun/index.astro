@@ -1,0 +1,204 @@
+---
+import Base from "../../layouts/Base.astro";
+import videos from "../../data/fun.json";
+
+const firstVideo = videos[0];
+const withApi = (link) => `${link}${link.includes("?") ? "&" : "?"}enablejsapi=1`;
+---
+
+<Base title="♪♫♪ · JaeWon Kim">
+  <main class="site-shell academic-shell">
+    <section class="section fun-section" aria-labelledby="fun-title">
+      <div class="section-heading">
+        <div>
+          <h1 id="fun-title">♪♫♪</h1>
+        </div>
+      </div>    
+
+      <p class="fun-intro">
+        These are videos from a YouTube channel I led and ran with over 30 friends from college. Most of us didn't have any real experience in music or video, but everything you hear and see - <span>videos, vocals, instrumentals, mixing, mastering</span> - was produced by us. It was a community of people who shared a love for creating things together and finding art and beauty in the process :)
+      </p>
+
+      {
+        firstVideo && (
+          <>
+            <div class="fun-player">
+              <div class="fun-player-frame">
+                <iframe
+                  id="fun-active-iframe"
+                  src={withApi(firstVideo.link)}
+                  frameborder="0"
+                  allow="accelerometer; autoplay *; clipboard-write; encrypted-media *; gyroscope; picture-in-picture"
+                  allowfullscreen
+                />
+              </div>
+            </div>
+
+            <div class="fun-playlist">
+              <div class="fun-playlist-header">
+                <span class="fun-playlist-title">Other Videos</span>
+                <div class="fun-autoplay-control" aria-label="Autoplay">
+                  <span class="fun-autoplay-label fun-autoplay-off">Autoplay Off</span>
+                  <button id="fun-autoplay-button" class="fun-autoplay-switch" type="button" role="switch" aria-checked="false" aria-label="Toggle autoplay">
+                    <span class="fun-autoplay-knob" aria-hidden="true" />
+                  </button>
+                  <span class="fun-autoplay-label fun-autoplay-on">On</span>
+                </div>
+              </div>
+
+              <div class="fun-sidebar">
+                {
+                  videos.map((video, index) => (
+                    <button
+                      class={`fun-sidebar-item${index === 0 ? " active" : ""}`}
+                      data-src={video.link}
+                      type="button"
+                    >
+                      <img
+                        class="fun-sidebar-thumb"
+                        src={`https://img.youtube.com/vi/${video.videoId}/mqdefault.jpg`}
+                        alt=""
+                        loading="lazy"
+                      />
+                      <div class="fun-sidebar-text">
+                        <div class="fun-sidebar-title">{video.importance}. {video.title}</div>
+                        <div class="fun-sidebar-badges">
+                          {video.category.map((category) => <span class="badge">{category}</span>)}
+                        </div>
+                      </div>
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+          </>
+        )
+      }
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const iframe = document.getElementById("fun-active-iframe");
+        const autoplayControl = document.querySelector(".fun-autoplay-control");
+        const autoplayButton = document.getElementById("fun-autoplay-button");
+        const items = Array.from(document.querySelectorAll(".fun-sidebar-item"));
+        let player = null;
+        let autoplayEnabled = false;
+
+        if (!iframe || !autoplayControl || !autoplayButton || !items.length) return;
+
+        const buildSrc = (baseSrc, { autoplay }) => {
+          const separator = baseSrc.includes("?") ? "&" : "?";
+          let src = `${baseSrc}${separator}enablejsapi=1`;
+          if (autoplay) src += "&autoplay=1";
+          return src;
+        };
+
+        const extractVideoId = (baseSrc) => baseSrc.split("/embed/")[1].split("?")[0];
+
+        const updateAutoplayButton = () => {
+          autoplayControl.classList.toggle("active", autoplayEnabled);
+          autoplayButton.setAttribute("aria-checked", String(autoplayEnabled));
+        };
+
+        const selectItem = (item, { autoplay, scrollIntoView }) => {
+          items.forEach((entry) => entry.classList.remove("active"));
+          item.classList.add("active");
+
+          if (player && typeof player.loadVideoById === "function") {
+            const videoId = extractVideoId(item.dataset.src);
+            if (autoplay) {
+              player.loadVideoById(videoId);
+            } else {
+              player.cueVideoById(videoId);
+            }
+          } else {
+            iframe.src = buildSrc(item.dataset.src, { autoplay });
+          }
+
+          if (scrollIntoView) {
+            item.scrollIntoView({ block: "nearest" });
+          }
+        };
+
+        items.forEach((item) => {
+          item.addEventListener("click", () => {
+            selectItem(item, { autoplay: autoplayEnabled, scrollIntoView: false });
+          });
+        });
+
+        const isIdlePlayerState = (state) =>
+          window.YT && YT.PlayerState && (
+            state === YT.PlayerState.UNSTARTED ||
+            state === YT.PlayerState.ENDED ||
+            state === YT.PlayerState.CUED
+          );
+
+        const startAutoplayFromActiveItem = () => {
+          const activeItem = items.find((item) => item.classList.contains("active"));
+          if (!activeItem) return;
+
+          if (
+            player &&
+            typeof player.playVideo === "function" &&
+            typeof player.getPlayerState === "function" &&
+            !isIdlePlayerState(player.getPlayerState())
+          ) {
+            player.playVideo();
+            return;
+          }
+
+          selectItem(activeItem, { autoplay: true, scrollIntoView: false });
+        };
+
+        autoplayButton.addEventListener("click", () => {
+          autoplayEnabled = !autoplayEnabled;
+          updateAutoplayButton();
+
+          if (autoplayEnabled) {
+            startAutoplayFromActiveItem();
+          }
+        });
+
+        const getNextItem = () => {
+          const activeIndex = items.findIndex((item) => item.classList.contains("active"));
+          const nextIndex = activeIndex >= 0 ? (activeIndex + 1) % items.length : 0;
+          return items[nextIndex];
+        };
+
+        const handleVideoEnded = () => {
+          if (!autoplayEnabled) return;
+
+          const nextItem = getNextItem();
+          if (nextItem) {
+            selectItem(nextItem, { autoplay: true, scrollIntoView: true });
+          }
+        };
+
+        const initializeFunPlayer = () => {
+          if (player || !window.YT || !YT.Player) return;
+
+          player = new YT.Player("fun-active-iframe", {
+            events: {
+              onStateChange: (event) => {
+                if (event.data === YT.PlayerState.ENDED) {
+                  handleVideoEnded();
+                }
+              },
+            },
+          });
+        };
+
+        window.onYouTubeIframeAPIReady = initializeFunPlayer;
+
+        if (window.YT && YT.Player) {
+          initializeFunPlayer();
+        } else {
+          const apiTag = document.createElement("script");
+          apiTag.src = "https://www.youtube.com/iframe_api";
+          document.head.appendChild(apiTag);
+        }
+      });
+    </script>
+  </main>
+</Base>

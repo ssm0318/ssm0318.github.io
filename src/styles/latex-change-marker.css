@@ -1,0 +1,522 @@
+.marker-tool-heading,
+.marker-section-heading,
+.marker-result-heading,
+.marker-progress {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.marker-tool-heading {
+  margin-bottom: 0.85rem;
+}
+
+.marker-tool-heading h2,
+.marker-section-heading h2,
+.marker-progress h2,
+.marker-root h2,
+.marker-result h2 {
+  margin: 0;
+  color: var(--tools-ink);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+.marker-tool-heading > p,
+.marker-section-heading > p {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--tools-muted);
+  font-size: 0.84rem;
+  text-align: right;
+}
+
+.marker-workbench {
+  padding: clamp(1rem, 2.8vw, 1.75rem);
+  border: 1px solid var(--tools-rule-strong);
+  background: var(--tools-surface);
+}
+
+.marker-section-heading {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--tools-rule);
+}
+
+.marker-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-block: 1.25rem;
+}
+
+.marker-project {
+  display: grid;
+  min-width: 0;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--tools-rule);
+  background: var(--tools-canvas);
+}
+
+.marker-project h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.marker-project > label:not(.marker-drop-target),
+.marker-color-mode legend,
+.marker-media-options legend {
+  color: var(--tools-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.marker-project input[type="url"] {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--tools-rule-strong);
+  border-radius: 4px;
+  background: var(--tools-surface);
+  color: var(--tools-ink);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.marker-project input[type="file"] {
+  width: 100%;
+  color: var(--tools-muted);
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.marker-source-or {
+  color: var(--tools-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.marker-drop-target {
+  display: grid;
+  min-height: 4.5rem;
+  place-content: center;
+  border: 1px dashed #8499b0;
+  background: var(--tools-surface);
+  color: var(--tools-blue-strong);
+  cursor: pointer;
+  text-align: center;
+}
+
+.marker-drop-target span {
+  color: var(--tools-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.marker-drop-target.is-dragging {
+  border-color: var(--tools-blue);
+  background: var(--tools-blue-soft);
+}
+
+.marker-relay-notice {
+  margin: 0;
+  padding-left: 0.55rem;
+  border-left: 2px solid #b87700;
+  color: #684b12;
+  font-size: 0.74rem;
+}
+
+.marker-media-options,
+.marker-color-mode {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0;
+  padding: 1rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--tools-rule);
+}
+
+.marker-media-options legend,
+.marker-color-mode legend {
+  grid-column: 1 / -1;
+  margin-bottom: 0.4rem;
+  padding: 0;
+}
+
+.marker-media-options label,
+.marker-color-mode label {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.65rem;
+  border: 1px solid var(--tools-rule);
+  cursor: pointer;
+}
+
+.marker-media-options input,
+.marker-color-mode input,
+.change-review-item input {
+  flex: 0 0 auto;
+  accent-color: var(--tools-blue);
+}
+
+.marker-media-options label > span,
+.marker-color-mode label > span {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.marker-media-options small,
+.marker-color-mode small {
+  color: var(--tools-muted);
+  line-height: 1.35;
+}
+
+.marker-privacy {
+  display: flex;
+  gap: 0.5rem 1rem;
+  margin-top: 1rem;
+  padding: 0.7rem 0.8rem;
+  border-left: 2px solid var(--tools-blue);
+  background: var(--tools-blue-soft);
+  color: #334b6b;
+  font-size: 0.8rem;
+}
+
+.marker-start-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.change-marker-tool .primary-button,
+.change-marker-tool .secondary-button,
+.change-marker-tool .text-button {
+  display: inline-flex;
+  min-height: 2.55rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.change-marker-tool .primary-button {
+  border: 1px solid var(--tools-blue);
+  background: var(--tools-blue);
+  color: #fff;
+}
+
+.change-marker-tool .secondary-button {
+  border: 1px solid var(--tools-rule-strong);
+  background: var(--tools-surface);
+  color: var(--tools-blue-strong);
+}
+
+.change-marker-tool .text-button {
+  min-height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tools-blue-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.change-marker-tool button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.marker-progress,
+.marker-root,
+.marker-error,
+.marker-review,
+.marker-result {
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--tools-rule);
+}
+
+.marker-progress > div {
+  width: min(28rem, 100%);
+}
+
+.marker-progress p {
+  margin: 0 0 0.45rem;
+  color: var(--tools-muted);
+  font-family: var(--tools-mono);
+  font-size: 0.76rem;
+}
+
+.marker-progress progress {
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  margin-bottom: 0.6rem;
+  accent-color: var(--tools-blue);
+}
+
+.marker-root fieldset {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.75rem 0;
+  padding: 0;
+  border: 0;
+}
+
+.marker-root .root-choice-option {
+  display: flex;
+  min-width: 0;
+  gap: 0.55rem;
+  align-items: start;
+  padding: 0.65rem;
+  border: 1px solid var(--tools-rule);
+  cursor: pointer;
+}
+
+.marker-root .root-choice-option:has(input:checked) {
+  border-color: var(--tools-blue);
+  background: var(--tools-blue-soft);
+}
+
+.marker-root .root-choice-option code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.marker-root p,
+.marker-error p {
+  color: var(--tools-muted);
+}
+
+.marker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.marker-error {
+  border-top-color: #d38b8b;
+}
+
+.marker-error p {
+  color: #8a2525;
+}
+
+.marker-counts,
+.marker-result-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1rem 0;
+  border-top: 1px solid var(--tools-rule);
+  border-left: 1px solid var(--tools-rule);
+}
+
+.marker-result-summary {
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+}
+
+.marker-counts div,
+.marker-result-summary div {
+  padding: 0.65rem;
+  border-right: 1px solid var(--tools-rule);
+  border-bottom: 1px solid var(--tools-rule);
+}
+
+.marker-counts dt,
+.marker-result-summary dt {
+  color: var(--tools-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.marker-counts dd,
+.marker-result-summary dd {
+  overflow-wrap: anywhere;
+  margin: 0.12rem 0 0;
+  font-weight: 700;
+}
+
+.marker-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block: 1rem;
+}
+
+.marker-filters button {
+  padding: 0.42rem 0.65rem;
+  border: 1px solid var(--tools-rule-strong);
+  border-radius: 999px;
+  background: var(--tools-surface);
+  color: var(--tools-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.marker-filters button[aria-pressed="true"] {
+  border-color: var(--tools-blue);
+  background: var(--tools-blue-soft);
+  color: var(--tools-blue-strong);
+}
+
+.marker-review-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.change-review-item {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.25fr) minmax(0, 1fr) minmax(17rem, 0.55fr);
+  gap: 0.8rem;
+  align-items: start;
+  padding: 0.75rem;
+  border: 1px solid var(--tools-rule);
+}
+
+.change-review-item h3,
+.change-review-item p {
+  margin: 0;
+}
+
+.change-review-item h3 {
+  font-size: 0.78rem;
+}
+
+.change-excerpt {
+  overflow-wrap: anywhere;
+  color: var(--tools-ink);
+  font-family: var(--tools-mono);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.change-review-item fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.change-review-item legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.change-review-item label {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  color: var(--tools-muted);
+  font-size: 0.72rem;
+}
+
+.marker-show-more {
+  margin-top: 0.8rem;
+}
+
+.marker-review-actions {
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.marker-result-heading {
+  margin-bottom: 1rem;
+}
+
+.marker-warnings,
+.marker-review-warnings {
+  overflow-wrap: anywhere;
+  margin-block: 1rem;
+  padding: 0.75rem;
+  border-left: 3px solid #b87700;
+  background: #fff8e8;
+  color: #684b12;
+}
+
+.marker-warnings h3,
+.marker-warnings ul,
+.marker-review-warnings h3,
+.marker-review-warnings ul {
+  margin-bottom: 0;
+}
+
+.change-marker-tool [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 800px) {
+  .marker-tool-heading,
+  .marker-section-heading,
+  .marker-result-heading,
+  .marker-progress {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .marker-tool-heading > p,
+  .marker-section-heading > p {
+    text-align: left;
+  }
+
+  .marker-project-grid,
+  .marker-media-options,
+  .marker-color-mode {
+    grid-template-columns: 1fr;
+  }
+
+  .marker-media-options legend,
+  .marker-color-mode legend {
+    grid-column: auto;
+  }
+
+  .change-review-item {
+    grid-template-columns: 1fr;
+  }
+
+  .marker-result-summary,
+  .marker-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 520px) {
+  .marker-workbench {
+    padding: 0.85rem;
+  }
+
+  .marker-privacy {
+    flex-direction: column;
+  }
+
+  .marker-result-summary,
+  .marker-counts {
+    grid-template-columns: 1fr;
+  }
+
+  .marker-start-actions .primary-button,
+  .marker-result-heading .primary-button {
+    width: 100%;
+  }
+}

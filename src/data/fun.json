@@ -1,0 +1,367 @@
+[
+  {
+    "slug": "1_cheerleader",
+    "title": "Pentatonix (OMI cover) - Cheerleader",
+    "link": "https://www.youtube.com/embed/Wgd0SikK3B8?si=Z1MulZ2RvLWmdRed",
+    "importance": 1,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "Wgd0SikK3B8"
+  },
+  {
+    "slug": "2_badday",
+    "title": "Daniel Powter - Bad Day",
+    "link": "https://www.youtube.com/embed/d9lY7iuHBw4?si=diPO8ymQeKfn4616",
+    "importance": 2,
+    "category": [
+      "Video Production",
+      "Singing"
+    ],
+    "videoId": "d9lY7iuHBw4"
+  },
+  {
+    "slug": "3_puff",
+    "title": "Peter, Paul & Mary - Puff the Magic Dragon",
+    "link": "https://www.youtube.com/embed/yO4yNjypWI8?si=aXqPoutvYLX5_PCI",
+    "importance": 3,
+    "category": [
+      "Video Production",
+      "Singing"
+    ],
+    "videoId": "yO4yNjypWI8"
+  },
+  {
+    "slug": "4_whatdoiknow",
+    "title": "Ed Sheeran - What Do I Know?",
+    "link": "https://www.youtube.com/embed/AY6Pm5O5xaA?si=hCP53MyVIfYAGNuG",
+    "importance": 4,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "AY6Pm5O5xaA"
+  },
+  {
+    "slug": "5_seasonoflove",
+    "title": "박새별, 이한철 - 바야흐로 사랑의 계절",
+    "link": "https://www.youtube.com/embed/4E2QOsfZKC0?si=CyYppTAX16y4sce9",
+    "importance": 5,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "4E2QOsfZKC0"
+  },
+  {
+    "slug": "6_newlight",
+    "title": "John Mayer - New Light",
+    "link": "https://www.youtube.com/embed/-mVO7vggBoY?si=3f0RNpQo9LVLBHjX",
+    "importance": 6,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "-mVO7vggBoY"
+  },
+  {
+    "slug": "7_royals",
+    "title": "Pentatonix (Lorde cover) - Royals",
+    "link": "https://www.youtube.com/embed/aoDJGb2uN6A?si=4eBxttSXzgUD3SEQ",
+    "importance": 7,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "aoDJGb2uN6A"
+  },
+  {
+    "slug": "8_feelitstill",
+    "title": "Portugal. The Man - Feel It Still",
+    "link": "https://www.youtube.com/embed/egxqyzAYjNE?si=xXO66gcBAxGqVaHG",
+    "importance": 8,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "egxqyzAYjNE"
+  },
+  {
+    "slug": "9_bestpart",
+    "title": "Daniel Caesar (ft. H.E.R.) - Best Part",
+    "link": "https://www.youtube.com/embed/IRwVtgun8XY?si=KmSK8Y9VdI2FKsTh",
+    "importance": 9,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "IRwVtgun8XY"
+  },
+  {
+    "slug": "10_older",
+    "title": "Sasha Sloan - Older",
+    "link": "https://www.youtube.com/embed/yhVD_tf1itc?si=2OR7dvq8DXNwChsD",
+    "importance": 10,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "yhVD_tf1itc"
+  },
+  {
+    "slug": "11_sunflower",
+    "title": "Post Malone, Swae Lee - Sunflower",
+    "link": "https://www.youtube.com/embed/5CqHXyXPQbc?si=N3d8WtLX6ELBTOoj",
+    "importance": 11,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "5CqHXyXPQbc"
+  },
+  {
+    "slug": "12_yourdog",
+    "title": "Colde (ft. Crush) - Your Dog Love You",
+    "link": "https://www.youtube.com/embed/Bh-qD0jtI18?si=Hl4io8Z7tekUfIhU",
+    "importance": 12,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "Bh-qD0jtI18"
+  },
+  {
+    "slug": "13_hallucinating",
+    "title": "Elohim - Hallucinating",
+    "link": "https://www.youtube.com/embed/VSrv49oBtdk?si=W6ZMAMe5C436LDPJ",
+    "importance": 13,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "VSrv49oBtdk"
+  },
+  {
+    "slug": "14_freedom",
+    "title": "AKMU - Freedom",
+    "link": "https://www.youtube.com/embed/mbJP6JS_BTg?si=S1Tm3YpQwBoS9Lw4",
+    "importance": 14,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "mbJP6JS_BTg"
+  },
+  {
+    "slug": "15_chama",
+    "title": "구원찬 (Ku One Chan) - 차마 (Just Can't Say)",
+    "link": "https://www.youtube.com/embed/oH6fujqzhqc?si=bRb3OB_xZrYxjTWC",
+    "importance": 15,
+    "category": [
+      "Video Production",
+      "Singing"
+    ],
+    "videoId": "oH6fujqzhqc"
+  },
+  {
+    "slug": "16_coincidence",
+    "title": "적재 (Jukjae) - 우연을 믿어요 (I believe in coincidence)",
+    "link": "https://www.youtube.com/embed/QqroTlZPTpk?si=1Lig5w03fbwjh0Vf",
+    "importance": 16,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "QqroTlZPTpk"
+  },
+  {
+    "slug": "17_longdream",
+    "title": "새소년 (Se So Neon) - 긴 꿈 (Long Dream)",
+    "link": "https://www.youtube.com/embed/Xq25dEE2jeM?si=ArbdgZn979neb2Qh",
+    "importance": 17,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "Xq25dEE2jeM"
+  },
+  {
+    "slug": "18_inamanner",
+    "title": "Nouvelle Vague - In a Manner of Speaking",
+    "link": "https://www.youtube.com/embed/qUOemnnQndQ?si=irzvED68tFhceR74",
+    "importance": 18,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "qUOemnnQndQ"
+  },
+  {
+    "slug": "19_whiskey",
+    "title": "Alexander Jean - Whiskey and Morphine",
+    "link": "https://www.youtube.com/embed/NHOGUjAyp4A?si=qFMHOY7Y2QwkTJvr",
+    "importance": 19,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "NHOGUjAyp4A"
+  },
+  {
+    "slug": "20_today",
+    "title": "10cm - 오늘 밤은 어둠이 무서워요",
+    "link": "https://www.youtube.com/embed/FKJUDSK-T-c?si=28y2dK_Tjr-LYIjz",
+    "importance": 20,
+    "category": [
+      "Video Production",
+      "Singing"
+    ],
+    "videoId": "FKJUDSK-T-c"
+  },
+  {
+    "slug": "21_shineehonesty",
+    "title": "SHINee - 늘 그자리에 (Honesty)",
+    "link": "https://www.youtube.com/embed/7-FTLk0ivoI?si=df86nfCOIbG_Zn4j",
+    "importance": 21,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "7-FTLk0ivoI"
+  },
+  {
+    "slug": "22_autumn",
+    "title": "IU - 가을아침 (Autumn Morning)",
+    "link": "https://www.youtube.com/embed/T-U-6zkl7yw?si=rt3vMbzxE1I-jnjV",
+    "importance": 22,
+    "category": [
+      "Flute",
+      "Singing"
+    ],
+    "videoId": "T-U-6zkl7yw"
+  },
+  {
+    "slug": "23_nappa",
+    "title": "Crush - Nappa",
+    "link": "https://www.youtube.com/embed/jRngfkSdPgw?si=4jO7ZnWGSxrPwlr5",
+    "importance": 23,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "jRngfkSdPgw"
+  },
+  {
+    "slug": "24_stay",
+    "title": "Blackpink - Stay",
+    "link": "https://www.youtube.com/embed/3nVzW6YZcUg?si=9tQ5F9elv1BtySk5",
+    "importance": 24,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "3nVzW6YZcUg"
+  },
+  {
+    "slug": "25_memories",
+    "title": "Maroon 5 - Memories",
+    "link": "https://www.youtube.com/embed/rhwfMjf4seg?si=yn0_rOmBizp4pa7v",
+    "importance": 25,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "rhwfMjf4seg"
+  },
+  {
+    "slug": "26_eternalsunshine",
+    "title": "Jhene Aiko - Eternal Sunshine",
+    "link": "https://www.youtube.com/embed/4yGoEuu_TWw?si=T4mLy1fTcpCprkGE",
+    "importance": 26,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "4yGoEuu_TWw"
+  },
+  {
+    "slug": "27_honesty",
+    "title": "Pink Sweat$ - Honesty",
+    "link": "https://www.youtube.com/embed/jt-x_x1sJRk?si=wF3t50Jxp55zGRO0",
+    "importance": 27,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "jt-x_x1sJRk"
+  },
+  {
+    "slug": "28_letmedownslowly",
+    "title": "Alec Benjamin - Let Me Down Slowly",
+    "link": "https://www.youtube.com/embed/lhJ-LrmNnW4?si=K0dOv7yoeKLAz39Z",
+    "importance": 28,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "lhJ-LrmNnW4"
+  },
+  {
+    "slug": "29_instagram",
+    "title": "Dean - Instagram",
+    "link": "https://www.youtube.com/embed/9F161aZWT3A?si=p2z79NTkQyDSq78M",
+    "importance": 29,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "9F161aZWT3A"
+  },
+  {
+    "slug": "30_signal",
+    "title": "김사월 (Kim Sawol) - 접속 (Signal)",
+    "link": "https://www.youtube.com/embed/au3oYaM4eLE?si=eMT27qIXaVtTwb70",
+    "importance": 30,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "au3oYaM4eLE"
+  },
+  {
+    "slug": "31_sixfeetunder",
+    "title": "Billie Eilish - Six Feet Under",
+    "link": "https://www.youtube.com/embed/CXDq3W7llKw?si=iYXLO4P_bPCdD1g0",
+    "importance": 31,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "CXDq3W7llKw"
+  },
+  {
+    "slug": "32_supermarket",
+    "title": "Ed Sheeran - Supermarket Flowers",
+    "link": "https://www.youtube.com/embed/myATlUmOzUQ?si=kDXR-1Pc8mKy_X8x",
+    "importance": 32,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "myATlUmOzUQ"
+  },
+  {
+    "slug": "33_imsotired",
+    "title": "Lauv & Troye Sivan - i'm so tired",
+    "link": "https://www.youtube.com/embed/tvGBhkgW274?si=eJGJZU8hCCxzf9LN",
+    "importance": 33,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "tvGBhkgW274"
+  },
+  {
+    "slug": "34_sometimes",
+    "title": "가을 방학 - 가끔 미치도록 네가 안고 싶어질 때가 있어",
+    "link": "https://www.youtube.com/embed/s8gNsbZH0tA?si=o4ZTc5JT2KX7YKfN",
+    "importance": 34,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "s8gNsbZH0tA"
+  },
+  {
+    "slug": "35_vineyard",
+    "title": "Oohyo - Vineyard",
+    "link": "https://www.youtube.com/embed/9-MfZv1HWh8?si=47nahWoTzoQYqov2",
+    "importance": 35,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "9-MfZv1HWh8"
+  },
+  {
+    "slug": "36_nevernot",
+    "title": "Lauv - Never Not",
+    "link": "https://www.youtube.com/embed/w11wIDjn0N8?si=TYK7iwoIq-lREUOV",
+    "importance": 36,
+    "category": [
+      "Singing"
+    ],
+    "videoId": "w11wIDjn0N8"
+  }
+]

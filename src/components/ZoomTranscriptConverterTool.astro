@@ -1,0 +1,79 @@
+---
+import "../styles/zoom-transcript-converter.css";
+---
+
+<section class="zoom-transcript-converter" data-zoom-transcript-converter aria-labelledby="zoom-transcript-title">
+  <header class="zoom-tool-heading">
+    <h2 id="zoom-transcript-title">Zoom Transcript Converter</h2>
+    <p>Clean transcript exports and download TXT or DOCX files.</p>
+  </header>
+
+  <div class="zoom-workbench">
+    <section class="zoom-source" aria-labelledby="zoom-source-title">
+      <h2 id="zoom-source-title">Transcript files</h2>
+      <p>Choose VTT or TXT exports. Up to 100 files, 10 MiB each, and 50 MiB total.</p>
+      <label class="zoom-drop-target" for="zoom-transcript-source" data-drop-target>
+        <strong>Choose transcripts or drop them here</strong>
+        <span>VTT and TXT files only</span>
+      </label>
+      <input id="zoom-transcript-source" data-file-input type="file" accept=".vtt,.txt,text/vtt,text/plain" multiple />
+      <aside class="zoom-privacy" aria-label="Privacy details">Your transcripts and cleaned files stay in this tab and are not stored.</aside>
+      <ul class="zoom-file-ledger" data-file-ledger hidden aria-label="Selected transcript files"></ul>
+    </section>
+
+    <section class="zoom-settings" data-settings aria-labelledby="zoom-settings-title">
+      <h2 id="zoom-settings-title">Cleanup settings</h2>
+      <fieldset>
+        <legend>Output format</legend>
+        <label><input data-output-docx type="radio" name="output-format" value="docx" checked /> DOCX</label>
+        <label><input data-output-txt type="radio" name="output-format" value="txt" /> TXT</label>
+        <label><input data-output-both type="radio" name="output-format" value="both" /> Both</label>
+      </fieldset>
+      <label><input data-anonymize checked type="checkbox" /> Replace participant names with the ID in each filename</label>
+      <label for="zoom-preserved-names">Names to keep unchanged</label>
+      <textarea id="zoom-preserved-names" data-preserved-names rows="3">JaeWon Kim
+Thea Klein-Balajee</textarea>
+      <label><input data-merge-speakers checked type="checkbox" /> Merge consecutive turns from the same speaker</label>
+      <label><input data-include-timestamps checked type="checkbox" /> Include timestamps</label>
+      <div class="zoom-actions">
+        <button class="zoom-primary-button" data-convert type="button" disabled>Convert transcripts</button>
+        <button class="zoom-text-button" data-clear type="button">Clear all</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="zoom-progress" data-progress-panel hidden aria-labelledby="zoom-progress-title">
+    <h2 id="zoom-progress-title">Converting transcripts</h2>
+    <p data-status role="status" aria-live="polite" aria-atomic="true">Waiting for transcripts.</p>
+    <progress data-progress aria-label="Transcript conversion progress"></progress>
+    <button class="zoom-text-button" data-cancel type="button">Cancel and reset</button>
+  </section>
+
+  <section class="zoom-error" data-error hidden role="alert" aria-live="assertive" aria-atomic="true">
+    <h2 tabindex="-1">Transcripts could not be converted</h2>
+    <p data-error-message>Review the file list and try again.</p>
+    <ul data-failures></ul>
+  </section>
+
+  <section class="zoom-result" data-result hidden aria-labelledby="zoom-result-title">
+    <h2 id="zoom-result-title" tabindex="-1">Cleaned transcripts ready</h2>
+    <p data-result-summary></p>
+    <section data-result-failures hidden aria-labelledby="zoom-result-failures-title">
+      <h3 id="zoom-result-failures-title">Files that could not be converted</h3>
+      <ul data-result-failure-list></ul>
+    </section>
+    <h3 data-preview-heading>Preview</h3>
+    <select id="zoom-preview-select" data-preview-select aria-label="Preview transcript"></select>
+    <pre data-preview aria-label="Cleaned transcript preview"></pre>
+    <div class="zoom-actions">
+      <a class="zoom-secondary-button" data-download>Download</a>
+      <button class="zoom-text-button" data-another type="button">Convert another batch</button>
+    </div>
+  </section>
+</section>
+
+<script>
+  import { createZoomTranscriptConverterClient } from "../lib/zoom-transcript-converter/client.mjs";
+  const root = document.querySelector("[data-zoom-transcript-converter]");
+  if (root instanceof HTMLElement) createZoomTranscriptConverterClient(root);
+</script>

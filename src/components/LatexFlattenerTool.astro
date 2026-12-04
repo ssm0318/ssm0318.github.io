@@ -1,0 +1,158 @@
+---
+import "../styles/latex-flattener.css";
+
+const { relayUrl = "" } = Astro.props;
+---
+
+<section
+  class="flattener-tool"
+  data-latex-flattener
+  data-relay-url={relayUrl}
+  aria-labelledby="flattener-tool-title"
+>
+  <header class="flattener-tool-heading">
+    <h2 id="flattener-tool-title">LaTeX Project Flattener</h2>
+    <p>Download a public Overleaf project or source ZIP as one editable project folder.</p>
+  </header>
+
+  <section class="workbench" aria-labelledby="workbench-title">
+    <div class="workbench-heading">
+      <h2 id="workbench-title">Project source</h2>
+      <p>Choose a public Overleaf link or a local ZIP.</p>
+    </div>
+
+    <div class="source-grid">
+      <div
+        class="source-panel link-panel"
+        role="group"
+        aria-labelledby="overleaf-url-label"
+        data-url-group
+      >
+        <label id="overleaf-url-label" for="overleaf-url">Paste a public Overleaf view link</label>
+        <p class="field-note">Use an anonymous <code>/read/</code> link with its <code>#</code> access hash.</p>
+        <div class="input-action">
+          <input
+            id="overleaf-url"
+            type="url"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="https://www.overleaf.com/read/…#…"
+          />
+          <button class="primary-button" type="button" data-import-button>Import project</button>
+        </div>
+        <p class="relay-notice" data-relay-notice hidden>
+          Link import is not configured on this deployment. ZIP upload still works.
+        </p>
+      </div>
+
+      <div class="source-divider" aria-hidden="true"><span>or</span></div>
+
+      <div class="source-panel upload-panel">
+        <label for="project-zip">Upload a LaTeX source ZIP</label>
+        <p class="field-note">Downloaded from Overleaf or assembled from a local LaTeX project.</p>
+        <label class="drop-target" for="project-zip" data-drop-target>
+          <span class="drop-target-title">Choose a ZIP or drop it here</span>
+          <span class="drop-target-limit">Up to 100 MiB compressed</span>
+        </label>
+        <input id="project-zip" name="project-zip" type="file" accept=".zip,application/zip" />
+      </div>
+    </div>
+
+    <div class="output-title">
+      <label for="output-title">Output project title <span>(optional)</span></label>
+      <input
+        id="output-title"
+        type="text"
+        maxlength="120"
+        autocomplete="off"
+        spellcheck="false"
+        aria-describedby="output-title-note"
+        placeholder="Use the source project name"
+      />
+      <p id="output-title-note" class="field-note">
+        Names both the downloaded ZIP and its one top-level project folder.
+      </p>
+    </div>
+
+    <fieldset class="media-options">
+      <legend>Output contents</legend>
+      <label>
+        <input type="radio" name="media-mode" value="include" checked />
+        <span><strong>Keep all project files</strong><small>Preserve TeX, BibTeX, styles, figures, and other files at their original paths.</small></span>
+      </label>
+      <label>
+        <input type="radio" name="media-mode" value="omit" />
+        <span><strong>TeX and BibTeX files only</strong><small>Smaller editable source ZIP; add missing assets back before compiling if needed.</small></span>
+      </label>
+    </fieldset>
+
+    <aside class="privacy-note" aria-label="Privacy details">
+      <strong>Private processing.</strong>
+      <span>This static site does not store your files, pasted text, or generated outputs. A public Overleaf link is retrieved only to prepare your download.</span>
+    </aside>
+
+    <section class="process-panel" data-progress-panel hidden aria-labelledby="progress-title">
+      <h2 id="progress-title">Processing project</h2>
+      <div class="progress-copy">
+        <p role="status" aria-live="polite" aria-atomic="true" data-status>Ready for a project.</p>
+        <progress data-progress aria-label="Conversion progress"></progress>
+        <button class="text-button" type="button" data-cancel hidden>Cancel and reset</button>
+      </div>
+    </section>
+
+    <section class="root-panel" data-root-panel hidden aria-labelledby="root-title" aria-live="polite">
+      <h2 id="root-title" tabindex="-1">Choose the main document</h2>
+      <p>More than one standalone document is present. Pick the one this output should follow.</p>
+      <fieldset data-root-options aria-labelledby="root-title"></fieldset>
+      <div class="root-actions">
+        <button class="primary-button" type="button" data-choose-root>Continue with this document</button>
+        <button class="text-button" type="button" data-root-cancel data-reset>Cancel and reset</button>
+      </div>
+    </section>
+
+    <section class="error-panel" data-error hidden role="alert" aria-live="assertive" aria-atomic="true">
+      <p>The project could not be processed.</p>
+      <button class="secondary-button" type="button" data-reset>Reset and try again</button>
+    </section>
+
+    <section class="result-panel" data-result hidden aria-labelledby="result-title" aria-live="polite">
+      <div class="result-heading">
+        <h2 id="result-title" tabindex="-1">Editable project ZIP ready</h2>
+        <a class="primary-button download-button" data-download>Download project ZIP</a>
+      </div>
+      <dl class="result-summary">
+        <div><dt>Input</dt><dd data-summary-input>—</dd></div>
+        <div><dt>Output file</dt><dd><code data-summary-output>—</code></dd></div>
+        <div><dt>Project folder</dt><dd><code data-summary-folder>—</code></dd></div>
+        <div><dt>Root</dt><dd><code data-summary-root>—</code></dd></div>
+        <div><dt>Root selection</dt><dd data-summary-root-reason>—</dd></div>
+        <div><dt>TeX source files</dt><dd data-summary-sources>0</dd></div>
+        <div><dt>Bibliography files</dt><dd data-summary-bib-files>0</dd></div>
+        <div><dt>Other files included</dt><dd data-summary-attachments>0</dd></div>
+        <div><dt>Files left out</dt><dd data-summary-omitted>0</dd></div>
+        <div><dt>Total files</dt><dd data-summary-total>0</dd></div>
+      </dl>
+      <details class="file-manifest">
+        <summary>View included file paths</summary>
+        <div>
+          <section><h3>TeX source</h3><ul data-source-paths></ul></section>
+          <section><h3>Bibliography</h3><ul data-bibliography-paths></ul></section>
+          <section><h3>Other files</h3><ul data-attachment-paths></ul></section>
+        </div>
+      </details>
+      <div class="warning-panel" data-warning-panel hidden>
+        <h3>Review these notes</h3>
+        <ul data-warnings></ul>
+      </div>
+      <button class="text-button" type="button" data-reset>Package another project</button>
+    </section>
+  </section>
+</section>
+
+<script>
+  import { createLatexFlattenerClient } from "../lib/latex-flattener/client.mjs";
+
+  const root = document.querySelector("[data-latex-flattener]");
+  if (root instanceof HTMLElement) createLatexFlattenerClient(root);
+</script>

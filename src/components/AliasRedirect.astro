@@ -1,0 +1,27 @@
+---
+const {
+  target,
+  label = target,
+  title = "Redirecting · JaeWon Kim",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>{title}</title>
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(`${target}${window.location.search}${window.location.hash}`);
+    </script>
+  </head>
+  <body>
+    <main>
+      <p>Redirecting to <a href={target}>{label}</a>.</p>
+    </main>
+  </body>
+</html>

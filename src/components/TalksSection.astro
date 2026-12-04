@@ -1,0 +1,39 @@
+---
+const { talks } = Astro.props;
+
+const talkDetails = (talk) =>
+  [talk.host, talk.hostPerson && `Host: ${talk.hostPerson}`, talk.location].filter(Boolean);
+---
+
+<section class="section talks-teaching-section talks-section" id="talks-teaching" aria-labelledby="talks-title">
+  <div class="section-heading talks-heading">
+    <div>
+      <h2 id="talks-title">Selected Talks</h2>
+    </div>
+  </div>
+
+  <ul class="activity-list talks-list">
+    {
+      talks.map((talk) => (
+        <li class:list={["activity-item", { "is-guest-lecture": talk.kind === "Guest lecture" }]}>
+          <div class="activity-date">{talk.date}</div>
+          <div class="activity-body">
+            <div class="activity-kind">{talk.kind || "Talk"}</div>
+            <p class="activity-title">{talk.title}</p>
+            <p class="activity-meta">
+              {talkDetails(talk).map((detail) => <span>{detail}</span>)}
+            </p>
+            {
+              talk.abstract && (
+                <div class="activity-abstract">
+                  <span>Abstract</span>
+                  <p>{talk.abstract}</p>
+                </div>
+              )
+            }
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

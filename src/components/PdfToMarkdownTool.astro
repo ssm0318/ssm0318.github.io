@@ -1,0 +1,136 @@
+---
+import "../styles/pdf-to-markdown.css";
+---
+
+<section
+  class="pdf-to-markdown-tool"
+  data-pdf-to-markdown
+  aria-labelledby="pdf-to-markdown-title"
+>
+  <header class="pdf-tool-heading">
+    <h2 id="pdf-to-markdown-title">PDF to Markdown</h2>
+    <p>Extract selectable PDF text into editable Markdown.</p>
+  </header>
+
+  <section class="pdf-workbench" aria-labelledby="pdf-source-title">
+    <h2 id="pdf-source-title">PDF files</h2>
+    <p>Choose text-based PDFs. Scanned PDFs need OCR and are not supported yet.</p>
+    <label class="pdf-drop-target" for="pdf-source" data-drop-target>
+      <strong>Choose PDFs or drop them here</strong>
+      <span>Up to 20 PDFs · 50 MiB and 500 pages each · 250 MiB total</span>
+    </label>
+    <input
+      id="pdf-source"
+      data-file-input
+      type="file"
+      accept=".pdf,application/pdf"
+      multiple
+    />
+    <aside class="pdf-privacy" aria-label="Privacy details">
+      <strong>Private processing.</strong>
+      <span>Your PDFs and Markdown stay in this tab and are not stored.</span>
+    </aside>
+    <ul
+      class="pdf-file-ledger"
+      data-file-ledger
+      hidden
+      aria-label="Selected PDF files"
+    ></ul>
+  </section>
+
+  <section
+    class="pdf-progress"
+    data-progress-panel
+    hidden
+    aria-labelledby="pdf-progress-title"
+  >
+    <h2 id="pdf-progress-title">Extracting PDF</h2>
+    <p data-status role="status" aria-live="polite" aria-atomic="true">
+      Preparing the PDF.
+    </p>
+    <progress data-progress aria-label="PDF extraction progress"></progress>
+    <button class="pdf-text-button" type="button" data-cancel>
+      Cancel and reset
+    </button>
+  </section>
+
+  <section
+    class="pdf-error"
+    data-error
+    hidden
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+  >
+    <h2 tabindex="-1">The PDF could not be converted</h2>
+    <p data-error-message>The PDF could not be processed.</p>
+    <button class="pdf-secondary-button" type="button" data-reset>
+      Reset and try again
+    </button>
+  </section>
+
+  <section
+    class="pdf-result"
+    data-result
+    hidden
+    aria-labelledby="pdf-result-title"
+  >
+    <h2 id="pdf-result-title" tabindex="-1">Markdown files ready</h2>
+    <p data-result-summary role="status" aria-live="polite" aria-atomic="true"></p>
+    <section
+      class="pdf-result-failures"
+      data-result-failures
+      hidden
+      aria-labelledby="pdf-result-failures-title"
+    >
+      <h3 id="pdf-result-failures-title">PDFs that could not be converted</h3>
+      <ul data-result-failure-list></ul>
+    </section>
+    <div class="pdf-result-select" data-result-select-wrap hidden>
+      <label for="pdf-result-select">Markdown file</label>
+      <select
+        id="pdf-result-select"
+        data-result-select
+        aria-label="Markdown file"
+      ></select>
+    </div>
+    <dl data-summary>
+      <div><dt>Pages</dt><dd data-summary-pages>0</dd></div>
+      <div><dt>Words</dt><dd data-summary-words>0</dd></div>
+      <div><dt>Headings</dt><dd data-summary-headings>0</dd></div>
+      <div><dt>List items</dt><dd data-summary-list-items>0</dd></div>
+      <div><dt>Tables</dt><dd data-summary-tables>0</dd></div>
+      <div><dt>Pages without text</dt><dd data-summary-empty-pages>0</dd></div>
+    </dl>
+    <div class="pdf-warnings" data-warning-panel hidden>
+      <h3>Review these notes</h3>
+      <ul data-warnings></ul>
+    </div>
+    <label class="pdf-output-label" for="markdown-output">Markdown output</label>
+    <textarea
+      id="markdown-output"
+      data-markdown-output
+      spellcheck="false"
+    ></textarea>
+    <div class="pdf-result-actions">
+      <button class="pdf-primary-button" type="button" data-copy>
+        Copy selected Markdown
+      </button>
+      <button class="pdf-secondary-button" type="button" data-download>
+        Download .md
+      </button>
+      <a data-download-anchor hidden></a>
+      <button class="pdf-text-button" type="button" data-reset>
+        Convert another batch
+      </button>
+      <p data-copy-status role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </section>
+</section>
+
+<script>
+  import { createPdfToMarkdownClient } from "../lib/pdf-to-markdown/client.mjs";
+
+  const root = document.querySelector("[data-pdf-to-markdown]");
+  if (root instanceof HTMLElement) createPdfToMarkdownClient(root);
+</script>

@@ -1,0 +1,155 @@
+.tools-page {
+  --tools-canvas: #f6f8fb;
+  --tools-surface: #ffffff;
+  --tools-ink: #172033;
+  --tools-muted: #5f6b7a;
+  --tools-rule: #d5dde8;
+  --tools-rule-strong: #aebdce;
+  --tools-blue: #006bff;
+  --tools-blue-strong: #004fc7;
+  --tools-blue-soft: #edf4ff;
+  --tools-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  flex: 1 0 auto;
+  background: var(--tools-canvas);
+  color: var(--tools-ink);
+}
+
+.tools-header {
+  border-bottom: 1px solid var(--tools-rule);
+  background: var(--tools-surface);
+}
+
+.tools-header-inner {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tools-shell {
+  padding-block: 1.5rem 4rem;
+}
+
+.tools-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 1rem;
+}
+
+.tools-title h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 1.8rem);
+  font-weight: 720;
+  letter-spacing: -0.02em;
+}
+
+.tools-tabs {
+  border-bottom: 1px solid var(--tools-rule);
+}
+
+.tools-tabs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tools-tabs a {
+  position: relative;
+  display: block;
+  padding: 0.68rem 0 0.72rem;
+  color: var(--tools-muted);
+  font-size: 0.88rem;
+  font-weight: 680;
+  text-decoration: none;
+}
+
+.tools-tabs a:hover {
+  color: var(--tools-ink);
+}
+
+.tools-tabs a[aria-current="page"] {
+  color: var(--tools-ink);
+}
+
+.tools-tabs a[aria-current="page"]::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--tools-blue);
+  content: "";
+}
+
+.tools-workspace {
+  padding-top: 1.35rem;
+}
+
+.citation-library-bridge {
+  max-width: 40rem;
+  padding: 1.25rem;
+  border: 1px solid var(--tools-rule);
+  border-radius: 0.5rem;
+  background: var(--tools-surface);
+}
+
+.citation-library-bridge h2,
+.citation-library-bridge p {
+  margin: 0;
+}
+
+.citation-library-bridge h2 {
+  font-size: 1.08rem;
+}
+
+.citation-library-bridge p {
+  margin-top: 0.45rem;
+  color: var(--tools-muted);
+}
+
+.citation-library-bridge a {
+  display: inline-block;
+  margin-top: 0.85rem;
+  color: var(--tools-blue-strong);
+  font-weight: 680;
+}
+
+.tools-page :is(a, button, input, select, textarea, label[for], summary, [tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--tools-blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .tools-header-inner {
+    min-height: 3.35rem;
+  }
+
+  .tools-shell {
+    width: min(100% - 24px, 1040px);
+    padding-block: 1.1rem 3rem;
+  }
+
+  .tools-title {
+    display: block;
+    padding-bottom: 0.8rem;
+  }
+
+  .tools-tabs ul {
+    gap: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-page *,
+  .tools-page *::before,
+  .tools-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
