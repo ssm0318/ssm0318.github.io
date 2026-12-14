@@ -222,16 +222,7 @@ export function createLatexChangeMarkerClient(root, options = {}) {
   const revised = sourceSide(root, "revised");
   const zipGuides = new Map([original, revised].map((side) => [
     side,
-    attachOverleafZipGuide(side.panel, side.urlInput, {
-      relayUrl,
-      onZip(file) {
-        const transfer = new DataTransfer();
-        transfer.items.add(file);
-        side.fileInput.files = transfer.files;
-        side.fileInput.dispatchEvent(new Event("change", { bubbles: true }));
-        side.fileInput.focus();
-      },
-    }),
+    attachOverleafZipGuide(side.panel, side.urlInput, { relayUrl }),
   ]));
   const compareButton = query(root, "[data-compare]");
   const progressPanel = query(root, "[data-progress-panel]");
@@ -262,7 +253,7 @@ export function createLatexChangeMarkerClient(root, options = {}) {
   const resetButtons = [...root.querySelectorAll("[data-reset]")];
   const sourceControls = [
     ...root.querySelectorAll(
-      '[data-source-side] input, [data-open-overleaf], [data-import-overleaf-chrome], [data-compare], input[name="marker-media-mode"]',
+      '[data-source-side] input, [data-open-overleaf], [data-compare], input[name="marker-media-mode"]',
     ),
   ];
   const lifecycle = createChangeMarkerRunLifecycle();
@@ -744,7 +735,6 @@ export function createLatexChangeMarkerClient(root, options = {}) {
     "beforeunload",
     () => {
       lifecycle.cancel();
-      for (const guide of zipGuides.values()) guide.cancel();
       relayAbort?.abort();
       terminateWorker();
       download.clear();

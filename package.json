@@ -1,7 +1,7 @@
 {
   "scripts": {
     "build:data": "node scripts/build-publications.mjs && node scripts/build-fun.mjs",
-    "sync:public": "node scripts/sync-public.mjs && node scripts/build-overleaf-helper.mjs",
+    "sync:public": "node scripts/sync-public.mjs",
     "predev": "npm run build:data && npm run sync:public",
     "dev": "astro dev --host 127.0.0.1",
     "prebuild": "npm run build:data && npm run sync:public",

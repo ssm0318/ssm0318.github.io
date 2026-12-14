@@ -3,23 +3,6 @@ import { OVERLEAF_BROWSER_DOWNLOAD_HELP } from "../lib/latex-tools/source-loader
 ---
 
 <div data-overleaf-zip-guide hidden>
-  <div data-overleaf-chrome hidden>
-    <p>Already able to open this project in Chrome? Import it using your Overleaf session.</p>
-    <button type="button" class="primary-button" data-import-overleaf-chrome>Import with Chrome</button>
-    <button type="button" class="secondary-button" data-cancel-overleaf-chrome hidden>Cancel import</button>
-    <p data-chrome-import-status role="status" hidden></p>
-    <details>
-      <summary>Set up the Chrome helper (one time)</summary>
-      <ol>
-        <li><a href="/overleaf-chrome-helper.zip" download>Download the Chrome helper</a> and unzip it.</li>
-        <li>In Chrome, open <code>chrome://extensions</code> and turn on Developer mode.</li>
-        <li>Click <strong>Load unpacked</strong> and select the unzipped folder containing <code>manifest.json</code>.</li>
-        <li>Refresh this page. Choose <strong>Import with Chrome</strong> and approve the project in the Chrome window.</li>
-      </ol>
-      <p>The helper downloads the project directly from Overleaf. It does not edit the project or send its ZIP to a relay.</p>
-    </details>
-  </div>
-  <p data-overleaf-editor-hint hidden>To use the Chrome helper with this invitation link, first open it in Overleaf, then paste the project URL from the editor’s address bar.</p>
-  <p>{OVERLEAF_BROWSER_DOWNLOAD_HELP}</p>
+  <p role="status">{OVERLEAF_BROWSER_DOWNLOAD_HELP}</p>
   <button type="button" class="secondary-button" data-open-overleaf>Open in Overleaf (new tab)</button>
 </div>
