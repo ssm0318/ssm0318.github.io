@@ -5,6 +5,7 @@ import {
   relayFailureMessage,
   SafeRelayImportError,
 } from "../latex-tools/source-loader.mjs";
+import { attachOverleafZipGuide } from "../latex-tools/overleaf-zip-guide.mjs";
 
 export { normalizePublicOverleafViewUrl, relayFailureMessage };
 
@@ -96,6 +97,7 @@ export function createLatexFlattenerClient(root, options = {}) {
   let activeRun = null;
   let relayAbortController = null;
   const lifecycle = createClientRunLifecycle();
+  const zipGuide = attachOverleafZipGuide(root, urlInput, { relayUrl });
 
   if (!relayUrl) {
     importButton.disabled = true;
@@ -139,6 +141,7 @@ export function createLatexFlattenerClient(root, options = {}) {
     revokeDownload();
     activeInputType = "";
     clearSourceInputs(urlInput, fileInput, outputTitleInput);
+    zipGuide.update();
     rootOptions.replaceChildren();
     warningList.replaceChildren();
     hideStates();
@@ -363,6 +366,10 @@ export function createLatexFlattenerClient(root, options = {}) {
   }
 
   function startOverleafImport() {
+    if (!lifecycle.busy && zipGuide.update()) {
+      zipGuide.focus();
+      return;
+    }
     if (!relayUrl) return;
     const run = beginSourceRun();
     if (run === null) return;

@@ -442,6 +442,15 @@ assert.match(
 
 assert.doesNotMatch(markerHtml, /without analytics/u, "change marker should not promise analytics are disabled");
 
+for (const [html, sourceCount] of [[toolsHtml, 1], [markerHtml, 2]]) {
+  assert.equal(
+    (html.match(/<button[^>]+data-open-overleaf[^>]*>/gu) ?? []).length,
+    sourceCount,
+    "each Overleaf input should offer the guided ZIP fallback",
+  );
+  assert.match(html, /Download as source \(\.zip\)/u);
+}
+
 for (const html of toolPages.map(([page]) => page)) {
   assert.doesNotMatch(html, /Private browser tool|tools-privacy-label/u);
 }

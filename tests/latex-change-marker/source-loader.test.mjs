@@ -4,10 +4,12 @@ import test from "node:test";
 import { LIMITS } from "../../src/lib/latex-flattener/constants.mjs";
 import {
   assertZipBlob,
+  classifyOverleafLink,
   loadOverleafSource,
   normalizePublicOverleafViewUrl,
   openOverleafSourceResponse,
 } from "../../src/lib/latex-tools/source-loader.mjs";
+import { attachOverleafZipGuide } from "../../src/lib/latex-tools/overleaf-zip-guide.mjs";
 
 const ZIP_BYTES = new Uint8Array([0x50, 0x4b, 0x03, 0x04, 1, 2, 3, 4]);
 const PUBLIC_LINK = "https://www.overleaf.com/read/TOKEN123#HASH12";
@@ -186,6 +188,69 @@ test("rejects unsupported public link URLs before making a relay request", async
     /Paste a public Overleaf view link/u,
   );
   assert.equal(requests, 0);
+});
+
+test("recognizes invitations and editor links without sending their credentials to the relay", async () => {
+  const links = [
+    "https://www.overleaf.com/project/0123456789abcdef01234567/share#fixtureToken123",
+    "https://www.overleaf.com/project/0123456789abcdef01234567",
+    "https://www.overleaf.com/1234567890exampletoken#fixtureHash",
+  ];
+  for (const value of links) {
+    assert.deepEqual(classifyOverleafLink(value), { kind: "browser", url: value });
+    let requests = 0;
+    await assert.rejects(
+      loadOverleafSource({
+        relayUrl: "https://relay.example.test",
+        value,
+        fetchImpl: async () => {
+          requests += 1;
+          return zipResponse();
+        },
+      }),
+      (error) => /Download as source/u.test(error.message) && !error.message.includes(value),
+    );
+    assert.equal(requests, 0);
+  }
+});
+
+test("normalizes the bare Overleaf host but never offers to open unrelated URLs", () => {
+  assert.equal(normalizePublicOverleafViewUrl("https://overleaf.com/read/TOKEN123#HASH12"), PUBLIC_LINK);
+  for (const value of [
+    "https://www.overleaf.com.evil.test/project/0123456789abcdef01234567/share#fixtureToken123",
+    "https://evil.test@www.overleaf.com/project/0123456789abcdef01234567/share#fixtureToken123",
+    "https://www.overleaf.com/project/0123456789abcdef01234567/share",
+    "https://www.overleaf.com/project/0123456789abcdef01234567/share?next=elsewhere#fixtureToken123",
+    "http://overleaf.com/project/0123456789abcdef01234567",
+  ]) assert.equal(classifyOverleafLink(value), null);
+});
+
+test("the ZIP guide opens only the current recognized link on an explicit button click", () => {
+  const invite = "https://www.overleaf.com/project/0123456789abcdef01234567/share#fixtureToken123";
+  const input = Object.assign(new EventTarget(), { value: "" });
+  const button = new EventTarget();
+  const guide = { querySelector: () => button, hidden: true };
+  const opened = [];
+  attachOverleafZipGuide({ querySelector: () => guide }, input, {
+    relayUrl: "https://relay.example.test",
+    open: (...args) => opened.push(args),
+  });
+  input.value = PUBLIC_LINK;
+  input.dispatchEvent(new Event("input"));
+  assert.equal(guide.hidden, true);
+
+  input.value = invite;
+  input.dispatchEvent(new Event("input"));
+  assert.equal(guide.hidden, false);
+  assert.deepEqual(opened, []);
+  button.dispatchEvent(new Event("click"));
+  assert.deepEqual(opened, [[invite, "_blank", "noopener,noreferrer"]]);
+
+  input.value = "https://unrelated.example";
+  button.dispatchEvent(new Event("click"));
+  assert.equal(opened.length, 1);
+  input.dispatchEvent(new Event("input"));
+  assert.equal(guide.hidden, true);
 });
 
 test("redacts public link values and relay details from source errors", async (t) => {

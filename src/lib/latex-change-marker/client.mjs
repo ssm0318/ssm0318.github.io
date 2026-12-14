@@ -3,6 +3,7 @@ import {
   loadOverleafSource,
   SafeRelayImportError,
 } from "../latex-tools/source-loader.mjs";
+import { attachOverleafZipGuide } from "../latex-tools/overleaf-zip-guide.mjs";
 
 const REVIEW_BATCH = 100;
 const REVIEW_CATEGORIES = new Set(["minor", "substantial", "ignore"]);
@@ -219,6 +220,10 @@ export function createLatexChangeMarkerClient(root, options = {}) {
       }));
   const original = sourceSide(root, "original");
   const revised = sourceSide(root, "revised");
+  const zipGuides = new Map([original, revised].map((side) => [
+    side,
+    attachOverleafZipGuide(side.panel, side.urlInput, { relayUrl }),
+  ]));
   const compareButton = query(root, "[data-compare]");
   const progressPanel = query(root, "[data-progress-panel]");
   const progressStatus = query(root, "[data-status]");
@@ -248,7 +253,7 @@ export function createLatexChangeMarkerClient(root, options = {}) {
   const resetButtons = [...root.querySelectorAll("[data-reset]")];
   const sourceControls = [
     ...root.querySelectorAll(
-      '[data-source-side] input, [data-compare], input[name="marker-media-mode"]',
+      '[data-source-side] input, [data-open-overleaf], [data-compare], input[name="marker-media-mode"]',
     ),
   ];
   const lifecycle = createChangeMarkerRunLifecycle();
@@ -264,8 +269,7 @@ export function createLatexChangeMarkerClient(root, options = {}) {
 
   function setSourceBusy(busy) {
     for (const control of sourceControls) {
-      const unavailableLink = control.matches?.("[data-source-url]") && !relayUrl;
-      control.disabled = busy || unavailableLink;
+      control.disabled = busy;
     }
     cancelButton.hidden = !busy;
     for (const side of [original, revised]) {
@@ -291,6 +295,7 @@ export function createLatexChangeMarkerClient(root, options = {}) {
   function clearSourceValues() {
     for (const side of [original, revised]) {
       side.urlInput.value = "";
+      zipGuides.get(side).update();
       side.fileInput.value = "";
       side.dropTarget.classList.remove("is-dragging");
     }
@@ -573,6 +578,14 @@ export function createLatexChangeMarkerClient(root, options = {}) {
   }
 
   async function startComparison() {
+    if (lifecycle.busy) return;
+    for (const side of [original, revised]) {
+      const guide = zipGuides.get(side);
+      if (!side.fileInput.files?.length && guide.update()) {
+        guide.focus();
+        return;
+      }
+    }
     const run = lifecycle.begin();
     if (run === null) return;
     const omitMedia =
@@ -635,6 +648,7 @@ export function createLatexChangeMarkerClient(root, options = {}) {
     });
     elements.fileInput.addEventListener("change", () => {
       if (elements.fileInput.files?.length) clearOtherSource(elements, "file");
+      zipGuides.get(elements).update();
     });
     for (const type of ["dragenter", "dragover"]) {
       elements.dropTarget.addEventListener(type, (event) => {
@@ -656,6 +670,7 @@ export function createLatexChangeMarkerClient(root, options = {}) {
         transfer.items.add(file);
         elements.fileInput.files = transfer.files;
         clearOtherSource(elements, "file");
+        zipGuides.get(elements).update();
       } catch {
         elements.fileInput.click();
       }
@@ -663,7 +678,6 @@ export function createLatexChangeMarkerClient(root, options = {}) {
     if (!relayUrl) {
       const notice = elements.panel.querySelector("[data-relay-notice]");
       if (notice) notice.hidden = false;
-      elements.urlInput.disabled = true;
     }
     void side;
   }

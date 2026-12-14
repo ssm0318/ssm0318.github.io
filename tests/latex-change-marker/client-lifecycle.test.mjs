@@ -197,6 +197,8 @@ function element(tagName, attributes, ...children) {
 }
 
 function markerFixture() {
+  const zipGuide = () => element("div", { "data-overleaf-zip-guide": "", hidden: true },
+    element("button", { "data-open-overleaf": "" }));
   const original = element(
     "section",
     { "data-source-side": "original" },
@@ -204,6 +206,7 @@ function markerFixture() {
     element("input", { "data-source-file": "" }),
     element("label", { "data-source-drop": "" }),
     element("p", { "data-relay-notice": "", hidden: true }),
+    zipGuide(),
   );
   const revised = element(
     "section",
@@ -212,6 +215,7 @@ function markerFixture() {
     element("input", { "data-source-file": "" }),
     element("label", { "data-source-drop": "" }),
     element("p", { "data-relay-notice": "", hidden: true }),
+    zipGuide(),
   );
   const progress = element(
     "section",
@@ -383,6 +387,52 @@ test("starts both remote project downloads before either archive is ready", asyn
     const start = workers[0].messages.find(({ type }) => type === "start");
     assert.equal(start.original.name, "original.zip");
     assert.equal(start.revised.name, "revised.zip");
+  } finally {
+    globalThis.Element = previousElement;
+    globalThis.document = previousDocument;
+  }
+});
+
+test("the revised invitation prompts for a ZIP without requesting either project prematurely", async () => {
+  const previousElement = globalThis.Element;
+  const previousDocument = globalThis.document;
+  globalThis.Element = FakeElement;
+  globalThis.document = { activeElement: null };
+  try {
+    const { root, original, revised } = markerFixture();
+    const originalUrl = original.querySelector("[data-source-url]");
+    const revisedUrl = revised.querySelector("[data-source-url]");
+    const originalLoads = [];
+    const workers = [];
+    createLatexChangeMarkerClient(root, {
+      async loadOverleafSource({ value }) {
+        originalLoads.push(value);
+        return { blob: new Blob(["original"]), name: "original.zip", configuredRoot: "" };
+      },
+      assertZipBlob: async () => {},
+      workerFactory() {
+        const worker = new FakeWorker();
+        workers.push(worker);
+        return worker;
+      },
+    });
+
+    originalUrl.value = "https://www.overleaf.com/read/original#a7bee6";
+    revisedUrl.value = "https://www.overleaf.com/project/0123456789abcdef01234567/share#fixtureToken123";
+    root.querySelector("[data-compare]").click();
+    await flush();
+    assert.deepEqual(originalLoads, []);
+    assert.equal(revised.querySelector("[data-overleaf-zip-guide]").hidden, false);
+    assert.equal(globalThis.document.activeElement, revised.querySelector("[data-open-overleaf]"));
+
+    const revisedZip = revised.querySelector("[data-source-file]");
+    revisedZip.files = [new File(["revised"], "revised.zip")];
+    revisedZip.dispatch("change");
+    root.querySelector("[data-compare]").click();
+    await flush();
+    assert.deepEqual(originalLoads, [originalUrl.value]);
+    assert.equal(revised.querySelector("[data-overleaf-zip-guide]").hidden, true);
+    assert.equal(workers[0].messages.find(({ type }) => type === "start").revised.name, "revised.zip");
   } finally {
     globalThis.Element = previousElement;
     globalThis.document = previousDocument;

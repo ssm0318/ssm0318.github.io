@@ -20,8 +20,9 @@ Original and Revised are independent. Each side accepts either:
 
 Link/link, link/ZIP, ZIP/link, and ZIP/ZIP comparisons use the same processing
 path after the source ZIPs reach the browser. Choosing one input method clears
-the other method on that side. Private projects, edit links, Overleaf account
-cookies, and login are not supported.
+the other method on that side. For an Overleaf share invitation or edit link,
+open it in Overleaf, download the source ZIP, and upload it on that same side.
+The tool does not use your Overleaf account or send invitation links to the relay.
 
 If either archive has several plausible root documents, the tool pauses and
 asks for that side's root. Folder layouts and include trees may differ between

@@ -1,5 +1,6 @@
 ---
 import "../styles/latex-change-marker.css";
+import OverleafZipGuide from "./OverleafZipGuide.astro";
 
 const { relayUrl = "" } = Astro.props;
 ---
@@ -18,13 +19,13 @@ const { relayUrl = "" } = Astro.props;
   <section class="marker-workbench" aria-labelledby="marker-projects-title">
     <header class="marker-section-heading">
       <h2 id="marker-projects-title">Projects</h2>
-      <p>Each project can be a public Overleaf view link or a source ZIP.</p>
+      <p>Public Overleaf view links import directly. For share invitations and edit links, download the source ZIP from Overleaf.</p>
     </header>
 
     <div class="marker-project-grid">
       <section class="marker-project" data-source-side="original" aria-labelledby="original-project-title">
         <h3 id="original-project-title">Original project</h3>
-        <label for="original-overleaf-url">Public Overleaf view link</label>
+        <label for="original-overleaf-url">Overleaf link</label>
         <input
           id="original-overleaf-url"
           data-source-url
@@ -32,8 +33,9 @@ const { relayUrl = "" } = Astro.props;
           inputmode="url"
           autocomplete="off"
           spellcheck="false"
-          placeholder="https://www.overleaf.com/read/…#…"
+          placeholder="https://www.overleaf.com/…"
         />
+        <OverleafZipGuide />
         <p class="marker-relay-notice" data-relay-notice hidden>Link import is unavailable here. Upload a ZIP instead.</p>
         <span class="marker-source-or" aria-hidden="true">or</span>
         <label class="marker-drop-target" for="original-project-zip" data-source-drop>
@@ -50,7 +52,7 @@ const { relayUrl = "" } = Astro.props;
 
       <section class="marker-project" data-source-side="revised" aria-labelledby="revised-project-title">
         <h3 id="revised-project-title">Revised project</h3>
-        <label for="revised-overleaf-url">Public Overleaf view link</label>
+        <label for="revised-overleaf-url">Overleaf link</label>
         <input
           id="revised-overleaf-url"
           data-source-url
@@ -58,8 +60,9 @@ const { relayUrl = "" } = Astro.props;
           inputmode="url"
           autocomplete="off"
           spellcheck="false"
-          placeholder="https://www.overleaf.com/read/…#…"
+          placeholder="https://www.overleaf.com/…"
         />
+        <OverleafZipGuide />
         <p class="marker-relay-notice" data-relay-notice hidden>Link import is unavailable here. Upload a ZIP instead.</p>
         <span class="marker-source-or" aria-hidden="true">or</span>
         <label class="marker-drop-target" for="revised-project-zip" data-source-drop>

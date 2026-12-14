@@ -1,5 +1,6 @@
 ---
 import "../styles/latex-flattener.css";
+import OverleafZipGuide from "./OverleafZipGuide.astro";
 
 const { relayUrl = "" } = Astro.props;
 ---
@@ -18,7 +19,7 @@ const { relayUrl = "" } = Astro.props;
   <section class="workbench" aria-labelledby="workbench-title">
     <div class="workbench-heading">
       <h2 id="workbench-title">Project source</h2>
-      <p>Choose a public Overleaf link or a local ZIP.</p>
+      <p>Use an Overleaf link or upload a source ZIP.</p>
     </div>
 
     <div class="source-grid">
@@ -28,8 +29,8 @@ const { relayUrl = "" } = Astro.props;
         aria-labelledby="overleaf-url-label"
         data-url-group
       >
-        <label id="overleaf-url-label" for="overleaf-url">Paste a public Overleaf view link</label>
-        <p class="field-note">Use an anonymous <code>/read/</code> link with its <code>#</code> access hash.</p>
+        <label id="overleaf-url-label" for="overleaf-url">Paste an Overleaf link</label>
+        <p class="field-note">Public view links import directly. For share invitations and edit links, download the source ZIP from Overleaf.</p>
         <div class="input-action">
           <input
             id="overleaf-url"
@@ -37,10 +38,11 @@ const { relayUrl = "" } = Astro.props;
             inputmode="url"
             autocomplete="off"
             spellcheck="false"
-            placeholder="https://www.overleaf.com/read/…#…"
+            placeholder="https://www.overleaf.com/…"
           />
           <button class="primary-button" type="button" data-import-button>Import project</button>
         </div>
+        <OverleafZipGuide />
         <p class="relay-notice" data-relay-notice hidden>
           Link import is not configured on this deployment. ZIP upload still works.
         </p>

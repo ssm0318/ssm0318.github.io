@@ -8,6 +8,8 @@ const ZIP_TYPES = new Set([
 ]);
 const PUBLIC_LINK_HELP =
   "Paste a public Overleaf view link shaped like https://www.overleaf.com/read/…#…, or download its source ZIP and upload it here.";
+export const OVERLEAF_BROWSER_DOWNLOAD_HELP =
+  "Open this link in Overleaf, sign in or accept the invitation if prompted, then choose File → Download as source (.zip) and upload the ZIP here.";
 const RELAY_FAILURE_MESSAGES = Object.freeze({
   invalid_request:
     "Link import could not read the request. Download the project's source ZIP from Overleaf and upload it here.",
@@ -33,7 +35,8 @@ export class SafeRelayImportError extends Error {
   }
 }
 
-export function normalizePublicOverleafViewUrl(value) {
+export function classifyOverleafLink(value) {
+  if (typeof value !== "string" || value.length > 2048) return null;
   let url;
   try {
     url = new URL(value);
@@ -42,17 +45,34 @@ export function normalizePublicOverleafViewUrl(value) {
   }
   if (
     url.protocol !== "https:" ||
-    url.hostname !== "www.overleaf.com" ||
+    !["www.overleaf.com", "overleaf.com"].includes(url.hostname) ||
     url.port ||
     url.username ||
     url.password ||
-    !/^\/read\/[A-Za-z\d_-]{6,128}\/?$/u.test(url.pathname) ||
-    !/^#[A-Za-z\d_-]{4,256}$/u.test(url.hash) ||
     url.search
   ) {
     return null;
   }
-  return url.href;
+  const hasShareHash = /^#[A-Za-z\d_-]{4,256}$/u.test(url.hash);
+  let kind;
+  if (/^\/read\/[A-Za-z\d_-]{6,128}\/?$/u.test(url.pathname) && hasShareHash) {
+    kind = "anonymous";
+  } else if (
+    (/^\/project\/[a-f\d]{24}\/share\/?$/iu.test(url.pathname) && hasShareHash) ||
+    /^\/project\/[a-f\d]{24}\/?$/iu.test(url.pathname) ||
+    (/^\/\d{6,}[a-z]{6,}\/?$/iu.test(url.pathname) && (!url.hash || hasShareHash))
+  ) {
+    kind = "browser";
+  } else {
+    return null;
+  }
+  url.hostname = "www.overleaf.com";
+  return { kind, url: url.href };
+}
+
+export function normalizePublicOverleafViewUrl(value) {
+  const link = classifyOverleafLink(value);
+  return link?.kind === "anonymous" ? link.url : null;
 }
 
 function safeHeaderFilename(value) {
@@ -178,8 +198,12 @@ async function requestOverleafRelay({
   signal,
   fetchImpl,
 }) {
-  const url = normalizePublicOverleafViewUrl(value);
-  if (!url) throw new SafeRelayImportError(PUBLIC_LINK_HELP);
+  const link = classifyOverleafLink(value);
+  if (!link) throw new SafeRelayImportError(PUBLIC_LINK_HELP);
+  if (link.kind === "browser") {
+    throw new SafeRelayImportError(OVERLEAF_BROWSER_DOWNLOAD_HELP);
+  }
+  const { url } = link;
 
   try {
     signal?.throwIfAborted();

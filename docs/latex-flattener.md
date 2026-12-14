@@ -38,10 +38,15 @@ Paste an anonymous link shaped like:
 https://www.overleaf.com/read/<public-token>#<access-hash>
 ```
 
-Private projects, edit links, account cookies, and Overleaf login are not
-supported. The browser posts the link to the configured relay and receives the
-public source ZIP. Archive inspection and output packaging then happen in the
-browser.
+For these links, the browser posts the link to the configured relay and
+receives the public source ZIP. Archive inspection and output packaging then
+happen in the browser.
+
+For an edit link, a project URL, or a `/project/<id>/share#<token>` invitation,
+use **Open in Overleaf (new tab)**. Sign in or accept the invitation there if
+needed, choose **File → Download as source (.zip)**, and upload the ZIP. The
+Flattener and Change Marker do not send these links, tokens, or your signed-in
+Overleaf session to the relay.
 
 If the relay is unavailable, download the project source ZIP from Overleaf and
 use the upload route instead.
