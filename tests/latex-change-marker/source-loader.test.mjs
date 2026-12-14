@@ -229,7 +229,7 @@ test("the ZIP guide opens only the current recognized link on an explicit button
   const invite = "https://www.overleaf.com/project/0123456789abcdef01234567/share#fixtureToken123";
   const input = Object.assign(new EventTarget(), { value: "" });
   const button = new EventTarget();
-  const guide = { querySelector: () => button, hidden: true };
+  const guide = { querySelector: (selector) => selector === "[data-open-overleaf]" ? button : null, hidden: true };
   const opened = [];
   attachOverleafZipGuide({ querySelector: () => guide }, input, {
     relayUrl: "https://relay.example.test",

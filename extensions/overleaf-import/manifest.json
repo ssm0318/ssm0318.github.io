@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Overleaf Import for JaeWon Kim’s Tools",
+  "description": "Copy an Overleaf project to the LaTeX tools after you approve each import.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "121",
+  "optional_host_permissions": ["https://www.overleaf.com/*"],
+  "background": { "service_worker": "background.mjs", "type": "module" },
+  "content_scripts": [{
+    "matches": [
+      "https://jaewonkim.me/tools/",
+      "https://jaewonkim.me/tools/change-marker/"
+    ],
+    "js": ["bridge.js"]
+  }]
+}

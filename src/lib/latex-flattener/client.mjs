@@ -97,7 +97,16 @@ export function createLatexFlattenerClient(root, options = {}) {
   let activeRun = null;
   let relayAbortController = null;
   const lifecycle = createClientRunLifecycle();
-  const zipGuide = attachOverleafZipGuide(root, urlInput, { relayUrl });
+  const zipGuide = attachOverleafZipGuide(root, urlInput, {
+    relayUrl,
+    onZip: (file) => startZip(file, "Overleaf via Chrome"),
+  });
+  function updateSourceGuide() {
+    zipGuide.update();
+    importButton.hidden = zipGuide.offersChrome;
+  }
+  urlInput.addEventListener("input", updateSourceGuide);
+  updateSourceGuide();
 
   if (!relayUrl) {
     importButton.disabled = true;
@@ -141,7 +150,7 @@ export function createLatexFlattenerClient(root, options = {}) {
     revokeDownload();
     activeInputType = "";
     clearSourceInputs(urlInput, fileInput, outputTitleInput);
-    zipGuide.update();
+    updateSourceGuide();
     rootOptions.replaceChildren();
     warningList.replaceChildren();
     hideStates();
@@ -319,6 +328,7 @@ export function createLatexFlattenerClient(root, options = {}) {
   function beginSourceRun() {
     const run = lifecycle.begin();
     if (run === null) return null;
+    zipGuide.cancel();
     activeRun = run;
     setBusy(true);
     return run;
@@ -390,14 +400,17 @@ export function createLatexFlattenerClient(root, options = {}) {
     importButton.click();
   });
 
-  fileInput.addEventListener("change", () => {
-    const file = fileInput.files?.[0];
+  function startZip(file, inputType = "Local ZIP upload") {
     if (!file) return;
     const run = beginSourceRun();
     if (run === null) return;
-    void processBlob(file, { name: file.name, inputType: "Local ZIP upload" }, run).catch(
+    void processBlob(file, { name: file.name, inputType }, run).catch(
       (error) => showError(error.message, run),
     );
+  }
+
+  fileInput.addEventListener("change", () => {
+    startZip(fileInput.files?.[0]);
   });
 
   for (const type of ["dragenter", "dragover"]) {
@@ -413,13 +426,7 @@ export function createLatexFlattenerClient(root, options = {}) {
     });
   }
   dropTarget.addEventListener("drop", (event) => {
-    const file = event.dataTransfer?.files?.[0];
-    if (!file) return;
-    const run = beginSourceRun();
-    if (run === null) return;
-    void processBlob(file, { name: file.name, inputType: "Local ZIP upload" }, run).catch(
-      (error) => showError(error.message, run),
-    );
+    startZip(event.dataTransfer?.files?.[0]);
   });
 
   chooseRootButton.addEventListener("click", () => {
@@ -436,6 +443,7 @@ export function createLatexFlattenerClient(root, options = {}) {
     "beforeunload",
     () => {
       lifecycle.cancel();
+      zipGuide.cancel();
       relayAbortController?.abort();
       worker?.terminate();
       revokeDownload();

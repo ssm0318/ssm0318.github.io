@@ -75,6 +75,12 @@ export function normalizePublicOverleafViewUrl(value) {
   return link?.kind === "anonymous" ? link.url : null;
 }
 
+export function overleafBrowserProjectId(value) {
+  const link = classifyOverleafLink(value);
+  if (link?.kind !== "browser") return null;
+  return new URL(link.url).pathname.match(/^\/project\/([a-f\d]{24})(?:\/share)?\/?$/iu)?.[1] ?? null;
+}
+
 function safeHeaderFilename(value) {
   if (!value) return "";
   return value

@@ -449,7 +449,14 @@ for (const [html, sourceCount] of [[toolsHtml, 1], [markerHtml, 2]]) {
     "each Overleaf input should offer the guided ZIP fallback",
   );
   assert.match(html, /Download as source \(\.zip\)/u);
+  assert.equal(
+    (html.match(/<button[^>]+data-import-overleaf-chrome[^>]*>/gu) ?? []).length,
+    sourceCount,
+    "each Overleaf input should offer Chrome import",
+  );
+  assert.match(html, /href="\/overleaf-chrome-helper\.zip"/u);
 }
+assert.ok(existsSync("dist/overleaf-chrome-helper.zip"), "Chrome helper ZIP should be served by the static site");
 
 for (const html of toolPages.map(([page]) => page)) {
   assert.doesNotMatch(html, /Private browser tool|tools-privacy-label/u);
