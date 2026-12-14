@@ -1,7 +1,6 @@
 ---
 import "../styles/latex-flattener.css";
-import OverleafZipGuide from "./OverleafZipGuide.astro";
-import LatexSourceZip from "./LatexSourceZip.astro";
+import LatexProjectSource from "./LatexProjectSource.astro";
 
 const { relayUrl = "" } = Astro.props;
 ---
@@ -17,66 +16,26 @@ const { relayUrl = "" } = Astro.props;
     <p>Combine a LaTeX project into one main file with one bibliography.</p>
   </header>
 
-  <section class="workbench" aria-labelledby="workbench-title">
-    <div class="workbench-heading">
-      <h2 id="workbench-title">Project source</h2>
-      <p>Paste an Overleaf link or upload a source ZIP.</p>
-    </div>
-
+  <section class="workbench" aria-label="Flatten a project">
+    <p class="flattener-source-note">Paste a view or share link that opens without signing in, or choose a source ZIP.</p>
     <div class="source-grid">
-      <div
-        class="source-panel link-panel"
-        role="group"
-        aria-labelledby="overleaf-url-label"
-        data-url-group
-      >
-        <label id="overleaf-url-label" for="overleaf-url">Overleaf link</label>
-        <p class="field-note">Paste a view or share link that opens without signing in. If the link requires sign-in, upload a source ZIP instead.</p>
-        <div class="input-action">
-          <input
-            id="overleaf-url"
-            type="url"
-            inputmode="url"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="https://www.overleaf.com/…"
-          />
-        </div>
-        <OverleafZipGuide />
-        <p class="relay-notice" data-relay-notice hidden>
-          Link import is not configured on this deployment. ZIP upload still works.
-        </p>
-      </div>
-
-      <div class="source-divider" aria-hidden="true"><span>or</span></div>
-
-      <div class="source-panel upload-panel" role="group" aria-labelledby="flattener-zip-label">
-        <strong id="flattener-zip-label">Upload a source ZIP</strong>
-        <p class="field-note">Download a source ZIP from Overleaf or use a local LaTeX project.</p>
-        <LatexSourceZip id="project-zip" dropClass="drop-target" />
-      </div>
+      <LatexProjectSource title="Project source" titleId="flattener-source-title"
+        urlId="overleaf-url" zipId="project-zip" />
+      <section class="output-title" data-output-naming aria-labelledby="flattener-output-title">
+        <h3 id="flattener-output-title">Output options</h3>
+        <label for="output-title">Project title (optional)</label>
+        <input id="output-title" type="text" maxlength="120" autocomplete="off" spellcheck="false"
+          placeholder="Use the source project name" />
+        <label class="output-check"><input type="checkbox" id="rename-main" disabled />
+          <span>Replace the main <code>.tex</code> filename with this title</span>
+        </label>
+        <fieldset class="media-options">
+          <legend>Attachments</legend>
+          <label><input type="radio" name="media-mode" value="include" checked /> Include referenced assets</label>
+          <label><input type="radio" name="media-mode" value="omit" /> Omit media files</label>
+        </fieldset>
+      </section>
     </div>
-
-    <fieldset class="media-options">
-      <legend>Attachments</legend>
-      <label>
-        <input type="radio" name="media-mode" value="include" checked />
-        <span><strong>Include referenced assets</strong><small>Keep figures and support files used by the project.</small></span>
-      </label>
-      <label>
-        <input type="radio" name="media-mode" value="omit" />
-        <span><strong>Omit media files</strong><small>Skip images and PDFs. Keep styles, table data, and other support files.</small></span>
-      </label>
-    </fieldset>
-
-    <details class="output-title" data-output-naming>
-      <summary>Output name (optional)</summary>
-      <input id="output-title" type="text" maxlength="120" autocomplete="off" spellcheck="false"
-        aria-label="Output project title" placeholder="Use the source project name" />
-      <label class="output-check"><input type="checkbox" id="rename-main" disabled />
-        <span>Use the title for the main <code>.tex</code> file too</span>
-      </label>
-    </details>
 
     <div class="flattener-start">
       <button class="primary-button" type="button" data-import-button>Flatten project</button>

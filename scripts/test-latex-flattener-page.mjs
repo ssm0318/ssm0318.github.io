@@ -28,7 +28,7 @@ assert.match(html, /Flatten project/u);
 assert.match(html, /Include referenced assets/u);
 assert.doesNotMatch(html, /Preserve editable files/u);
 assert.match(html, /Omit media files/u);
-assert.match(html, /Use the title for the main <code>\.tex<\/code> file/u);
+assert.match(html, /Replace the main <code>\.tex<\/code> filename with this title/u);
 assert.match(html, /Choose the main document/u);
 assert.match(html, /data-root-cancel[^>]*data-reset/u);
 assert.match(html, /data-root-panel[^>]*aria-live="polite"/u);

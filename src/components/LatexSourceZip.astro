@@ -1,9 +1,12 @@
 ---
-const { id, dropClass } = Astro.props;
+const { id } = Astro.props;
 ---
 
-<label class={dropClass} for={id} data-source-drop data-drop-target>
-  <strong>Choose or drop a source ZIP</strong>
-  <span>Up to 100 MiB compressed</span>
+<input id={id} class="latex-zip-input" data-source-file type="file"
+  accept=".zip,application/zip" aria-labelledby={`${id}-label`}
+  aria-describedby={`${id}-hint`} />
+<label class="latex-zip-target" for={id} id={`${id}-label`} data-source-drop data-drop-target>
+  <span>Choose a source ZIP</span>
+  <small id={`${id}-hint`}>or drop it here · up to 100 MiB</small>
 </label>
-<input id={id} data-source-file type="file" accept=".zip,application/zip" />
+<p class="latex-zip-selection" data-zip-selection role="status" hidden></p>

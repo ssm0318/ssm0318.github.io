@@ -1,0 +1,18 @@
+---
+import OverleafZipGuide from "./OverleafZipGuide.astro";
+import LatexSourceZip from "./LatexSourceZip.astro";
+import "../styles/latex-project-source.css";
+
+const { title, titleId, urlId, zipId, side } = Astro.props;
+---
+
+<section class="latex-project-source" aria-labelledby={titleId} data-project-source data-source-side={side}>
+  <h3 id={titleId}>{title}</h3>
+  <label for={urlId}>Overleaf link</label>
+  <input id={urlId} data-source-url type="url" inputmode="url" autocomplete="off"
+    spellcheck="false" placeholder="https://www.overleaf.com/…" />
+  <OverleafZipGuide />
+  <p class="latex-source-notice" data-relay-notice hidden>Link import is unavailable here. ZIP upload still works.</p>
+  <span class="latex-source-or" aria-hidden="true">or</span>
+  <LatexSourceZip id={zipId} />
+</section>

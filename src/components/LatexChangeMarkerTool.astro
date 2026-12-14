@@ -1,7 +1,6 @@
 ---
 import "../styles/latex-change-marker.css";
-import OverleafZipGuide from "./OverleafZipGuide.astro";
-import LatexSourceZip from "./LatexSourceZip.astro";
+import LatexProjectSource from "./LatexProjectSource.astro";
 
 const { relayUrl = "" } = Astro.props;
 ---
@@ -24,41 +23,10 @@ const { relayUrl = "" } = Astro.props;
     </header>
 
     <div class="marker-project-grid">
-      <section class="marker-project" data-source-side="original" aria-labelledby="original-project-title">
-        <h3 id="original-project-title">Original project</h3>
-        <label for="original-overleaf-url">Overleaf link</label>
-        <input
-          id="original-overleaf-url"
-          data-source-url
-          type="url"
-          inputmode="url"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder="https://www.overleaf.com/…"
-        />
-        <OverleafZipGuide />
-        <p class="marker-relay-notice" data-relay-notice hidden>Link import is unavailable here. Upload a ZIP instead.</p>
-        <span class="marker-source-or" aria-hidden="true">or</span>
-        <LatexSourceZip id="original-project-zip" dropClass="marker-drop-target" />
-      </section>
-
-      <section class="marker-project" data-source-side="revised" aria-labelledby="revised-project-title">
-        <h3 id="revised-project-title">Revised project</h3>
-        <label for="revised-overleaf-url">Overleaf link</label>
-        <input
-          id="revised-overleaf-url"
-          data-source-url
-          type="url"
-          inputmode="url"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder="https://www.overleaf.com/…"
-        />
-        <OverleafZipGuide />
-        <p class="marker-relay-notice" data-relay-notice hidden>Link import is unavailable here. Upload a ZIP instead.</p>
-        <span class="marker-source-or" aria-hidden="true">or</span>
-        <LatexSourceZip id="revised-project-zip" dropClass="marker-drop-target" />
-      </section>
+      <LatexProjectSource title="Original project" titleId="original-project-title"
+        urlId="original-overleaf-url" zipId="original-project-zip" side="original" />
+      <LatexProjectSource title="Revised project" titleId="revised-project-title"
+        urlId="revised-overleaf-url" zipId="revised-project-zip" side="revised" />
     </div>
 
     <fieldset class="marker-media-options">

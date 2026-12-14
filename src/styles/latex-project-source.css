@@ -1,0 +1,104 @@
+.latex-project-source {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 0.45rem;
+  padding: 1rem;
+  border: 1px solid var(--tools-rule);
+  background: var(--tools-canvas);
+}
+
+.latex-project-source h3 {
+  margin: 0 0 0.25rem;
+  color: var(--tools-ink);
+  font-size: 1rem;
+}
+
+.latex-project-source > label:not(.latex-zip-target) {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.latex-project-source input[type="url"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--tools-rule-strong);
+  border-radius: 4px;
+  background: var(--tools-surface);
+  color: var(--tools-ink);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.latex-source-or {
+  color: var(--tools-muted);
+  font-size: 0.78rem;
+}
+
+.latex-zip-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.latex-zip-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.55rem;
+  box-sizing: border-box;
+  min-height: 2.65rem;
+  padding: 0.44rem 0.65rem;
+  border: 1px dashed var(--tools-rule-strong);
+  border-radius: 4px;
+  background: var(--tools-surface);
+  color: var(--tools-blue-strong);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 550;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.latex-zip-target small {
+  color: var(--tools-muted);
+  font-size: 0.76rem;
+  font-weight: 400;
+}
+
+.latex-zip-target:hover:not([aria-disabled="true"]),
+.latex-zip-target.is-dragging {
+  border-color: var(--tools-blue);
+  background: var(--tools-blue-soft);
+}
+
+.latex-zip-input:focus-visible + .latex-zip-target {
+  outline: 2px solid var(--tools-blue-strong);
+  outline-offset: 2px;
+}
+
+.latex-zip-target[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.latex-zip-selection,
+.latex-source-notice {
+  margin: 0;
+  color: var(--tools-muted);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.latex-source-notice {
+  padding-left: 0.55rem;
+  border-left: 2px solid #b87700;
+  color: #684b12;
+}

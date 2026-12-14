@@ -14,10 +14,10 @@ My-paper.zip
 ```
 
 The optional output title names both the ZIP and its one top-level folder.
-When left blank, the source ZIP/project name is used. **Name the main `.tex`
-file after the project title** optionally renames just the selected document.
-When unchecked, the original filename is kept. Both settings are under
-**Output name (optional)**.
+When left blank, the source ZIP/project name is used. **Replace the main
+`.tex` filename with this title** optionally renames just the selected
+document. When unchecked, the original filename is kept. Both controls are
+in **Output options**.
 
 To compare an Original and Revised project and color accepted revised text,
 use the [LaTeX Change Marker](./latex-change-marker.md) at

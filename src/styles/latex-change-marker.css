@@ -49,53 +49,11 @@
   padding-block: 1.25rem;
 }
 
-.marker-project {
-  display: grid;
-  min-width: 0;
-  gap: 0.5rem;
-  padding: 1rem;
-  border: 1px solid var(--tools-rule);
-  background: var(--tools-canvas);
-}
-
-.marker-project h3 {
-  margin: 0 0 0.35rem;
-  font-size: 1rem;
-}
-
-.marker-project > label:not(.marker-drop-target),
 .marker-color-mode legend,
 .marker-media-options legend {
   color: var(--tools-ink);
   font-size: 0.82rem;
   font-weight: 700;
-}
-
-.marker-project input[type="url"] {
-  width: 100%;
-  min-height: 2.65rem;
-  padding: 0.55rem 0.65rem;
-  border: 1px solid var(--tools-rule-strong);
-  border-radius: 4px;
-  background: var(--tools-surface);
-  color: var(--tools-ink);
-  font: inherit;
-  font-size: 0.82rem;
-}
-
-.marker-project input[type="file"] {
-  width: 100%;
-  color: var(--tools-muted);
-  font: inherit;
-  font-size: 0.75rem;
-}
-
-.marker-source-or {
-  color: var(--tools-muted);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-align: center;
-  text-transform: uppercase;
 }
 
 .marker-download-layout:not([hidden]) {
@@ -112,36 +70,6 @@
 
 .marker-download-layout small {
   color: var(--tools-muted);
-}
-
-.marker-drop-target {
-  display: grid;
-  min-height: 4.5rem;
-  place-content: center;
-  border: 1px dashed #8499b0;
-  background: var(--tools-surface);
-  color: var(--tools-blue-strong);
-  cursor: pointer;
-  text-align: center;
-}
-
-.marker-drop-target span {
-  color: var(--tools-muted);
-  font-size: 0.72rem;
-  font-weight: 500;
-}
-
-.marker-drop-target.is-dragging {
-  border-color: var(--tools-blue);
-  background: var(--tools-blue-soft);
-}
-
-.marker-relay-notice {
-  margin: 0;
-  padding-left: 0.55rem;
-  border-left: 2px solid #b87700;
-  color: #684b12;
-  font-size: 0.74rem;
 }
 
 .marker-media-options,

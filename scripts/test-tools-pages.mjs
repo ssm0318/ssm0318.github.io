@@ -464,7 +464,17 @@ assert.match(toolsHtml, /data-latex-flattener(?:[=\s>])/u);
 assert.match(toolsHtml, /type="radio" name="media-mode" value="include" checked/u);
 assert.match(toolsHtml, /type="radio" name="media-mode" value="omit"/u);
 assert.match(toolsHtml, /id="project-zip"[\s\S]*name="media-mode"/u, "offer ZIP upload before output settings");
-assert.match(toolsHtml, /<details[^>]*data-output-naming[\s\S]*type="checkbox" id="rename-main"[\s\S]*<\/details>/u);
+assert.match(toolsHtml, /<section[^>]*data-output-naming[\s\S]*type="checkbox" id="rename-main"[\s\S]*<\/section>/u);
+assert.match(toolsHtml, /Replace the main <code>\.tex<\/code> filename with this title/u);
+for (const [html, zipIds] of [[toolsHtml, ["project-zip"]], [markerHtml, ["original-project-zip", "revised-project-zip"]]]) {
+  const tags = parseHtmlStartTags(html);
+  assert.equal(tags.filter(({ attributes }) => attributes.some(({ name }) => name === "data-project-source")).length, zipIds.length);
+  for (const id of zipIds) {
+    const input = tags.find(({ name, attributes }) => name === "input" && attributes.some((a) => a.name === "id" && a.value === id));
+    assert.ok(input?.attributes.some((a) => a.name === "class" && a.value.split(" ").includes("latex-zip-input")), "keep the native input accessible without a separate visible button");
+    assert.equal(tags.filter(({ name, attributes }) => name === "label" && attributes.some((a) => a.name === "for" && a.value === id)).length, 1);
+  }
+}
 assert.doesNotMatch(toolsHtml, /Preserve editable files/u);
 assert.doesNotMatch(toolsHtml, /TeX and BibTeX files only/u);
 const configuredRelayUrl = normalizeOverleafRelayUrl(

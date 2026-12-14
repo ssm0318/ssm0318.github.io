@@ -6,6 +6,7 @@ import {
   SafeRelayImportError,
 } from "../latex-tools/source-loader.mjs";
 import { attachOverleafZipGuide } from "../latex-tools/overleaf-zip-guide.mjs";
+import { showZipSelection } from "../latex-tools/zip-selection.mjs";
 
 export { normalizePublicOverleafViewUrl, relayFailureMessage };
 
@@ -72,6 +73,7 @@ export function createLatexFlattenerClient(root, options = {}) {
   const importButton = query(root, "[data-import-button]");
   const relayNotice = query(root, "[data-relay-notice]");
   const fileInput = query(root, "#project-zip");
+  const zipSelection = query(root, "[data-zip-selection]");
   const outputTitleInput = query(root, "#output-title");
   const renameMainInput = query(root, "#rename-main");
   const dropTarget = query(root, "[data-drop-target]");
@@ -137,6 +139,7 @@ export function createLatexFlattenerClient(root, options = {}) {
     revokeDownload();
     activeInputType = "";
     clearSourceInputs(urlInput, fileInput, outputTitleInput);
+    showZipSelection(zipSelection, fileInput);
     renameMainInput.checked = false;
     zipGuide.update();
     rootOptions.replaceChildren();
@@ -403,6 +406,7 @@ export function createLatexFlattenerClient(root, options = {}) {
   importButton.addEventListener("click", startProject);
   urlInput.addEventListener("input", () => {
     if (urlInput.value) fileInput.value = "";
+    showZipSelection(zipSelection, fileInput);
   });
   outputTitleInput.addEventListener("input", () => {
     const hasTitle = Boolean(outputTitleInput.value.trim());
@@ -417,6 +421,7 @@ export function createLatexFlattenerClient(root, options = {}) {
 
   fileInput.addEventListener("change", () => {
     if (fileInput.files?.length) urlInput.value = "";
+    showZipSelection(zipSelection, fileInput);
     zipGuide.update();
   });
 
