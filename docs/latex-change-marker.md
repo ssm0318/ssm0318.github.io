@@ -14,15 +14,16 @@ detection, inclusion, bibliography, and attachment pipeline used by the
 
 Original and Revised are independent. Each side accepts either:
 
-- an anonymous public Overleaf view link shaped as
-  `https://www.overleaf.com/read/<public-token>#<access-hash>`; or
+- a view or share link that allows guest downloads:
+  `https://www.overleaf.com/read/<public-token>#<access-hash>` or
+  `https://www.overleaf.com/project/<project-id>/share#<share-token>`; or
 - a local LaTeX source ZIP.
 
 Link/link, link/ZIP, ZIP/link, and ZIP/ZIP comparisons use the same processing
 path after the source ZIPs reach the browser. Choosing one input method clears
-the other method on that side. For an Overleaf share invitation or edit link,
-open it in Overleaf, download the source ZIP, and upload it on that same side.
-The tool does not use your Overleaf account or send invitation links to the relay.
+the other method on that side. If a link requires sign-in or invitation
+acceptance, open it in Overleaf, download the source ZIP, and upload it on
+that same side. The tool does not use your Overleaf account or accept invitations.
 
 If either archive has several plausible root documents, the tool pauses and
 asks for that side's root. Folder layouts and include trees may differ between

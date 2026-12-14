@@ -6,6 +6,8 @@ import { handleRequest } from "../../workers/overleaf-relay/src/index.mjs";
 const SITE_ORIGIN = "https://site.test";
 const VIEW_URL = "https://www.overleaf.com/read/TOKEN123#HASH456";
 const PROJECT_ID = "0123456789abcdef01234567";
+const SHARE_TOKEN = "0123456789abcdef0123456789abcdef0123456789abcdef";
+const SHARE_URL = `https://www.overleaf.com/project/${PROJECT_ID}/share#${SHARE_TOKEN}`;
 const ZIP_BYTES = new Uint8Array([0x50, 0x4b, 0x03, 0x04, 1, 2, 3, 4]);
 
 const env = Object.freeze({
@@ -559,6 +561,58 @@ test("performs the current three-request anonymous grant flow and streams only s
   assert.equal(response.headers.get("X-Source-Size"), String(ZIP_BYTES.byteLength));
   assert.match(response.headers.get("Content-Disposition"), /^attachment; filename="[a-z0-9-]+\.zip"$/);
   assert.equal(response.headers.has("X-Internal-Header"), false);
+});
+
+test("a modern share link validates as a guest and downloads only the same project's source", async () => {
+  const calls = [];
+  const guest = Response.json({ valid: true, redirect: true }, {
+    headers: { "Set-Cookie": "overleaf_session2=guest-session; Path=/; HttpOnly" },
+  });
+  const request = requestFor({ url: SHARE_URL });
+  request.headers.set("Cookie", "overleaf_session2=client-cookie");
+  const landing = tokenPage({ postUrl: "https://outside.test/invalid" });
+  const result = await handleRequest(request, env, {
+    fetch: sequenceFetch([landing, guest, zipResponse()], calls),
+  });
+  assert.equal(result.status, 200);
+  assert.deepEqual(new Uint8Array(await result.arrayBuffer()), ZIP_BYTES);
+  const base = "https://www.overleaf.com/project/0123456789abcdef01234567";
+  assert.deepEqual(calls.map(({ url, options }) => [url, options.method]), [
+    [base + "/share", "GET"],
+    [base + "/share/validate", "POST"],
+    [base + "/download/zip", "GET"],
+  ]);
+  assert.deepEqual(JSON.parse(calls[1].options.body), { token: SHARE_TOKEN });
+  assert.equal(new Headers(calls[1].options.headers).get("Cookie"), "overleaf_session2=session-value");
+  assert.equal(new Headers(calls[2].options.headers).get("Cookie"), "overleaf_session2=guest-session");
+  for (const call of calls) {
+    assert.equal(call.options.cache, "no-store");
+    assert.equal(call.options.redirect, "manual");
+    assert.doesNotMatch(JSON.stringify(call.options), /client-cookie/u);
+  }
+});
+
+test("modern share validation refuses to accept invitations or follow an unrelated project", async (t) => {
+  for (const [name, validation, status, code] of [
+    ["invalid share token", { valid: false, redirect: true }, 403, "guest_access_unavailable"],
+    ["explicit acceptance needed", { valid: true }, 403, "guest_access_unavailable"],
+    ["login route", { valid: true, redirect: "/login" }, 403, "guest_access_unavailable"],
+    ["different project", { valid: true, redirect: "/project/ffffffffffffffffffffffff" }, 502, "upstream_failure"],
+    ["third-party redirect", { valid: true, redirect: "https://outside.test/project/0123456789abcdef01234567" }, 502, "upstream_failure"],
+  ]) {
+    await t.test(name, async () => {
+      const calls = [];
+      const result = await handleRequest(requestFor({ url: SHARE_URL }), env, {
+        fetch: sequenceFetch([tokenPage(), Response.json(validation)], calls),
+      });
+      assert.equal(result.status, status);
+      assert.equal(calls.length, 2);
+      const reply = await result.text();
+      assert.equal(JSON.parse(reply).error.code, code);
+      assert.ok(!reply.includes(SHARE_TOKEN));
+      assert.doesNotMatch(reply, /outside\.test|session-value/u);
+    });
+  }
 });
 
 test("does not invent browser-visible size metadata when upstream length is missing", async () => {

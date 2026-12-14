@@ -7,14 +7,16 @@ const ZIP_TYPES = new Set([
   "",
 ]);
 const PUBLIC_LINK_HELP =
-  "Paste a public Overleaf view link shaped like https://www.overleaf.com/read/…#…, or download its source ZIP and upload it here.";
+  "Paste a public Overleaf view link (/read/…) or a share link (/project/…/share#…) that opens without signing in. You can also upload a source ZIP.";
 export const OVERLEAF_BROWSER_DOWNLOAD_HELP =
   "Open this link in Overleaf, sign in or accept the invitation if prompted, then choose File → Download as source (.zip) and upload the ZIP here.";
 const RELAY_FAILURE_MESSAGES = Object.freeze({
   invalid_request:
     "Link import could not read the request. Download the project's source ZIP from Overleaf and upload it here.",
   invalid_overleaf_url:
-    "That is not a supported public Overleaf view link. Check the /read/ link, or download the project's source ZIP and upload it here.",
+    "That is not a supported Overleaf link. Check the full view or share link, including the part after #, or upload the project's source ZIP.",
+  guest_access_unavailable:
+    "Overleaf did not allow a guest to download this project. Paste a view link that works without signing in, or open the project in Overleaf and upload its source ZIP.",
   method_not_allowed:
     "Link import is unavailable on this deployment. Download the project's source ZIP from Overleaf and upload it here.",
   origin_forbidden:
@@ -57,8 +59,9 @@ export function classifyOverleafLink(value) {
   let kind;
   if (/^\/read\/[A-Za-z\d_-]{6,128}\/?$/u.test(url.pathname) && hasShareHash) {
     kind = "anonymous";
+  } else if (/^\/project\/[a-f\d]{24}\/share\/?$/iu.test(url.pathname) && /^#[A-Za-z\d_-]{16,256}$/u.test(url.hash)) {
+    kind = "guest";
   } else if (
-    (/^\/project\/[a-f\d]{24}\/share\/?$/iu.test(url.pathname) && hasShareHash) ||
     /^\/project\/[a-f\d]{24}\/?$/iu.test(url.pathname) ||
     (/^\/\d{6,}[a-z]{6,}\/?$/iu.test(url.pathname) && (!url.hash || hasShareHash))
   ) {
@@ -72,7 +75,7 @@ export function classifyOverleafLink(value) {
 
 export function normalizePublicOverleafViewUrl(value) {
   const link = classifyOverleafLink(value);
-  return link?.kind === "anonymous" ? link.url : null;
+  return link && link.kind !== "browser" ? link.url : null;
 }
 
 function safeHeaderFilename(value) {
@@ -187,7 +190,6 @@ async function sourceMetadataFromRelayResponse(response, signal, onMetadata) {
       response.headers.get("x-configured-root") ||
       ""
     ).slice(0, 512),
-    inputType: "Public Overleaf view link",
   };
 }
 
@@ -251,7 +253,8 @@ export async function openOverleafSourceResponse({
     fetchImpl,
   });
   const metadata = await sourceMetadataFromRelayResponse(response, signal, onMetadata);
-  return { response, ...metadata };
+  const inputType = classifyOverleafLink(value)?.kind === "guest" ? "Overleaf guest share link" : "Public Overleaf view link";
+  return { response, ...metadata, inputType };
 }
 
 export async function loadOverleafSource({

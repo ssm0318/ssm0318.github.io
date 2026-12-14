@@ -13,6 +13,7 @@ import { attachOverleafZipGuide } from "../../src/lib/latex-tools/overleaf-zip-g
 
 const ZIP_BYTES = new Uint8Array([0x50, 0x4b, 0x03, 0x04, 1, 2, 3, 4]);
 const PUBLIC_LINK = "https://www.overleaf.com/read/TOKEN123#HASH12";
+const GUEST_LINK = "https://www.overleaf.com/project/0123456789abcdef01234567/share#0123456789abcdef0123456789abcdef0123456789abcdef";
 
 async function sha256Hex(value) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
@@ -190,9 +191,23 @@ test("rejects unsupported public link URLs before making a relay request", async
   assert.equal(requests, 0);
 });
 
-test("recognizes invitations and editor links without sending their credentials to the relay", async () => {
+test("imports a newer share link through the guest relay without browser credentials", async () => {
+  assert.equal(normalizePublicOverleafViewUrl(GUEST_LINK), GUEST_LINK);
+  const result = await loadOverleafSource({
+    relayUrl: "https://relay.example.test",
+    value: GUEST_LINK.replace("www.overleaf.com", "overleaf.com"),
+    fetchImpl: async (url, options) => {
+      assert.equal(url, "https://relay.example.test");
+      assert.equal(options.credentials, "omit");
+      assert.deepEqual(JSON.parse(options.body), { url: GUEST_LINK });
+      return zipResponse();
+    },
+  });
+  assert.deepEqual(new Uint8Array(await result.blob.arrayBuffer()), ZIP_BYTES);
+});
+
+test("keeps the ZIP fallback for older edit links and editor URLs without a share token", async () => {
   const links = [
-    "https://www.overleaf.com/project/0123456789abcdef01234567/share#fixtureToken123",
     "https://www.overleaf.com/project/0123456789abcdef01234567",
     "https://www.overleaf.com/1234567890exampletoken#fixtureHash",
   ];
@@ -226,7 +241,7 @@ test("normalizes the bare Overleaf host but never offers to open unrelated URLs"
 });
 
 test("the ZIP guide opens only the current recognized link on an explicit button click", () => {
-  const invite = "https://www.overleaf.com/project/0123456789abcdef01234567/share#fixtureToken123";
+  const invite = "https://www.overleaf.com/1234567890exampletoken#fixtureHash";
   const input = Object.assign(new EventTarget(), { value: "" });
   const button = new EventTarget();
   const guide = { querySelector: () => button, hidden: true };

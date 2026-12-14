@@ -7,7 +7,8 @@ const UPSTREAM_SOURCE_TIMEOUT_MILLISECONDS = 75_000;
 
 const SAFE_ERROR_MESSAGES = Object.freeze({
   invalid_request: "The request could not be read.",
-  invalid_overleaf_url: "Enter a supported public Overleaf view link.",
+  invalid_overleaf_url: "Enter a supported Overleaf view or guest share link.",
+  guest_access_unavailable: "This Overleaf share link did not allow a guest to download the source.",
   method_not_allowed: "This endpoint accepts POST requests only.",
   origin_forbidden: "This browser origin is not allowed.",
   source_too_large: "The Overleaf source archive exceeds the size limit.",
@@ -105,12 +106,26 @@ function parseViewUrl(value) {
 
   const path = url.pathname.match(/^\/read\/([A-Za-z0-9_-]{6,128})\/?$/);
   const hash = url.hash.match(/^#([A-Za-z0-9_-]{4,256})$/);
+  const sharedProject = url.pathname.match(/^\/project\/([a-f0-9]{24})\/share\/?$/i);
+  if (sharedProject && hash && hash[1].length >= 16) {
+    const projectId = sharedProject[1];
+    const pagePath = `/project/${projectId}/share`;
+    return {
+      kind: "share",
+      projectId,
+      token: hash[1],
+      pagePath,
+      pageUrl: OVERLEAF_ORIGIN + pagePath,
+      grantPath: pagePath + "/validate",
+    };
+  }
   if (!path || !hash) fail("invalid_overleaf_url", 400);
 
   const token = path[1];
   return {
     token,
     hash: `#${hash[1]}`,
+    pagePath: `/read/${token}`,
     pageUrl: `${OVERLEAF_ORIGIN}/read/${token}`,
     grantPath: `/read/${token}/grant`,
   };
@@ -439,11 +454,12 @@ function safeMetadataValue(value, maximumLength = 4096) {
 }
 
 async function requestGrant(fetchImpl, view, timers, sourceSignal) {
+  const isShare = view.kind === "share";
   const pageRequest = await safeFetch(
     fetchImpl,
     view.pageUrl,
     { method: "GET", headers: { Accept: "text/html" } },
-    new RegExp(`^/read/${view.token}/?$`),
+    new RegExp(`^${view.pagePath}/?$`),
     timers,
     sourceSignal,
   );
@@ -453,6 +469,7 @@ async function requestGrant(fetchImpl, view, timers, sourceSignal) {
   try {
     const pageResponse = pageRequest.response;
     if (pageResponse.status !== 200 || !/^text\/html\b/i.test(pageResponse.headers.get("Content-Type") ?? "")) {
+      void pageResponse.body?.cancel().catch(() => {});
       fail("upstream_failure", 502);
     }
     cookie = sessionCookie(pageResponse.headers);
@@ -461,11 +478,14 @@ async function requestGrant(fetchImpl, view, timers, sourceSignal) {
       signal: pageRequest.signal,
     });
     csrf = metaContent(html, "ol-csrfToken");
-    const postUrl = metaContent(html, "ol-postUrl");
-    if (!cookie || !safeMetadataValue(csrf) || !safeMetadataValue(postUrl, 2048)) {
-      fail("upstream_failure", 502);
+    if (!cookie || !safeMetadataValue(csrf)) fail("upstream_failure", 502);
+    if (isShare) {
+      grantUrl = OVERLEAF_ORIGIN + view.grantPath;
+    } else {
+      const postUrl = metaContent(html, "ol-postUrl");
+      if (!safeMetadataValue(postUrl, 2048)) fail("upstream_failure", 502);
+      grantUrl = validateSameOriginTarget(postUrl, new RegExp(`^${view.grantPath}$`));
     }
-    grantUrl = validateSameOriginTarget(postUrl, new RegExp(`^${view.grantPath}$`));
   } finally {
     pageRequest.close();
   }
@@ -479,19 +499,25 @@ async function requestGrant(fetchImpl, view, timers, sourceSignal) {
         "Content-Type": "application/json",
         Cookie: `overleaf_session2=${cookie}`,
         "X-CSRF-Token": csrf,
+        ...(isShare ? { Origin: OVERLEAF_ORIGIN, Referer: view.pageUrl } : {}),
       },
-      body: JSON.stringify({
+      body: JSON.stringify(isShare ? { token: view.token } : {
         confirmedByUser: false,
         tokenHashPrefix: view.hash,
       }),
     }, timers, sourceSignal);
   try {
     const grantResponse = grantRequest.response;
+    if (isShare && [401, 403, 404].includes(grantResponse.status)) {
+      void grantResponse.body?.cancel().catch(() => {});
+      fail("guest_access_unavailable", 403);
+    }
     if (
       grantResponse.status !== 200
       || isRedirect(grantResponse)
       || !/^application\/json\b/i.test(grantResponse.headers.get("Content-Type") ?? "")
     ) {
+      void grantResponse.body?.cancel().catch(() => {});
       fail("upstream_failure", 502);
     }
 
@@ -504,6 +530,22 @@ async function requestGrant(fetchImpl, view, timers, sourceSignal) {
       grant = JSON.parse(text);
     } catch {
       fail("upstream_failure", 502);
+    }
+    if (isShare) {
+      // The validation request can establish a guest session without joining a project.
+      // Never call the separate acceptance endpoint, even when the link is valid.
+      if (grant?.valid !== true || !grant.redirect ||
+        (typeof grant.redirect === "string" && /^\/login(?:[/?#]|$)/.test(grant.redirect))) {
+        fail("guest_access_unavailable", 403);
+      }
+      if (grant.redirect !== true) {
+        if (typeof grant.redirect !== "string") fail("upstream_failure", 502);
+        validateSameOriginTarget(grant.redirect, new RegExp(`^/project/${view.projectId}/?$`, "i"));
+      }
+      return {
+        cookie: sessionCookie(grantResponse.headers) || cookie,
+        projectId: view.projectId,
+      };
     }
     if (grant?.grantAnonymousAccess !== "readOnly" || typeof grant.redirect !== "string") {
       fail("upstream_failure", 502);
@@ -705,7 +747,13 @@ async function relayArchive(fetchImpl, view, env, timers, sourceDeadline) {
   );
   try {
     const zipResponse = zipRequest.response;
-    if (zipResponse.status !== 200) fail("upstream_failure", 502);
+    if (zipResponse.status !== 200) {
+      void zipResponse.body?.cancel().catch(() => {});
+      if (view.kind === "share" && [401, 403, 404].includes(zipResponse.status)) {
+        fail("guest_access_unavailable", 403);
+      }
+      fail("upstream_failure", 502);
+    }
 
     const maximumBytes = parseMaximumBytes(env);
     const declaredSize = validateDeclaredZipSize(zipResponse, maximumBytes);

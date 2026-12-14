@@ -1,9 +1,12 @@
 # Overleaf source relay
 
-This Cloudflare Worker is the narrow network bridge used by the static LaTeX
-flattener page. It accepts only anonymous public Overleaf URLs shaped like
-`https://www.overleaf.com/read/<token>#<hash>`, performs Overleaf's read-only
-grant flow, and streams the source ZIP back to the browser.
+This module is the narrow network bridge used by the static LaTeX tools.
+The live site invokes it through an AWS Lambda adapter. It supports only
+Overleaf `https://www.overleaf.com/read/<token>#<hash>` and
+`https://www.overleaf.com/project/<id>/share#<token>` links. It uses
+Overleaf's guest access flow and streams the source ZIP back to the browser.
+If guest validation asks the user to join or sign in, the relay stops instead
+of accepting the invitation.
 
 The relay does not parse or consolidate LaTeX. That work happens in the
 browser after the ZIP arrives.

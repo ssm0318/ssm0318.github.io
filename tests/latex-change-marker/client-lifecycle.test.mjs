@@ -324,7 +324,7 @@ function deferred() {
   return { promise, reject, resolve };
 }
 
-test("starts both remote project downloads before either archive is ready", async () => {
+test("starts the view link and guest share link downloads before either archive is ready", async () => {
   const previousElement = globalThis.Element;
   const previousDocument = globalThis.document;
   globalThis.Element = FakeElement;
@@ -349,7 +349,7 @@ test("starts both remote project downloads before either archive is ready", asyn
     const starts = [];
     const workers = [];
     originalUrl.value = "https://www.overleaf.com/read/original#a7bee6";
-    revisedUrl.value = "https://www.overleaf.com/read/revised#630048";
+    revisedUrl.value = "https://www.overleaf.com/project/0123456789abcdef01234567/share#0123456789abcdef0123456789abcdef0123456789abcdef";
 
     createLatexChangeMarkerClient(fixture.root, {
       loadOverleafSource({ value }) {
@@ -393,7 +393,7 @@ test("starts both remote project downloads before either archive is ready", asyn
   }
 });
 
-test("the revised invitation prompts for a ZIP without requesting either project prematurely", async () => {
+test("a revised login-only editor URL prompts for a ZIP before requesting either project", async () => {
   const previousElement = globalThis.Element;
   const previousDocument = globalThis.document;
   globalThis.Element = FakeElement;
@@ -418,7 +418,7 @@ test("the revised invitation prompts for a ZIP without requesting either project
     });
 
     originalUrl.value = "https://www.overleaf.com/read/original#a7bee6";
-    revisedUrl.value = "https://www.overleaf.com/project/0123456789abcdef01234567/share#fixtureToken123";
+    revisedUrl.value = "https://www.overleaf.com/project/0123456789abcdef01234567";
     root.querySelector("[data-compare]").click();
     await flush();
     assert.deepEqual(originalLoads, []);
