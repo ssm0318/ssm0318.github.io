@@ -1,6 +1,7 @@
 ---
 import "../styles/latex-flattener.css";
 import OverleafZipGuide from "./OverleafZipGuide.astro";
+import LatexSourceZip from "./LatexSourceZip.astro";
 
 const { relayUrl = "" } = Astro.props;
 ---
@@ -13,47 +14,13 @@ const { relayUrl = "" } = Astro.props;
 >
   <header class="flattener-tool-heading">
     <h2 id="flattener-tool-title">LaTeX Project Flattener</h2>
-    <p>Combine a LaTeX project into one main file, or keep its editable folder structure.</p>
+    <p>Combine a LaTeX project into one main file with one bibliography.</p>
   </header>
 
   <section class="workbench" aria-labelledby="workbench-title">
     <div class="workbench-heading">
       <h2 id="workbench-title">Project source</h2>
-      <p>Choose your output, then paste an Overleaf link or upload a source ZIP.</p>
-    </div>
-
-    <fieldset class="media-options">
-      <legend>Output format</legend>
-      <label>
-        <input type="radio" name="output-mode" value="flatten" checked />
-        <span><strong>Flatten to one .tex file</strong><small>Combine the included sections and tables into one main file, with one bibliography and referenced assets.</small></span>
-      </label>
-      <label>
-        <input type="radio" name="output-mode" value="preserve" />
-        <span><strong>Preserve editable files</strong><small>Keep chapters, bibliographies, and other files in their original folders.</small></span>
-      </label>
-    </fieldset>
-    <label class="output-check">
-      <input type="checkbox" id="omit-media" aria-describedby="omit-media-note" />
-      <span><strong>Omit media files</strong><small id="omit-media-note">Skip images, PDFs, and other media. Keep styles, table data, and other non-media support files.</small></span>
-    </label>
-
-    <div class="output-title">
-      <label for="output-title">Output project title <span>(optional)</span></label>
-      <input
-        id="output-title"
-        type="text"
-        maxlength="120"
-        autocomplete="off"
-        spellcheck="false"
-        aria-describedby="output-title-note"
-        placeholder="Use the source project name"
-      />
-      <p id="output-title-note" class="field-note">Names the downloaded ZIP and its project folder.</p>
-      <label class="output-check">
-        <input type="checkbox" id="rename-main" aria-describedby="rename-main-note" disabled />
-        <span><strong>Name the main <code>.tex</code> file after the project title</strong><small id="rename-main-note">If unchecked, the main file keeps its original name (usually <code>main.tex</code>).</small></span>
-      </label>
+      <p>Paste an Overleaf link or upload a source ZIP.</p>
     </div>
 
     <div class="source-grid">
@@ -63,7 +30,7 @@ const { relayUrl = "" } = Astro.props;
         aria-labelledby="overleaf-url-label"
         data-url-group
       >
-        <label id="overleaf-url-label" for="overleaf-url">Paste an Overleaf link</label>
+        <label id="overleaf-url-label" for="overleaf-url">Overleaf link</label>
         <p class="field-note">Paste a view or share link that opens without signing in. If the link requires sign-in, upload a source ZIP instead.</p>
         <div class="input-action">
           <input
@@ -74,7 +41,6 @@ const { relayUrl = "" } = Astro.props;
             spellcheck="false"
             placeholder="https://www.overleaf.com/…"
           />
-          <button class="primary-button" type="button" data-import-button>Import project</button>
         </div>
         <OverleafZipGuide />
         <p class="relay-notice" data-relay-notice hidden>
@@ -84,15 +50,36 @@ const { relayUrl = "" } = Astro.props;
 
       <div class="source-divider" aria-hidden="true"><span>or</span></div>
 
-      <div class="source-panel upload-panel">
-        <label for="project-zip">Upload a LaTeX source ZIP</label>
-        <p class="field-note">Downloaded from Overleaf or assembled from a local LaTeX project.</p>
-        <label class="drop-target" for="project-zip" data-drop-target>
-          <span class="drop-target-title">Choose a ZIP or drop it here</span>
-          <span class="drop-target-limit">Up to 100 MiB compressed</span>
-        </label>
-        <input id="project-zip" name="project-zip" type="file" accept=".zip,application/zip" />
+      <div class="source-panel upload-panel" role="group" aria-labelledby="flattener-zip-label">
+        <strong id="flattener-zip-label">Upload a source ZIP</strong>
+        <p class="field-note">Download a source ZIP from Overleaf or use a local LaTeX project.</p>
+        <LatexSourceZip id="project-zip" dropClass="drop-target" />
       </div>
+    </div>
+
+    <fieldset class="media-options">
+      <legend>Attachments</legend>
+      <label>
+        <input type="radio" name="media-mode" value="include" checked />
+        <span><strong>Include referenced assets</strong><small>Keep figures and support files used by the project.</small></span>
+      </label>
+      <label>
+        <input type="radio" name="media-mode" value="omit" />
+        <span><strong>Omit media files</strong><small>Skip images and PDFs. Keep styles, table data, and other support files.</small></span>
+      </label>
+    </fieldset>
+
+    <details class="output-title" data-output-naming>
+      <summary>Output name (optional)</summary>
+      <input id="output-title" type="text" maxlength="120" autocomplete="off" spellcheck="false"
+        aria-label="Output project title" placeholder="Use the source project name" />
+      <label class="output-check"><input type="checkbox" id="rename-main" disabled />
+        <span>Use the title for the main <code>.tex</code> file too</span>
+      </label>
+    </details>
+
+    <div class="flattener-start">
+      <button class="primary-button" type="button" data-import-button>Flatten project</button>
     </div>
 
     <aside class="privacy-note" aria-label="Privacy details">

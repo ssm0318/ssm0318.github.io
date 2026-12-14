@@ -74,7 +74,6 @@ export function createLatexFlattenerClient(root, options = {}) {
   const fileInput = query(root, "#project-zip");
   const outputTitleInput = query(root, "#output-title");
   const renameMainInput = query(root, "#rename-main");
-  const omitMediaInput = query(root, "#omit-media");
   const dropTarget = query(root, "[data-drop-target]");
   const progressPanel = query(root, "[data-progress-panel]");
   const status = query(root, "[data-status]");
@@ -101,12 +100,7 @@ export function createLatexFlattenerClient(root, options = {}) {
   const lifecycle = createClientRunLifecycle();
   const zipGuide = attachOverleafZipGuide(root, urlInput, { relayUrl });
 
-  if (!relayUrl) {
-    importButton.disabled = true;
-    relayNotice.hidden = false;
-  } else {
-    relayNotice.hidden = true;
-  }
+  relayNotice.hidden = Boolean(relayUrl);
 
   function revokeDownload() {
     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
@@ -117,7 +111,6 @@ export function createLatexFlattenerClient(root, options = {}) {
   function setBusy(busy) {
     for (const control of inputControls) {
       if (remainsEnabledWhileBusy(control, cancelButton, chooseRootButton)) continue;
-      if (control === importButton && !relayUrl) continue;
       control.disabled = busy;
     }
     renameMainInput.disabled = busy || !outputTitleInput.value.trim();
@@ -350,10 +343,10 @@ export function createLatexFlattenerClient(root, options = {}) {
       source: blob,
       name,
       outputTitle: outputTitleInput.value,
-      outputMode: query(root, 'input[name="output-mode"]:checked').value,
+      outputMode: "flatten",
       renameMain: renameMainInput.checked,
       configuredRoot,
-      omitMedia: omitMediaInput.checked,
+      omitMedia: query(root, 'input[name="media-mode"]:checked').value === "omit",
     });
   }
 
@@ -376,14 +369,27 @@ export function createLatexFlattenerClient(root, options = {}) {
     await processBlob(source.blob, source, run);
   }
 
-  function startOverleafImport() {
-    if (!lifecycle.busy && zipGuide.update()) {
+  function startProject() {
+    if (lifecycle.busy) return;
+    const file = fileInput.files?.[0];
+    if (file) {
+      const run = beginSourceRun();
+      if (run === null) return;
+      void processBlob(file, { name: file.name, inputType: "Local ZIP upload" }, run).catch(
+        (error) => showError(error.message, run),
+      );
+      return;
+    }
+    if (zipGuide.update()) {
       zipGuide.focus();
       return;
     }
-    if (!relayUrl) return;
     const run = beginSourceRun();
     if (run === null) return;
+    if (!urlInput.value.trim() || !relayUrl) {
+      showError(relayUrl ? "Paste an Overleaf link or choose a source ZIP." : "Choose a source ZIP. Link import is unavailable here.", run);
+      return;
+    }
     void importOverleaf(urlInput.value, run).catch((error) => {
       if (error.name === "AbortError") return;
       const message =
@@ -394,7 +400,10 @@ export function createLatexFlattenerClient(root, options = {}) {
     });
   }
 
-  importButton.addEventListener("click", startOverleafImport);
+  importButton.addEventListener("click", startProject);
+  urlInput.addEventListener("input", () => {
+    if (urlInput.value) fileInput.value = "";
+  });
   outputTitleInput.addEventListener("input", () => {
     const hasTitle = Boolean(outputTitleInput.value.trim());
     renameMainInput.disabled = lifecycle.busy || !hasTitle;
@@ -407,13 +416,8 @@ export function createLatexFlattenerClient(root, options = {}) {
   });
 
   fileInput.addEventListener("change", () => {
-    const file = fileInput.files?.[0];
-    if (!file) return;
-    const run = beginSourceRun();
-    if (run === null) return;
-    void processBlob(file, { name: file.name, inputType: "Local ZIP upload" }, run).catch(
-      (error) => showError(error.message, run),
-    );
+    if (fileInput.files?.length) urlInput.value = "";
+    zipGuide.update();
   });
 
   for (const type of ["dragenter", "dragover"]) {
@@ -430,12 +434,15 @@ export function createLatexFlattenerClient(root, options = {}) {
   }
   dropTarget.addEventListener("drop", (event) => {
     const file = event.dataTransfer?.files?.[0];
-    if (!file) return;
-    const run = beginSourceRun();
-    if (run === null) return;
-    void processBlob(file, { name: file.name, inputType: "Local ZIP upload" }, run).catch(
-      (error) => showError(error.message, run),
-    );
+    if (!file || lifecycle.busy) return;
+    try {
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      fileInput.files = transfer.files;
+      fileInput.dispatchEvent(new Event("change", { bubbles: true }));
+    } catch {
+      fileInput.click();
+    }
   });
 
   chooseRootButton.addEventListener("click", () => {

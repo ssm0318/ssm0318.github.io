@@ -98,6 +98,22 @@
   text-transform: uppercase;
 }
 
+.marker-download-layout:not([hidden]) {
+  display: flex;
+  align-items: start;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.marker-download-layout span {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.marker-download-layout small {
+  color: var(--tools-muted);
+}
+
 .marker-drop-target {
   display: grid;
   min-height: 4.5rem;

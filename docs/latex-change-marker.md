@@ -83,7 +83,7 @@ left unmarked and reported as a warning rather than forced into the source.
 ## Output
 
 The download name is based on the Revised project and ends in `-marked.zip`.
-The archive has exactly this top-level contract:
+By default, the archive has this top-level layout:
 
 ```text
 main.tex
@@ -101,6 +101,13 @@ Original bibliography entries and attachments are not packaged. No additional
 `.tex`, `.ltx`, or `.bib` files are included. If there are no markable revised
 text changes, the tool reports that result instead of inventing a marked
 download.
+
+After comparison, **Keep the revised folder structure** is available when
+the two root documents and inclusion layouts match and do not reuse one
+source file in multiple places. It applies the same reviewed highlights
+to the revised ZIP's original paths without comparing again. If a mark
+cannot be placed back in exactly one source file, the tool exports the
+flattened ZIP instead and explains why. The media choice still applies.
 
 ## Privacy
 

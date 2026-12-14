@@ -388,6 +388,12 @@ function preambleInjectionIndex(mainTex) {
   return documentClass?.end ?? documentBegin?.start ?? 0;
 }
 
+export function insertMarkupPreamble(source, block) {
+  if (!block) return source;
+  const at = preambleInjectionIndex(source);
+  return source.slice(0, at) + block + source.slice(at);
+}
+
 function coalesceCandidates(candidates) {
   const ordered = [...candidates].sort(
     (left, right) =>
@@ -447,6 +453,7 @@ export function applyChangeMarkup({
   changes,
   overrides = new Map(),
   colorMode = "two",
+  includeEdits = false,
 } = {}) {
   if (typeof mainTex !== "string" || !Array.isArray(changes)) {
     throw new TypeError("Markup requires mainTex and a change array");
@@ -571,7 +578,10 @@ export function applyChangeMarkup({
   );
 
   if (safeGroups.length === 0) {
-    return Object.freeze({ mainTex, warnings, summary });
+    return Object.freeze({
+      mainTex, warnings, summary,
+      ...(includeEdits ? { editPlan: { definitionBlock: "", ranges: [] } } : {}),
+    });
   }
 
   const definitionBlock = definitions(names, colorMode);
@@ -603,5 +613,13 @@ export function applyChangeMarkup({
   if (markedMainTex.length !== finalLength) {
     throw changeMarkerDiagnostic("marked_main_tex_limit", "Marked source sizing failed.");
   }
-  return Object.freeze({ mainTex: markedMainTex, warnings, summary });
+  return Object.freeze({
+    mainTex: markedMainTex, warnings, summary,
+    ...(includeEdits ? { editPlan: {
+      definitionBlock,
+      ranges: safeGroups.map(({ start, end, category }) => ({
+        start, end, prefix: macroControl(names[category]) + "{",
+      })),
+    } } : {}),
+  });
 }

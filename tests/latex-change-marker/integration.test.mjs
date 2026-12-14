@@ -270,6 +270,7 @@ test("default worker controller pipeline turns relay-shaped Blob sources into a 
 
   const ready = messages.at(-1);
   assert.equal(ready.type, "review-ready");
+  assert.equal(ready.canPreserveStructure, false);
   assert.equal(ready.original.root, "manuscript.tex");
   assert.equal(ready.revised.root, "main.tex");
   assert.equal(ready.changes.length > 0, true);
@@ -287,6 +288,80 @@ test("default worker controller pipeline turns relay-shaped Blob sources into a 
   assertRevisedOutput(output);
   assert.match(output.mainTex, /\\ChangeMarkerMinor\{/u);
   assert.match(output.mainTex, /\\ChangeMarkerSubstantial\{/u);
+});
+
+test("the reviewed color edits can be downloaded in their original revised files without re-comparing", async () => {
+  const fixture = (revised) => ({
+    wrapper: "paired-project",
+    files: {
+      "main.tex": String.raw`\documentclass{article}
+\usepackage{graphicx}
+\begin{document}
+\input{sections/results}
+\end{document}`,
+      "sections/results.tex": String.raw`\input{tables/summary}
+\includegraphics{figures/chart.png}
+The measured result was ${revised ? "five" : "four"} units.`,
+      "tables/summary.tex": String.raw`\begin{tabular}{l}Summary \\ \end{tabular}`,
+      "figures/chart.png": encoder.encode("fixture"),
+      "untouched.tex": "The measured result was five units.",
+    },
+  });
+  const [original, revised] = await Promise.all([false, true].map((value) => makeProjectZip(fixture(value))));
+  const messages = [];
+  let comparisons = 0;
+  const controller = createChangeMarkerController({
+    postMessage(message) { messages.push(message); },
+    compare(...args) { comparisons += 1; return compareLatexDocuments(...args); },
+  });
+  await controller.handleMessage({
+    type: "start", original: { blob: original }, revised: { blob: revised, name: "paper.zip" }, omitMedia: true,
+  });
+  const ready = messages.at(-1);
+  assert.equal(ready.type, "review-ready");
+  assert.equal(ready.canPreserveStructure, true);
+  assert.equal(ready.changes.length, 1);
+  await controller.handleMessage({
+    type: "generate", layout: "preserve", colorMode: "one",
+    overrides: new Map([[ready.changes[0].id, "minor"]]),
+  });
+  const complete = messages.at(-1);
+  assert.equal(complete.type, "complete");
+  assert.equal(complete.layout, "preserve");
+  assert.equal(comparisons, 1);
+  const zip = new ZipReader(new BlobReader(complete.archive), { useWebWorkers: false });
+  try {
+    const entries = new Map((await zip.getEntries()).map((entry) => [entry.filename, entry]));
+    const read = (path) => entries.get(path).getData(new TextWriter());
+    assert.match(await read("main.tex"), /Comment out this line for clean text/u);
+    assert.match(await read("main.tex"), /\\input\{sections\/results\}/u);
+    assert.match(await read("sections/results.tex"), /\\ChangeMarkerMinor\{five\}/u);
+    assert.match(await read("sections/results.tex"), /\\input\{tables\/summary\}/u);
+    assert.match(await read("sections/results.tex"), /\\FlatTeXOmittedAttachment\{figures\/chart\.png\}/u);
+    assert.equal(await read("untouched.tex"), fixture(true).files["untouched.tex"]);
+    assert.ok(!entries.has("figures/chart.png"));
+  } finally {
+    await zip.close();
+  }
+});
+
+test("a revised file used more than once is not offered as an editable marked export", async () => {
+  const fixture = (text) => ({
+    wrapper: "shared-file",
+    files: {
+      "main.tex": String.raw`\documentclass{article}\begin{document}\input{body}\input{body}\end{document}`,
+      "body.tex": text,
+    },
+  });
+  const [original, revised] = await Promise.all(["Previous words.", "Updated words."].map((text) => makeProjectZip(fixture(text))));
+  const messages = [];
+  const controller = createChangeMarkerController({ postMessage(message) { messages.push(message); } });
+  await controller.handleMessage({ type: "start", original: { blob: original }, revised: { blob: revised } });
+  assert.equal(messages.at(-1).canPreserveStructure, false);
+  await controller.handleMessage({ type: "generate", layout: "preserve" });
+  const complete = messages.at(-1);
+  assert.equal(complete.layout, "flatten");
+  assert.ok(complete.warnings.some(({ code }) => code === "structure_fallback"));
 });
 
 test("marked ZIP generation honors manual ignore and one- and two-color modes", async () => {

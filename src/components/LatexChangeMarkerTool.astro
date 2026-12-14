@@ -1,6 +1,7 @@
 ---
 import "../styles/latex-change-marker.css";
 import OverleafZipGuide from "./OverleafZipGuide.astro";
+import LatexSourceZip from "./LatexSourceZip.astro";
 
 const { relayUrl = "" } = Astro.props;
 ---
@@ -38,16 +39,7 @@ const { relayUrl = "" } = Astro.props;
         <OverleafZipGuide />
         <p class="marker-relay-notice" data-relay-notice hidden>Link import is unavailable here. Upload a ZIP instead.</p>
         <span class="marker-source-or" aria-hidden="true">or</span>
-        <label class="marker-drop-target" for="original-project-zip" data-source-drop>
-          <strong>Choose or drop the original ZIP</strong>
-          <span>Up to 100 MiB compressed</span>
-        </label>
-        <input
-          id="original-project-zip"
-          data-source-file
-          type="file"
-          accept=".zip,application/zip"
-        />
+        <LatexSourceZip id="original-project-zip" dropClass="marker-drop-target" />
       </section>
 
       <section class="marker-project" data-source-side="revised" aria-labelledby="revised-project-title">
@@ -65,16 +57,7 @@ const { relayUrl = "" } = Astro.props;
         <OverleafZipGuide />
         <p class="marker-relay-notice" data-relay-notice hidden>Link import is unavailable here. Upload a ZIP instead.</p>
         <span class="marker-source-or" aria-hidden="true">or</span>
-        <label class="marker-drop-target" for="revised-project-zip" data-source-drop>
-          <strong>Choose or drop the revised ZIP</strong>
-          <span>Up to 100 MiB compressed</span>
-        </label>
-        <input
-          id="revised-project-zip"
-          data-source-file
-          type="file"
-          accept=".zip,application/zip"
-        />
+        <LatexSourceZip id="revised-project-zip" dropClass="marker-drop-target" />
       </section>
     </div>
 
@@ -157,6 +140,12 @@ const { relayUrl = "" } = Astro.props;
       <ol class="marker-review-list" data-review-list></ol>
       <button class="secondary-button marker-show-more" type="button" data-show-more hidden>Show more changes</button>
 
+      <label class="marker-download-layout" data-download-layout hidden>
+        <input type="checkbox" name="keep-revised-structure" aria-describedby="marker-layout-note" />
+        <span><strong>Keep the revised folder structure</strong>
+          <small id="marker-layout-note" data-layout-note>Keep the marked text in its original files when the changes can be mapped safely.</small>
+        </span>
+      </label>
       <div class="marker-actions marker-review-actions">
         <button class="primary-button" type="button" data-generate>Generate marked ZIP</button>
         <button class="text-button" type="button" data-reset>Compare different projects</button>
@@ -170,6 +159,7 @@ const { relayUrl = "" } = Astro.props;
       </header>
       <dl class="marker-result-summary">
         <div><dt>Output file</dt><dd><code data-summary-output>—</code></dd></div>
+        <div><dt>ZIP layout</dt><dd data-summary-layout>—</dd></div>
         <div><dt>Original root</dt><dd><code data-summary-original-root>—</code></dd></div>
         <div><dt>Revised root</dt><dd><code data-summary-revised-root>—</code></dd></div>
         <div><dt>Original source files</dt><dd data-summary-original-sources>0</dd></div>

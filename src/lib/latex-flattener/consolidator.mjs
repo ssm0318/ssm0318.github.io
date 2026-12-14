@@ -7,6 +7,7 @@ import {
 import { mergeBibliographies } from "./bibliography.mjs";
 import { normalizeArchivePath, resolveArchivePath } from "./paths.mjs";
 import { maskIgnoredLatexRanges, scanLatex } from "./tex-scanner.mjs";
+import { appendSourceSpan, rebaseSourceSpans } from "./source-spans.mjs";
 
 const SOURCE_EXTENSIONS = [".tex", ".ltx"];
 const MEDIA_EXTENSIONS = [".pdf", ".png", ".jpg", ".jpeg", ".eps", ".svg"];
@@ -705,27 +706,32 @@ function isIncludedByIncludeOnly(state, reference, resolvedPath) {
   return state.includeOnly.has(referenceKey) || state.includeOnly.has(resolvedKey);
 }
 
-function stripSubfileWrapper(text) {
+function subfileBounds(text) {
   const begin = scanLatex(text).find(
     (token) => token.name === "begin" && token.required[0].trim() === "document",
   );
-  if (!begin) return text;
+  if (!begin) return null;
   const end = scanAdditionalLatex(text).find(
     (token) =>
       token.name === "end" &&
       token.required[0].trim() === "document" &&
       token.start >= begin.end,
   );
-  return end ? text.slice(begin.end, end.start) : text;
+  return end ? { start: begin.end, end: end.start } : null;
 }
 
 function cyclePlaceholder(raw, path) {
   return `% FlatTeX: circular inclusion omitted for ${path}: ${traceRaw(raw)}\n`;
 }
 
-function inlineTrace(path, text, includePageBoundaries) {
-  const traced = `% BEGIN inlined: ${path}\n${text}\n% END inlined: ${path}\n`;
-  return includePageBoundaries ? `\\clearpage\n${traced}\n\\clearpage\n` : traced;
+function inlineTrace(path, value, includePageBoundaries) {
+  const prefix = (includePageBoundaries ? "\\clearpage\n" : "") + `% BEGIN inlined: ${path}\n`;
+  const suffix = `\n% END inlined: ${path}\n` + (includePageBoundaries ? "\n\\clearpage\n" : "");
+  if (typeof value === "string") return prefix + value + suffix;
+  return {
+    text: prefix + value.text + suffix,
+    spans: value.spans.map((span) => ({ ...span, start: span.start + prefix.length, end: span.end + prefix.length })),
+  };
 }
 
 function ensureExpandedTextSize(length, owner) {
@@ -826,6 +832,7 @@ async function inlineSource(state, path, context) {
       throw diagnostic("inclusion_occurrences", path);
     }
     state.sourceOccurrences += 1;
+    state.sourceLayout?.push([context.owner, path]);
     if (!state.sourceFileSet.has(path)) {
       state.sourceFileSet.add(path);
       state.sourceFiles.push(path);
@@ -835,12 +842,14 @@ async function inlineSource(state, path, context) {
 
   let text = context.preloadedText;
   if (text === undefined) text = await readSourceText(state.archive, path);
-  if (stripWrapper) text = stripSubfileWrapper(text);
+  const bounds = stripWrapper ? subfileBounds(text) : null;
+  if (bounds) text = text.slice(bounds.start, bounds.end);
   const transformed = await transformText(state, text, {
     owner: path,
     importContext,
     stack: [...stack, path],
     mode: isRoot ? "root" : "source",
+    sourceOffset: bounds?.start ?? 0,
   });
   return isRoot ? transformed : inlineTrace(path, transformed, include);
 }
@@ -1057,7 +1066,23 @@ async function processMediaToken(state, token, context) {
       `Media attachment ${resolved.path} was replaced by a visible placeholder.`,
       { path: context.owner, command: token.name, reference: resolved.path },
     );
-    return `\\FlatTeXOmittedAttachment{${resolved.path}}`;
+    const replacement = `\\FlatTeXOmittedAttachment{${resolved.path}}`;
+    if (state.mediaEdits) {
+      if (state.mediaEdits.length >= 10000) {
+        state.spanLimitReached = true;
+      } else {
+        const offset = context.sourceOffset ?? 0;
+        state.mediaEdits.push({
+          path: context.owner,
+          mediaPath: resolved.path,
+          start: offset + token.start,
+          end: offset + token.end,
+          original: token.raw,
+          replacement,
+        });
+      }
+    }
+    return replacement;
   }
   const marker = await attachmentMarker(state, resolved.path, "media");
   return replaceRequiredArgument(token.raw, 0, marker);
@@ -1510,21 +1535,40 @@ async function transformText(state, text, context) {
     .filter((token) => !malformed || token.start < malformed.start)
     .sort((left, right) => left.start - right.start || left.end - right.end);
   const output = [];
+  const spans = state.trackSourceSpans && context.mode !== "support" ? [] : null;
   let outputLength = 0;
-  const append = (value) => {
-    outputLength += value.length;
+  const append = (value, sourceStart) => {
+    const text = typeof value === "string" ? value : value.text;
+    if (spans && !state.spanLimitReached) {
+      if (sourceStart !== undefined) {
+        appendSourceSpan(spans, {
+          start: outputLength,
+          end: outputLength + text.length,
+          path: context.owner,
+          sourceStart: sourceStart + context.sourceOffset,
+        });
+        state.spanWork += 1;
+      } else if (typeof value !== "string") {
+        for (const span of value.spans) appendSourceSpan(spans, span, outputLength);
+        state.spanWork += value.spans.length;
+      }
+      if (state.spanWork > 200000) state.spanLimitReached = true;
+    }
+    outputLength += text.length;
     ensureExpandedTextSize(outputLength, context.owner);
-    output.push(value);
+    output.push(text);
   };
   let cursor = 0;
   for (const token of tokens) {
     if (token.start < cursor) continue;
-    append(text.slice(cursor, token.start));
-    append(await processToken(state, token, context));
+    append(text.slice(cursor, token.start), cursor);
+    const replacement = await processToken(state, token, context);
+    append(replacement, replacement === token.raw ? token.start : undefined);
     cursor = token.end;
   }
-  append(text.slice(cursor));
-  return output.join("");
+  append(text.slice(cursor), cursor);
+  const joined = output.join("");
+  return spans ? { text: joined, spans } : joined;
 }
 
 function sanitizeFilename(value) {
@@ -1617,7 +1661,7 @@ function markerReference(record, flavor) {
   return reference;
 }
 
-function replaceMarkers(state, text, owner) {
+function replaceMarkers(state, text, owner, edits) {
   const output = [];
   let outputLength = 0;
   let cursor = 0;
@@ -1665,14 +1709,19 @@ function replaceMarkers(state, text, owner) {
     }
 
     append(text.slice(cursor, markerStart));
-    append(markerReference(target.record, target.flavor));
+    const reference = markerReference(target.record, target.flavor);
+    edits?.push({ start: markerStart, end: markerEnd, length: reference.length });
+    append(reference);
     cursor = markerEnd;
   }
 
   return output.join("");
 }
 
-function injectPreambleHelpers(state, text) {
+export const OMITTED_MEDIA_PREAMBLE = String.raw`% FlatTeX visible omitted-media placeholder
+\providecommand{\FlatTeXOmittedAttachment}[1]{\fbox{\texttt{\detokenize{Omitted attachment: #1}}}}`;
+
+function injectPreambleHelpers(state, text, edits) {
   const helpers = [];
   if (state.needsAttachmentPathHelper) {
     helpers.push(String.raw`% FlatTeX local support lookup
@@ -1684,8 +1733,7 @@ function injectPreambleHelpers(state, text) {
 \makeatother`);
   }
   if (state.needsOmittedMediaHelper) {
-    helpers.push(String.raw`% FlatTeX visible omitted-media placeholder
-\providecommand{\FlatTeXOmittedAttachment}[1]{\fbox{\texttt{\detokenize{Omitted attachment: #1}}}}`);
+    helpers.push(OMITTED_MEDIA_PREAMBLE);
   }
   if (!helpers.length) return text;
 
@@ -1695,7 +1743,9 @@ function injectPreambleHelpers(state, text) {
     (token) => token.name === "begin" && token.required[0].trim() === "document",
   );
   const insertion = documentClass?.end ?? documentBegin?.start ?? 0;
-  return `${text.slice(0, insertion)}\n${helpers.join("\n")}\n${text.slice(insertion)}`;
+  const block = `\n${helpers.join("\n")}\n`;
+  edits?.push({ start: insertion, end: insertion, length: block.length });
+  return text.slice(0, insertion) + block + text.slice(insertion);
 }
 
 async function inferredBibliographies(state) {
@@ -1719,12 +1769,17 @@ async function inferredBibliographies(state) {
   }
 }
 
-function initialState({ archive, root, omitMedia, onProgress }) {
+function initialState({ archive, root, omitMedia, onProgress, trackLayout, trackSourceSpans }) {
   return {
     archive,
     root,
     omitMedia: Boolean(omitMedia),
     onProgress,
+    trackSourceSpans,
+    sourceLayout: trackLayout || trackSourceSpans ? [] : null,
+    mediaEdits: trackSourceSpans && omitMedia ? [] : null,
+    spanWork: 0,
+    spanLimitReached: false,
     warnings: [],
     unresolvedReferences: 0,
     includeOnly: null,
@@ -1769,6 +1824,8 @@ export async function consolidateProject({
   archive,
   root,
   omitMedia = false,
+  trackLayout = false,
+  trackSourceSpans = false,
   onProgress,
 } = {}) {
   const normalizedRoot = validateInput(archive, root);
@@ -1777,6 +1834,8 @@ export async function consolidateProject({
     root: normalizedRoot,
     omitMedia,
     onProgress,
+    trackLayout,
+    trackSourceSpans,
   });
   emitProgress(state, "start", normalizedRoot);
 
@@ -1790,13 +1849,15 @@ export async function consolidateProject({
   }
   ensureSourceTextSize(rootText, normalizedRoot);
   state.includeOnly = prepareIncludeOnly(rootText);
-  let mainTex = await inlineSource(state, normalizedRoot, {
+  const expanded = await inlineSource(state, normalizedRoot, {
     owner: normalizedRoot,
     stack: [],
     raw: "",
     importContext: null,
     preloadedText: rootText,
   });
+  let mainTex = typeof expanded === "string" ? expanded : expanded.text;
+  let sourceSpans = !state.spanLimitReached && typeof expanded !== "string" ? expanded.spans : null;
 
   await inferredBibliographies(state);
   if (state.bibliographySystems.size > 1) {
@@ -1817,9 +1878,15 @@ export async function consolidateProject({
   );
 
   const { records, renamed } = assignAttachmentNames(state);
-  mainTex = injectPreambleHelpers(state, mainTex);
+  const helperEdits = sourceSpans && [];
+  const expandedLength = mainTex.length;
+  mainTex = injectPreambleHelpers(state, mainTex, helperEdits || undefined);
+  if (sourceSpans) sourceSpans = rebaseSourceSpans(sourceSpans, helperEdits, expandedLength);
   ensureExpandedTextSize(mainTex.length, normalizedRoot);
-  mainTex = replaceMarkers(state, mainTex, normalizedRoot);
+  const attachmentEdits = sourceSpans && [];
+  const preReplacementLength = mainTex.length;
+  mainTex = replaceMarkers(state, mainTex, normalizedRoot, attachmentEdits || undefined);
+  if (sourceSpans) sourceSpans = rebaseSourceSpans(sourceSpans, attachmentEdits, preReplacementLength);
 
   const attachments = new Map();
   for (const record of [...records].sort((left, right) =>
@@ -1868,5 +1935,7 @@ export async function consolidateProject({
     attachments,
     summary,
     warnings: state.warnings,
+    ...(state.sourceLayout ? { sourceLayout: state.sourceLayout } : {}),
+    ...(trackSourceSpans ? { sourceSpans, mediaEdits: state.mediaEdits ?? [] } : {}),
   };
 }

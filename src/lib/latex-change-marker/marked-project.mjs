@@ -5,6 +5,7 @@ export function createMarkedProject({
   review,
   overrides = new Map(),
   colorMode = "two",
+  includeEdits = false,
 } = {}) {
   if (
     !revised ||
@@ -22,6 +23,7 @@ export function createMarkedProject({
     changes: review.changes,
     overrides,
     colorMode,
+    includeEdits,
   });
   return Object.freeze({
     mainTex: markup.mainTex,
@@ -32,5 +34,6 @@ export function createMarkedProject({
       changeMarker: markup.summary,
     }),
     warnings: Object.freeze([...(revised.warnings ?? []), ...markup.warnings]),
+    ...(includeEdits ? { editPlan: markup.editPlan } : {}),
   });
 }

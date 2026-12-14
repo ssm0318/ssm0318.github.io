@@ -52,18 +52,16 @@ export async function packageEditableProject({
   archive,
   root,
   omitMedia = false,
+  omitMediaPaths,
   mainFilename,
   onProgress,
 } = {}) {
   if (!validArchive(archive)) throw diagnostic("invalid_project_archive");
   const selectedRoot = normalizedRoot(archive, root);
   const allPaths = [...archive.entries.keys()].sort(comparePaths);
-  const skippedPaths = omitMedia
-    ? allPaths.filter((path) => MEDIA_FILE_PATTERN.test(path))
-    : [];
-  const includedPaths = omitMedia
-    ? allPaths.filter((path) => !MEDIA_FILE_PATTERN.test(path))
-    : allPaths;
+  const skip = (path) => omitMedia && (MEDIA_FILE_PATTERN.test(path) || omitMediaPaths?.has(path));
+  const skippedPaths = allPaths.filter(skip);
+  const includedPaths = allPaths.filter((path) => !skip(path));
   const files = new Map();
 
   progress(onProgress, "start", { root: selectedRoot, total: includedPaths.length });

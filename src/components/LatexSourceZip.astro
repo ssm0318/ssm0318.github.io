@@ -1,0 +1,9 @@
+---
+const { id, dropClass } = Astro.props;
+---
+
+<label class={dropClass} for={id} data-source-drop data-drop-target>
+  <strong>Choose or drop a source ZIP</strong>
+  <span>Up to 100 MiB compressed</span>
+</label>
+<input id={id} data-source-file type="file" accept=".zip,application/zip" />

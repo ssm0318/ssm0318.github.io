@@ -461,10 +461,11 @@ assert.match(toolsHtml, /href="\/tools\/pdf-to-markdown\/"/u);
 assert.match(toolsHtml, /href="\/publications\/"[^>]*>Publications<\/a>/u);
 assert.match(toolsHtml, /href="\/tools\/"[^>]*aria-current="page"[^>]*>Tools<\/a>/u);
 assert.match(toolsHtml, /data-latex-flattener(?:[=\s>])/u);
-assert.match(toolsHtml, /type="radio" name="output-mode" value="flatten" checked/u);
-assert.match(toolsHtml, /type="radio" name="output-mode" value="preserve"/u);
-assert.match(toolsHtml, /type="checkbox" id="omit-media"/u);
-assert.match(toolsHtml, /type="checkbox" id="rename-main"[^>]*aria-describedby="rename-main-note"/u);
+assert.match(toolsHtml, /type="radio" name="media-mode" value="include" checked/u);
+assert.match(toolsHtml, /type="radio" name="media-mode" value="omit"/u);
+assert.match(toolsHtml, /id="project-zip"[\s\S]*name="media-mode"/u, "offer ZIP upload before output settings");
+assert.match(toolsHtml, /<details[^>]*data-output-naming[\s\S]*type="checkbox" id="rename-main"[\s\S]*<\/details>/u);
+assert.doesNotMatch(toolsHtml, /Preserve editable files/u);
 assert.doesNotMatch(toolsHtml, /TeX and BibTeX files only/u);
 const configuredRelayUrl = normalizeOverleafRelayUrl(
   process.env.PUBLIC_OVERLEAF_RELAY_URL ?? DEFAULT_OVERLEAF_RELAY_URL,
@@ -492,6 +493,8 @@ assert.match(markerHtml, /Original project/u);
 assert.match(markerHtml, /Revised project/u);
 assert.match(markerHtml, /name="color-mode" value="two" checked/u);
 assert.match(markerHtml, /name="color-mode" value="one"/u);
+assert.match(markerHtml, /name="keep-revised-structure"[^>]*aria-describedby="marker-layout-note"/u);
+assert.match(markerHtml, /data-summary-layout/u);
 assert.match(markerHtml, /data-summary-original-root/u);
 assert.match(markerHtml, /data-summary-revised-root/u);
 assert.match(markerHtml, /data-summary-color-mode/u);

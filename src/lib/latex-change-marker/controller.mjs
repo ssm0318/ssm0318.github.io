@@ -1,5 +1,6 @@
 import {
   readProjectArchive,
+  writeEditableProjectArchive,
   writeOutputArchive,
 } from "../latex-flattener/archive.mjs";
 import { consolidateProject } from "../latex-flattener/consolidator.mjs";
@@ -8,6 +9,7 @@ import { detectRootDocument } from "../latex-flattener/root-detector.mjs";
 import { compareLatexDocuments } from "./compare.mjs";
 import { changeMarkerDiagnostic } from "./constants.mjs";
 import { createMarkedProject } from "./marked-project.mjs";
+import { compatibleProjectStructure, createStructuredMarkedProject } from "./structured-project.mjs";
 
 const SIDES = Object.freeze(["original", "revised"]);
 const OVERRIDE_CATEGORIES = new Set(["minor", "substantial", "ignore"]);
@@ -188,6 +190,8 @@ export function createChangeMarkerController({
       archive: project.archive,
       root: project.root,
       omitMedia: session.omitMedia,
+      trackLayout: true,
+      trackSourceSpans: project.side === "revised",
       onProgress(event = {}) {
         const phase = typeof event.phase === "string" ? event.phase : "progress";
         progress(session, project.side, "consolidation", phase);
@@ -195,13 +199,14 @@ export function createChangeMarkerController({
     });
     if (!isCurrent(session)) return false;
     project.blob = null;
-    project.archive = null;
+    if (project.side === "original") project.archive = null;
     project.result =
       project.side === "original"
         ? {
             mainTex: result.mainTex,
             summary: result.summary ?? Object.freeze({}),
             warnings: result.warnings ?? Object.freeze([]),
+            sourceLayout: result.sourceLayout,
           }
         : result;
     progress(session, project.side, "consolidation", "complete");
@@ -250,6 +255,15 @@ export function createChangeMarkerController({
     if (!isCurrent(session)) return;
     session.review = review;
     session.original.result.mainTex = null;
+    session.canPreserveStructure = compatibleProjectStructure(session.original, session.revised);
+    if (!session.canPreserveStructure) {
+      session.revised.archive = null;
+      session.revised.result = {
+        ...session.revised.result,
+        sourceSpans: null,
+        mediaEdits: [],
+      };
+    }
     progress(session, undefined, "comparison", "complete", {
       changes: review.changes.length,
     });
@@ -258,6 +272,7 @@ export function createChangeMarkerController({
       changes: review.changes,
       stats: review.stats,
       warnings: review.warnings,
+      canPreserveStructure: session.canPreserveStructure,
       original: projectMetadata(session.original),
       revised: projectMetadata(session.revised),
     });
@@ -354,6 +369,7 @@ export function createChangeMarkerController({
       throw controllerDiagnostic("invalid_color_mode");
     }
     const overrides = validatedOverrides(message.overrides, session.review);
+    const wantsStructure = message.layout === "preserve";
     const task = (async () => {
       progress(session, "revised", "packaging", "start");
       const marked = await createMarked({
@@ -361,9 +377,18 @@ export function createChangeMarkerController({
         review: session.review,
         overrides,
         colorMode,
+        includeEdits: wantsStructure && session.canPreserveStructure,
       });
       if (!isCurrent(session)) return;
-      const archive = await writeArchive(marked);
+      const structured = wantsStructure && session.canPreserveStructure
+        ? await createStructuredMarkedProject({
+          revised: session.revised, marked, omitMedia: session.omitMedia,
+        })
+        : null;
+      if (!isCurrent(session)) return;
+      const archive = structured
+        ? await writeEditableProjectArchive(structured, { atRoot: true })
+        : await writeArchive(marked);
       if (!isCurrent(session)) return;
       progress(session, "revised", "packaging", "complete", {
         bytes: typeof archive?.size === "number" ? archive.size : 0,
@@ -371,14 +396,19 @@ export function createChangeMarkerController({
       const completion = {
         type: "complete",
         archive,
+        layout: structured ? "preserve" : "flatten",
         filename: markedFilename(session.revised.name),
         original: projectMetadata(session.original),
         revised: projectMetadata(session.revised),
-        summary: marked.summary,
+        summary: (structured ?? marked).summary,
         warnings: Object.freeze([
           ...labeledWarnings("Original", session.original.result?.warnings),
           ...labeledWarnings("Comparison", session.review.warnings),
-          ...labeledWarnings("Revised", marked.warnings),
+          ...labeledWarnings("Revised", (structured ?? marked).warnings),
+          ...(wantsStructure && !structured ? [{
+            code: "structure_fallback",
+            message: "Downloaded a flattened ZIP: the original layout could not be kept without losing or misplacing marks.",
+          }] : []),
         ]),
       };
       emit(completion);

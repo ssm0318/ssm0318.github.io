@@ -239,6 +239,9 @@ export function createLatexChangeMarkerClient(root, options = {}) {
   const reviewList = query(reviewPanel, "[data-review-list]");
   const showMore = query(reviewPanel, "[data-show-more]");
   const generateButton = query(reviewPanel, "[data-generate]");
+  const layoutPanel = reviewPanel.querySelector("[data-download-layout]");
+  const keepStructure = layoutPanel?.querySelector('input[name="keep-revised-structure"]');
+  const layoutNote = layoutPanel?.querySelector("[data-layout-note]");
   const emptyReview = query(reviewPanel, "[data-review-empty]");
   const reviewWarningPanel = query(reviewPanel, "[data-review-warning-panel]");
   const reviewWarningList = query(reviewPanel, "[data-review-warnings]");
@@ -423,6 +426,15 @@ export function createLatexChangeMarkerClient(root, options = {}) {
     errorPanel.hidden = true;
     reviewPanel.hidden = false;
     generateButton.disabled = message.changes?.length === 0;
+    if (keepStructure && layoutNote) {
+      const allowed = message.canPreserveStructure === true;
+      layoutPanel.hidden = !message.changes?.length;
+      keepStructure.checked = false;
+      keepStructure.disabled = !allowed;
+      layoutNote.textContent = allowed
+        ? "Use the revised files instead of one consolidated .tex file when all marks can be mapped safely."
+        : "The source layouts don’t match or re-use the same file. Only a flattened ZIP is available.";
+    }
     const reviewWarnings = markerReviewWarnings(message);
     reviewWarningList.replaceChildren(
       ...reviewWarnings.map((warning) => {
@@ -477,6 +489,8 @@ export function createLatexChangeMarkerClient(root, options = {}) {
     downloadLink.href = download.replace(message.archive);
     downloadLink.download = message.filename;
     query(resultPanel, "[data-summary-output]").textContent = message.filename;
+    const layoutSummary = resultPanel.querySelector("[data-summary-layout]");
+    if (layoutSummary) layoutSummary.textContent = message.layout === "preserve" ? "Revised folder structure" : "Flattened";
     const marker = message.summary?.changeMarker ?? {};
     query(resultPanel, "[data-summary-original-root]").textContent =
       message.original?.root ?? "—";
@@ -727,6 +741,7 @@ export function createLatexChangeMarkerClient(root, options = {}) {
       type: "generate",
       overrides: new Map(reviewModel.overrides),
       colorMode: query(root, 'input[name="color-mode"]:checked').value,
+      ...(keepStructure?.checked && !keepStructure.disabled ? { layout: "preserve" } : {}),
     });
   });
   cancelButton.addEventListener("click", reset);

@@ -377,12 +377,12 @@ function editableProjectFile(path, bytes) {
  * BibTeX paths. Every project file sits below one safe root directory so the
  * downloaded ZIP expands into a named project folder rather than loose files.
  */
-export async function writeEditableProjectArchive(result, { folderName, includeAttachmentsDirectory = false } = {}) {
+export async function writeEditableProjectArchive(result, { folderName, includeAttachmentsDirectory = false, atRoot = false } = {}) {
   if (!result || !(result.files instanceof Map)) {
     throw diagnostic("invalid_output_result");
   }
 
-  const folder = editableProjectFolder(folderName);
+  const prefix = atRoot ? "" : `${editableProjectFolder(folderName)}/`;
   const files = [...result.files].map(([path, bytes]) =>
     editableProjectFile(path, bytes),
   );
@@ -396,13 +396,13 @@ export async function writeEditableProjectArchive(result, { folderName, includeA
   const writer = new ZipWriter(new BlobWriter("application/zip"), {
     useWebWorkers: false,
   });
-  await writer.add(`${folder}/`, undefined, { directory: true });
+  if (prefix) await writer.add(prefix, undefined, { directory: true });
   if (includeAttachmentsDirectory) {
-    await writer.add(`${folder}/attachments/`, undefined, { directory: true });
+    await writer.add(`${prefix}attachments/`, undefined, { directory: true });
   }
   for (const file of files) {
     await writer.add(
-      `${folder}/${file.path}`,
+      prefix + file.path,
       new Uint8ArrayReader(file.bytes),
     );
   }

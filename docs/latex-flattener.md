@@ -1,8 +1,7 @@
 # LaTeX project flattener
 
 The `/tools/` LaTeX Project Flattener turns an Overleaf project or a local
-source ZIP into either one main TeX document with its supporting files or an
-editable copy of the original folder tree.
+source ZIP into one main TeX document with its supporting files.
 
 ```text
 My-paper.zip
@@ -17,8 +16,8 @@ My-paper.zip
 The optional output title names both the ZIP and its one top-level folder.
 When left blank, the source ZIP/project name is used. **Name the main `.tex`
 file after the project title** optionally renames just the selected document.
-When unchecked, the original filename is kept. In the editable layout a
-conflicting name produces a warning and the original file is not overwritten.
+When unchecked, the original filename is kept. Both settings are under
+**Output name (optional)**.
 
 To compare an Original and Revised project and color accepted revised text,
 use the [LaTeX Change Marker](./latex-change-marker.md) at
@@ -50,9 +49,8 @@ use the upload route instead.
 
 ### Local source ZIP
 
-Choose or drop a `.zip` file. The source is read by the browser worker and is
-not sent to the relay or another service. This route also works for local LaTeX
-projects.
+Choose or drop a `.zip` file, then select **Flatten project**. The browser
+does not send local source files to the relay or another service.
 
 ## Output behavior
 
@@ -61,20 +59,15 @@ top-level `main.tex`, or a detected standalone document. If there are several
 plausible roots, it asks which one should be compiled. The selected root is
 reported in the result.
 
-With **Flatten to one .tex file** (the default), the tool recursively
-expands resolvable includes from the selected document, merges its
+The tool recursively expands resolvable includes from the selected document, merges its
 bibliographies into `references.bib`, and collects referenced support files
 and assets in `attachments/`. Independent drafts are not added to the
 flattened output. Check the warnings for unresolved or dynamic references.
 
-**Preserve editable files** keeps separate chapters, bibliographies,
-independent drafts, styles, and other files at their original paths.
-
-**Omit media files** is independent of the layout and keeps non-media support
-such as styles and table data. Flattened output replaces recognized image and
-PDF references with placeholders. Editable output does not rewrite the
-original commands, so if the source references omitted media, restore those
-files before compiling. The result lists omitted media paths.
+**Include referenced assets** keeps media the document uses. **Omit media
+files** keeps non-media support such as styles and table data but replaces
+recognized image and PDF references with placeholders. The result lists
+omitted media paths.
 
 ## Privacy model
 
