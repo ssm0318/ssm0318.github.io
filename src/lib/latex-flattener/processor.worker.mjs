@@ -3,6 +3,7 @@ import {
   writeEditableProjectArchive,
 } from "./archive.mjs";
 import { packageEditableProject } from "./editable-project.mjs";
+import { packageFlattenedProject } from "./flattened-project.mjs";
 import { diagnostic, LatexFlattenerDiagnostic } from "./constants.mjs";
 import { detectRootDocument } from "./root-detector.mjs";
 
@@ -22,10 +23,6 @@ function outputProjectTitle(outputTitle, sourceName) {
   if (explicitTitle) return explicitTitle;
 
   return outputStem(sourceName) || "project";
-}
-
-function outputName(outputTitle, sourceName) {
-  return `${outputProjectTitle(outputTitle, sourceName)}.zip`;
 }
 
 function serializeError(error) {
@@ -67,11 +64,17 @@ export function createProcessorController({
   }
 
   async function complete(pendingProject, root, rootReason, run) {
-    progress(run, "collection", "start", { root });
-    const result = await packageProject({
+    const flatten = pendingProject.outputMode === "flatten";
+    const folderName = outputProjectTitle(pendingProject.outputTitle, pendingProject.name);
+    const explicitTitle = outputStem(pendingProject.outputTitle);
+    const mainFilename = pendingProject.renameMain && explicitTitle ? `${explicitTitle}.tex` : undefined;
+    progress(run, flatten ? "consolidation" : "collection", "start", { root });
+    const buildProject = flatten ? packageFlattenedProject : packageProject;
+    const result = await buildProject({
       archive: pendingProject.archive,
       root,
       omitMedia: pendingProject.omitMedia,
+      mainFilename,
       onProgress(event) {
         if (run !== generation) return;
         emit({ type: "progress", ...event });
@@ -80,21 +83,19 @@ export function createProcessorController({
     if (run !== generation) return;
 
     progress(run, "packaging", "start");
-    const folderName = outputProjectTitle(
-      pendingProject.outputTitle,
-      pendingProject.name,
-    );
-    const archive = await writeArchive(result, { folderName });
+    const archive = await writeArchive(result, { folderName, includeAttachmentsDirectory: flatten });
     if (run !== generation) return;
     progress(run, "packaging", "complete", { bytes: archive.size });
 
     emit({
       type: "complete",
       archive,
-      filename: outputName(pendingProject.outputTitle, pendingProject.name),
+      filename: `${folderName}.zip`,
       rootReason,
       summary: { ...result.summary, outputFolder: folderName },
-      warnings: result.warnings,
+      warnings: pendingProject.renameMain && !mainFilename
+        ? [...result.warnings, { message: "The main file kept its original name because no usable project title was entered." }]
+        : result.warnings,
     });
   }
 
@@ -114,6 +115,8 @@ export function createProcessorController({
       archive,
       name: message.name,
       outputTitle: message.outputTitle,
+      outputMode: message.outputMode,
+      renameMain: Boolean(message.renameMain),
       omitMedia: Boolean(message.omitMedia),
     };
     if (rootResult.status === "choice") {

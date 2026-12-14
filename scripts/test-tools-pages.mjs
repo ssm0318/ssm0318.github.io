@@ -461,6 +461,11 @@ assert.match(toolsHtml, /href="\/tools\/pdf-to-markdown\/"/u);
 assert.match(toolsHtml, /href="\/publications\/"[^>]*>Publications<\/a>/u);
 assert.match(toolsHtml, /href="\/tools\/"[^>]*aria-current="page"[^>]*>Tools<\/a>/u);
 assert.match(toolsHtml, /data-latex-flattener(?:[=\s>])/u);
+assert.match(toolsHtml, /type="radio" name="output-mode" value="flatten" checked/u);
+assert.match(toolsHtml, /type="radio" name="output-mode" value="preserve"/u);
+assert.match(toolsHtml, /type="checkbox" id="omit-media"/u);
+assert.match(toolsHtml, /type="checkbox" id="rename-main"[^>]*aria-describedby="rename-main-note"/u);
+assert.doesNotMatch(toolsHtml, /TeX and BibTeX files only/u);
 const configuredRelayUrl = normalizeOverleafRelayUrl(
   process.env.PUBLIC_OVERLEAF_RELAY_URL ?? DEFAULT_OVERLEAF_RELAY_URL,
 );

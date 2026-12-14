@@ -1,27 +1,24 @@
 # LaTeX project flattener
 
-The `/tools/` LaTeX Project Flattener turns a public Overleaf project or a
-local source ZIP into an editable project ZIP. It preserves the original
-logical paths instead of inlining chapters or merging bibliographies.
+The `/tools/` LaTeX Project Flattener turns an Overleaf project or a local
+source ZIP into either one main TeX document with its supporting files or an
+editable copy of the original folder tree.
 
 ```text
 My-paper.zip
 └── My-paper/
     ├── main.tex
-    ├── sections/
-    │   └── methods.tex
-    ├── references/
-    │   └── local.bib
-    ├── figures/
-    │   └── result.pdf
-    └── styles/
-        └── paper.sty
+    ├── references.bib
+    └── attachments/
+        ├── paper.sty
+        └── result.pdf
 ```
 
 The optional output title names both the ZIP and its one top-level folder.
-When left blank, the source ZIP/project name is used. This is the default
-format for bringing a project back into Overleaf and revising its individual
-`.tex` and `.bib` files.
+When left blank, the source ZIP/project name is used. **Name the main `.tex`
+file after the project title** optionally renames just the selected document.
+When unchecked, the original filename is kept. In the editable layout a
+conflicting name produces a warning and the original file is not overwritten.
 
 To compare an Original and Revised project and color accepted revised text,
 use the [LaTeX Change Marker](./latex-change-marker.md) at
@@ -62,21 +59,25 @@ projects.
 The processor selects a root document from Overleaf's configured hint, a
 top-level `main.tex`, or a detected standalone document. If there are several
 plausible roots, it asks which one should be compiled. The selected root is
-reported in the result; it does **not** cause other `.tex` files to be removed.
+reported in the result.
 
-With **Keep all project files** (the default), every safe file in the source
-archive stays in the output at the same relative path, including independent
-drafts, bibliography files, styles, figures, data, and fonts. This is the
-best option when the result needs to compile immediately in Overleaf.
+With **Flatten to one .tex file** (the default), the tool recursively
+expands resolvable includes from the selected document, merges its
+bibliographies into `references.bib`, and collects referenced support files
+and assets in `attachments/`. Independent drafts are not added to the
+flattened output. Check the warnings for unresolved or dynamic references.
 
-**TeX and BibTeX files only** keeps `.tex`, `.ltx`, and `.bib` files while
-leaving out other assets. It is useful for a small editable source-only bundle,
-but it can require adding styles, figures, or generated data back before the
-project compiles.
+**Preserve editable files** keeps separate chapters, bibliographies,
+independent drafts, styles, and other files at their original paths.
+
+**Omit media files** is independent of the layout and keeps non-media support
+such as styles and table data. Flattened output replaces recognized image and
+PDF references with placeholders. Editable output does not rewrite the
+original commands, so if the source references omitted media, restore those
+files before compiling. The result lists omitted media paths.
 
 ## Privacy model
 
-- The tool route disables the site's analytics integration.
 - Project links are posted to the relay and never placed in the page URL.
 - The page does not write project data or recent-project history to cookies,
   local storage, session storage, IndexedDB, or a service-worker cache.

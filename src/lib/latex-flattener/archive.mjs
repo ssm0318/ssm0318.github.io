@@ -371,13 +371,13 @@ function editableProjectFile(path, bytes) {
 }
 
 /**
- * Write a source-preserving, Overleaf-editable project archive.
+ * Write either export layout under one named project folder.
  *
  * Unlike writeOutputArchive(), this intentionally permits nested TeX and
  * BibTeX paths. Every project file sits below one safe root directory so the
  * downloaded ZIP expands into a named project folder rather than loose files.
  */
-export async function writeEditableProjectArchive(result, { folderName } = {}) {
+export async function writeEditableProjectArchive(result, { folderName, includeAttachmentsDirectory = false } = {}) {
   if (!result || !(result.files instanceof Map)) {
     throw diagnostic("invalid_output_result");
   }
@@ -397,6 +397,9 @@ export async function writeEditableProjectArchive(result, { folderName } = {}) {
     useWebWorkers: false,
   });
   await writer.add(`${folder}/`, undefined, { directory: true });
+  if (includeAttachmentsDirectory) {
+    await writer.add(`${folder}/attachments/`, undefined, { directory: true });
+  }
   for (const file of files) {
     await writer.add(
       `${folder}/${file.path}`,

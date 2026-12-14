@@ -75,12 +75,14 @@ test("packages every safe source file under its original logical path", async ()
   assert.equal(progress.some(({ stage }) => stage === "collection"), true);
 });
 
-test("text-only mode retains TeX and BibTeX files while reporting skipped support files", async () => {
+test("omit-media preserves nested source, styles, and table data", async () => {
   const archive = await projectArchive({
     "main.tex": "Document",
     "chapters/intro.ltx": "Introduction",
     "references/local.bib": "@article{local,}",
     "figure.png": encoder.encode("PNG"),
+    "inserts/series.csv": "group,total\nTest,17",
+    "inserts/plot.pdf": "a figure",
     "paper.sty": "style",
   });
 
@@ -92,10 +94,12 @@ test("text-only mode retains TeX and BibTeX files while reporting skipped suppor
 
   assert.deepEqual([...result.files.keys()], [
     "chapters/intro.ltx",
+    "inserts/series.csv",
     "main.tex",
+    "paper.sty",
     "references/local.bib",
   ]);
   assert.equal(result.summary.attachmentsOmitted, 2);
-  assert.match(result.warnings.at(0).message, /text-only/u);
+  assert.deepEqual(result.warnings.at(0).paths, ["figure.png", "inserts/plot.pdf"]);
 });
 

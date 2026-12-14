@@ -42,6 +42,84 @@ async function inspectZip(blob) {
   return { names: entries.map(({ filename }) => filename), text };
 }
 
+test("flattening recursively absorbs nested sections and tables while omitting media only", async () => {
+  const source = await makeZip({
+    "draft.tex": String.raw`\documentclass{article}
+\usepackage{graphicx}
+\usepackage{styles/local}
+\begin{document}
+\input{sections/results}
+\bibliography{bib/first,bib/second}
+\end{document}`,
+    "sections/results.tex": String.raw`First result. \input{inserts/table}`,
+    "inserts/table.tex": String.raw`\begin{tabular}{l}Revealed nested table \\ \end{tabular}
+\includegraphics{figures/chart.png}`,
+    "bib/first.bib": "@article{first, title={First}}",
+    "bib/second.bib": "@article{second, title={Second}}",
+    "styles/local.sty": String.raw`\ProvidesPackage{local}`,
+    "figures/chart.png": "mock-media",
+  });
+  const { controller, messages } = harness();
+  await controller.handleMessage({
+    type: "process", source, name: "source.zip", outputTitle: "Review copy",
+    outputMode: "flatten", renameMain: false, omitMedia: true,
+  });
+  const completed = messages.at(-1);
+  assert.equal(completed.type, "complete");
+  assert.equal(completed.summary.root, "draft.tex");
+  assert.deepEqual(completed.summary.sourceFiles, ["draft.tex"]);
+  assert.equal(completed.summary.attachmentsOmitted, 1);
+  const output = await inspectZip(completed.archive);
+  assert.deepEqual([...output.text.keys()].sort(), [
+    "Review-copy/attachments/local.sty", "Review-copy/draft.tex", "Review-copy/references.bib",
+  ]);
+  const main = output.text.get("Review-copy/draft.tex");
+  assert.match(main, /First result\./u);
+  assert.match(main, /Revealed nested table/u);
+  assert.match(main, /\\FlatTeXOmittedAttachment\{figures\/chart\.png\}/u);
+  assert.doesNotMatch(main, /\\input\{(?:sections|inserts)\//u);
+  assert.match(output.text.get("Review-copy/references.bib"), /first[\s\S]+second/u);
+});
+
+test("a checked title renames only the selected main file in either output mode", async () => {
+  const source = await makeZip({
+    "draft.tex": String.raw`\documentclass{article}\begin{document}\input{sections/a}\end{document}`,
+    "sections/a.tex": "Section content.",
+    "figures/chart.pdf": "mock-media",
+  });
+  for (const outputMode of ["flatten", "preserve"]) {
+    const { controller, messages } = harness();
+    await controller.handleMessage({
+      type: "process", source, name: "source.zip", outputTitle: "Review copy",
+      outputMode, renameMain: true,
+    });
+    const completed = messages.at(-1);
+    assert.equal(completed.summary.root, "Review-copy.tex");
+    const output = await inspectZip(completed.archive);
+    assert.ok(output.text.has("Review-copy/Review-copy.tex"));
+    assert.ok(!output.text.has("Review-copy/draft.tex"));
+    assert.equal(output.text.has("Review-copy/sections/a.tex"), outputMode === "preserve");
+    assert.equal(output.text.has("Review-copy/figures/chart.pdf"), outputMode === "preserve");
+  }
+});
+
+test("an editable export never overwrites an existing file when renaming its selected root", async () => {
+  const source = await makeZip({
+    "main.tex": String.raw`\documentclass{article}\begin{document}Main\end{document}`,
+    "review-copy.tex": "An unrelated draft.",
+  });
+  const { controller, messages } = harness();
+  await controller.handleMessage({
+    type: "process", source, name: "source.zip", outputTitle: "Review copy",
+    outputMode: "preserve", renameMain: true,
+  });
+  const completed = messages.at(-1);
+  const output = await inspectZip(completed.archive);
+  assert.ok(output.text.has("Review-copy/main.tex"));
+  assert.equal(output.text.get("Review-copy/review-copy.tex"), "An unrelated draft.");
+  assert.ok(completed.warnings.some(({ code }) => code === "main_name_conflict"));
+});
+
 function harness(overrides = {}) {
   const messages = [];
   const controller = createProcessorController({

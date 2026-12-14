@@ -73,6 +73,8 @@ export function createLatexFlattenerClient(root, options = {}) {
   const relayNotice = query(root, "[data-relay-notice]");
   const fileInput = query(root, "#project-zip");
   const outputTitleInput = query(root, "#output-title");
+  const renameMainInput = query(root, "#rename-main");
+  const omitMediaInput = query(root, "#omit-media");
   const dropTarget = query(root, "[data-drop-target]");
   const progressPanel = query(root, "[data-progress-panel]");
   const status = query(root, "[data-status]");
@@ -118,6 +120,7 @@ export function createLatexFlattenerClient(root, options = {}) {
       if (control === importButton && !relayUrl) continue;
       control.disabled = busy;
     }
+    renameMainInput.disabled = busy || !outputTitleInput.value.trim();
     dropTarget.setAttribute("aria-disabled", String(busy));
     if (busy) dropTarget.classList.remove("is-dragging");
     cancelButton.hidden = !busy;
@@ -141,6 +144,7 @@ export function createLatexFlattenerClient(root, options = {}) {
     revokeDownload();
     activeInputType = "";
     clearSourceInputs(urlInput, fileInput, outputTitleInput);
+    renameMainInput.checked = false;
     zipGuide.update();
     rootOptions.replaceChildren();
     warningList.replaceChildren();
@@ -169,7 +173,10 @@ export function createLatexFlattenerClient(root, options = {}) {
   function stageLabel(message) {
     if (message.stage === "download") return "Downloading the source ZIP…";
     if (message.stage === "inspection") return "Inspecting project files…";
-    if (message.stage === "packaging") return "Packaging the editable project ZIP…";
+    if (message.stage === "packaging") return "Packaging the project ZIP…";
+    if (message.stage === "consolidation") {
+      return message.path ? `Flattening from ${message.path}…` : "Combining the LaTeX source…";
+    }
     if (message.stage === "collection" && message.path) {
       return `Preserving ${message.path}…`;
     }
@@ -268,6 +275,8 @@ export function createLatexFlattenerClient(root, options = {}) {
     fillPathList("[data-source-paths]", summary.sourceFiles);
     fillPathList("[data-bibliography-paths]", summary.bibliographyFiles);
     fillPathList("[data-attachment-paths]", summary.attachmentFiles);
+    fillPathList("[data-omitted-paths]", summary.omittedFiles);
+    query(resultPanel, "[data-omitted-files]").hidden = !summary.omittedFiles?.length;
 
     warningList.replaceChildren(
       ...warnings.map((warning) => {
@@ -277,7 +286,7 @@ export function createLatexFlattenerClient(root, options = {}) {
       }),
     );
     warningPanel.hidden = warnings.length === 0;
-    status.textContent = "Editable project ZIP ready to download.";
+    status.textContent = "Project ZIP ready to download.";
     focusTransitionHeading(resultHeading);
   }
 
@@ -292,7 +301,7 @@ export function createLatexFlattenerClient(root, options = {}) {
       if (data.type === "progress") {
         progressPanel.hidden = false;
         status.textContent = stageLabel(data);
-        if (data.phase === "complete") progressBar.value = 1;
+        if (data.stage === "packaging" && data.phase === "complete") progressBar.value = 1;
         return;
       }
       if (data.type === "root-choice") {
@@ -341,8 +350,10 @@ export function createLatexFlattenerClient(root, options = {}) {
       source: blob,
       name,
       outputTitle: outputTitleInput.value,
+      outputMode: query(root, 'input[name="output-mode"]:checked').value,
+      renameMain: renameMainInput.checked,
       configuredRoot,
-      omitMedia: query(root, 'input[name="media-mode"]:checked').value === "omit",
+      omitMedia: omitMediaInput.checked,
     });
   }
 
@@ -384,6 +395,11 @@ export function createLatexFlattenerClient(root, options = {}) {
   }
 
   importButton.addEventListener("click", startOverleafImport);
+  outputTitleInput.addEventListener("input", () => {
+    const hasTitle = Boolean(outputTitleInput.value.trim());
+    renameMainInput.disabled = lifecycle.busy || !hasTitle;
+    if (!hasTitle) renameMainInput.checked = false;
+  });
   urlInput.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" || event.isComposing) return;
     event.preventDefault();
