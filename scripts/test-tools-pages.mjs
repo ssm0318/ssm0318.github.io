@@ -538,7 +538,7 @@ assert.doesNotMatch(
 
 assert.match(zoomHtml, /data-zoom-transcript-converter(?:[=\s>])/u);
 const transcriptDropArea = zoomHtml.match(/<label\b[^>]*data-drop-target[^>]*>([\s\S]*?)<\/label>/u)?.[1] ?? "";
-assert.match(transcriptDropArea, /participant ID[\s\S]*P01\.vtt[\s\S]*P01_cleaned\.docx[\s\S]*Zoom name[\s\S]*P01/u);
+assert.match(transcriptDropArea, /Tip: Use participant IDs in filenames[\s\S]*P01\.vtt[\s\S]*P01_cleaned\.docx/u);
 assert.match(zoomHtml, /href="\/tools\/zoom-transcript-converter\/"[^>]*aria-current="page"/u);
 assert.match(zoomHtml, /accept="\.vtt,\.txt,text\/vtt,text\/plain"/u);
 assert.match(zoomHtml, /multiple/u);
