@@ -651,6 +651,7 @@ const builtRoutes = [
   "publications/index.html",
   "sing/index.html",
   "singing/index.html",
+  "survey/index.html",
   "tools/change-marker/index.html",
   "tools/index.html",
   "tools/pdf-to-markdown/index.html",

@@ -80,7 +80,7 @@ const copyPdfAliases = () => {
 fs.mkdirSync(publicDir, { recursive: true });
 
 // Remove generated copies of retired pages left by earlier builds.
-for (const retired of ["info498c", "whoami-study", "whoami-dropout", "whoami-study.html", "survey.html"]) {
+for (const retired of ["info498c", "whoami-study", "whoami-dropout", "whoami-study.html"]) {
   removeIfExists(path.join(publicDir, retired));
 }
 

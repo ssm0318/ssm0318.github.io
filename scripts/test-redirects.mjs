@@ -16,6 +16,8 @@ const expectedRedirects = {
   "/news/": "/",
   "/publications.html": "/publications/",
   "/research/": "/#publications",
+  "/survey": "/survey.html",
+  "/survey/": "/survey.html",
   "/assets/pdf/bereal_paper.pdf": "/assets/pdf/cscw24-bereal_paper.pdf",
   "/assets/pdf/bereal_slides.pdf": "/assets/pdf/cscw24-bereal_slides.pdf",
   "/assets/pdf/fear_paper.pdf": "/assets/pdf/cscw25-fear_paper.pdf",
@@ -42,7 +44,18 @@ for (const [from, to] of Object.entries(expectedPdfAliases)) {
 
 assert.equal(redirects["/sing.html"], "/fun/");
 assert.equal(redirects["/singing.html"], "/fun/");
-assert.equal(redirects["/survey"], "/survey.html");
+
+const surveyPage = path.join(root, "dist/survey.html");
+assert.ok(fs.existsSync(surveyPage), "The public Zeoni survey should be published at /survey.html");
+const surveyHtml = fs.readFileSync(surveyPage, "utf8");
+assert.match(surveyHtml, /<title>zeoni survey<\/title>/i);
+const surveyAlias = fs.readFileSync(path.join(root, "dist/survey/index.html"), "utf8");
+assert.match(surveyAlias, /href="\/survey\.html"/, "/survey/ should lead to the Zeoni survey");
+const narration = new Set(surveyHtml.match(/assets\/audio\/(?:survey\/[\w.-]+|descriptor-map-reading\.[\w-]+)\.mp3/g));
+assert.ok(narration.size > 0, "The survey should include narration");
+for (const asset of narration) {
+  assert.ok(fs.existsSync(path.join(root, "dist", asset)), `The survey's audio should be published: ${asset}`);
+}
 
 assert.doesNotMatch(notFoundHtml, /googletagmanager\.com\/gtag\/js/, "404 page should not load Google Analytics");
 assert.doesNotMatch(notFoundHtml, /gtag\("config"/, "404 page should not send a GA page_view");
