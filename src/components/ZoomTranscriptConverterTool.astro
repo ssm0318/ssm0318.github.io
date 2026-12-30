@@ -12,12 +12,12 @@ import "../styles/zoom-transcript-converter.css";
     <section class="zoom-source" aria-labelledby="zoom-source-title">
       <h2 id="zoom-source-title">Transcript files</h2>
       <p>Choose VTT or TXT exports. Up to 100 files, 10 MiB each, and 50 MiB total.</p>
+      <input id="zoom-transcript-source" class="tools-file-picker" data-file-input type="file" accept=".vtt,.txt,text/vtt,text/plain" multiple />
       <label class="zoom-drop-target" for="zoom-transcript-source" data-drop-target>
         <strong>Choose transcripts or drop them here</strong>
         <span>VTT and TXT files only</span>
         <span>Tip: Use participant IDs in filenames, e.g. <code>P01.vtt</code> → <code>P01_cleaned.docx</code>.</span>
       </label>
-      <input id="zoom-transcript-source" data-file-input type="file" accept=".vtt,.txt,text/vtt,text/plain" multiple />
       <aside class="zoom-privacy" aria-label="Privacy details">Your transcripts and cleaned files stay in this tab and are not stored.</aside>
       <ul class="zoom-file-ledger" data-file-ledger hidden aria-label="Selected transcript files"></ul>
     </section>

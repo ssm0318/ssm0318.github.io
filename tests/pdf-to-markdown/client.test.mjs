@@ -119,6 +119,10 @@ class FakeElement {
     this.children = children;
   }
 
+  append(...children) {
+    this.children.push(...children);
+  }
+
   focus() {
     this.focusCalls += 1;
   }
@@ -183,6 +187,7 @@ function createRootFixture() {
   const root = new FakeElement("root");
   const elements = {
     fileInput: new FakeElement("file input"),
+    convert: new FakeElement("convert button"),
     dropTarget: new FakeElement("drop target"),
     ledger: new FakeElement("file ledger"),
     progressPanel: new FakeElement("progress panel"),
@@ -229,6 +234,7 @@ function createRootFixture() {
 
   for (const [selector, element] of [
     ["[data-file-input]", elements.fileInput],
+    ["[data-convert]", elements.convert],
     ["[data-drop-target]", elements.dropTarget],
     ["[data-file-ledger]", elements.ledger],
     ["[data-progress-panel]", elements.progressPanel],
@@ -352,11 +358,14 @@ test("download lifecycle accepts Blob packages and preserves Markdown replacemen
   assert.deepEqual(revoked, ["blob:1", "blob:2"]);
 });
 
-test("picker and drop pass every selected PDF to the batch converter", async () => {
+test("picker and drop stage PDFs and conversion skips individually removed files", async () => {
   const fixture = clientFixture();
   const pickerFiles = [namedPdf("one.pdf"), namedPdf("two.pdf")];
   fixture.elements.fileInput.files = pickerFiles;
   await fixture.elements.fileInput.emit("change");
+  assert.equal(fixture.conversionCalls.length, 0, "selecting files should not start conversion");
+  await fixture.elements.ledger.children[0].children[0].emit("click");
+  await fixture.elements.convert.emit("click");
   fixture.client.reset({ focus: false });
 
   const dropFiles = [namedPdf("three.pdf"), namedPdf("four.pdf"), namedPdf("five.pdf")];
@@ -364,7 +373,15 @@ test("picker and drop pass every selected PDF to the batch converter", async () 
     dataTransfer: { files: dropFiles },
   });
   assert.equal(event.defaultPrevented, true);
-  assert.deepEqual(fixture.conversionCalls.map((call) => call.files), [pickerFiles, dropFiles]);
+  assert.equal(fixture.conversionCalls.length, 1);
+  await fixture.elements.ledger.children[1].children[0].emit("click");
+  await fixture.elements.convert.emit("click");
+  assert.deepEqual(fixture.conversionCalls.map((call) => call.files), [[pickerFiles[1]], [dropFiles[0], dropFiles[2]]]);
+  fixture.elements.fileInput.files = [pickerFiles[0]];
+  await fixture.elements.fileInput.emit("change");
+  await fixture.elements.ledger.children[0].children[0].emit("click");
+  assert.equal(fixture.elements.ledger.hidden, true);
+  assert.equal(fixture.elements.convert.disabled, true);
 });
 
 test("picker clears promptly and ledger rendering retains only a filename snapshot", async () => {
@@ -387,7 +404,8 @@ test("picker clears promptly and ledger rendering retains only a filename snapsh
   });
   fixture.elements.fileInput.value = "C:\\fakepath\\snapshot.pdf";
   fixture.elements.fileInput.files = [file];
-  const pending = fixture.elements.fileInput.emit("change");
+  await fixture.elements.fileInput.emit("change");
+  const pending = fixture.elements.convert.emit("click");
   assert.equal(fixture.elements.fileInput.value, "");
   assert.equal(nameReads, 1);
 

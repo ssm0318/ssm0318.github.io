@@ -1,3 +1,4 @@
+import { createFileRemoveButton, focusAfterFileRemoval } from "../file-removal.mjs";
 import { buildBatchDownload } from "./archive.mjs";
 import { convertTranscriptBatch } from "./converter.mjs";
 import { TRANSCRIPT_LIMITS } from "./constants.mjs";
@@ -145,7 +146,7 @@ export function createZoomTranscriptConverterClient(root, dependencies = {}) {
   }
 
   function renderLedger() {
-    ledger.replaceChildren(...ledgerEntries.map((entry) => {
+    ledger.replaceChildren(...ledgerEntries.map((entry, index) => {
       const row = createElement("li");
       const id = extractParticipantId(filename(entry.file)) || "No participant ID";
       const state = entry.accepted
@@ -156,6 +157,15 @@ export function createZoomTranscriptConverterClient(root, dependencies = {}) {
         : !entry.accepted || entry.status === "blocked" || entry.status === "failed" ? "not parsed" : "turn count pending";
       const details = entry.failure ? safeFailureMessage(entry.failure) : entry.warnings?.join(" ") ?? "";
       row.textContent = `${filename(entry.file)} · ${sourceType(entry.file)} · ${id} · ${state} · ${turns}${details ? ` · ${details}` : ""}`;
+      if (!active && (entry.status === "ready" || entry.status === "blocked")) {
+        row.className = "tools-file-row";
+        row.append(createFileRemoveButton(createElement, filename(entry.file), () => {
+          if (active) return;
+          const remaining = ledgerEntries.filter((_, position) => position !== index);
+          void setFiles(remaining.map((candidate) => candidate.file));
+          focusAfterFileRemoval(ledger, index, fileInput);
+        }));
+      }
       return row;
     }));
     ledger.hidden = ledgerEntries.length === 0;
@@ -282,6 +292,7 @@ export function createZoomTranscriptConverterClient(root, dependencies = {}) {
     progress.value = 0;
     status.textContent = "Preparing transcripts.";
     setBusy(true);
+    renderLedger();
     try {
       const result = await convertTranscriptBatchImpl(files, {
         ...settingsValue(),
@@ -345,12 +356,17 @@ export function createZoomTranscriptConverterClient(root, dependencies = {}) {
       if (!active || active.run !== run || isAbort(error)) return null;
       active = null;
       setBusy(false);
+      renderLedger();
       showError(safeError(error));
       return null;
     }
   }
 
-  fileInput.addEventListener("change", () => setFiles(fileInput.files));
+  fileInput.addEventListener("change", () => {
+    const next = Array.from(fileInput.files ?? []);
+    fileInput.value = "";
+    if (next.length) return setFiles(next);
+  });
   dropTarget.addEventListener("dragover", (event) => { if (!active) { event.preventDefault(); dropTarget.classList.add("is-dragging"); } });
   dropTarget.addEventListener("dragleave", () => dropTarget.classList.remove("is-dragging"));
   dropTarget.addEventListener("drop", (event) => { event.preventDefault(); dropTarget.classList.remove("is-dragging"); return setFiles(event.dataTransfer?.files); });

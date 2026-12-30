@@ -46,6 +46,7 @@ class FakeElement {
   removeAttribute(name) { this.attributes.delete(name); if (name === "href") this.href = ""; if (name === "download") this.download = ""; }
   getAttribute(name) { return this.attributes.get(name) ?? null; }
   replaceChildren(...children) { this.children = children; }
+  append(...children) { this.children.push(...children); }
   focus() { this.focusCalls += 1; }
 }
 
@@ -107,6 +108,27 @@ test("picker and drop accept the same transcript files and render a safe ledger"
   const drop = await fixture.elements.dropTarget.emit("drop", { dataTransfer: { files: [second] } });
   assert.equal(drop.defaultPrevented, true);
   assert.equal(fixture.elements.ledger.children[0].textContent.includes("P43-two.txt"), true);
+});
+
+test("removing a transcript affects only its row, including duplicate filenames", async () => {
+  const fixture = createFixture();
+  const first = transcript("P42.vtt");
+  const second = transcript("P42.vtt");
+  fixture.elements.fileInput.files = [first, second];
+  await fixture.elements.fileInput.emit("change");
+  const removeFirst = fixture.elements.ledger.children[0].children[0];
+  assert.ok(removeFirst, "a selected transcript should have a Remove button");
+  await removeFirst.emit("click");
+  assert.equal(fixture.elements.ledger.children.length, 1);
+  await fixture.elements.convert.emit("click");
+  assert.equal(fixture.calls.length, 1);
+  assert.equal(fixture.calls[0].files.length, 1);
+  assert.equal(fixture.calls[0].files[0], second);
+
+  await fixture.client.setFiles([first]);
+  await fixture.elements.ledger.children[0].children[0].emit("click");
+  assert.equal(fixture.elements.ledger.hidden, true);
+  assert.equal(fixture.elements.convert.disabled, true);
 });
 
 test("mixed picker and drop selections retain rejected rows and recognize participant IDs next to underscores", async () => {

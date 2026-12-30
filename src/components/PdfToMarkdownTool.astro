@@ -15,17 +15,18 @@ import "../styles/pdf-to-markdown.css";
   <section class="pdf-workbench" aria-labelledby="pdf-source-title">
     <h2 id="pdf-source-title">PDF files</h2>
     <p>Choose text-based PDFs. Scanned PDFs need OCR and are not supported yet.</p>
-    <label class="pdf-drop-target" for="pdf-source" data-drop-target>
-      <strong>Choose PDFs or drop them here</strong>
-      <span>Up to 20 PDFs · 50 MiB and 500 pages each · 250 MiB total</span>
-    </label>
     <input
       id="pdf-source"
+      class="tools-file-picker"
       data-file-input
       type="file"
       accept=".pdf,application/pdf"
       multiple
     />
+    <label class="pdf-drop-target" for="pdf-source" data-drop-target>
+      <strong>Choose PDFs or drop them here</strong>
+      <span>Up to 20 PDFs · 50 MiB and 500 pages each · 250 MiB total</span>
+    </label>
     <aside class="pdf-privacy" aria-label="Privacy details">
       <strong>Private processing.</strong>
       <span>Your PDFs and Markdown stay in this tab and are not stored.</span>
@@ -36,6 +37,7 @@ import "../styles/pdf-to-markdown.css";
       hidden
       aria-label="Selected PDF files"
     ></ul>
+    <button class="pdf-primary-button pdf-convert-button" data-convert type="button" disabled>Convert PDFs</button>
   </section>
 
   <section

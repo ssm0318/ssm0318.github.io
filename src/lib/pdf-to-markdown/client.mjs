@@ -1,3 +1,4 @@
+import { createFileRemoveButton, focusAfterFileRemoval } from "../file-removal.mjs";
 import { buildPdfBatchDownload } from "./archive.mjs";
 import { convertPdfBatch } from "./converter.mjs";
 import { PdfToMarkdownError, pdfToMarkdownMessage } from "./diagnostic.mjs";
@@ -195,6 +196,7 @@ export function createPdfToMarkdownClient(root, options = {}) {
   const fileInput = query(root, "[data-file-input]");
   const dropTarget = query(root, "[data-drop-target]");
   const fileLedger = query(root, "[data-file-ledger]");
+  const convertButton = query(root, "[data-convert]");
   const progressPanel = query(root, "[data-progress-panel]");
   const status = query(root, "[data-status]");
   const progress = query(root, "[data-progress]");
@@ -232,6 +234,7 @@ export function createPdfToMarkdownClient(root, options = {}) {
     BlobCtor: options.BlobCtor,
   });
   let ledgerEntries = [];
+  let queuedFiles = [];
   let resultFiles = [];
   let selectedResultIndex = 0;
   let activeConversion = null;
@@ -240,6 +243,7 @@ export function createPdfToMarkdownClient(root, options = {}) {
 
   function setConversionBusy(busy) {
     fileInput.disabled = busy;
+    convertButton.disabled = busy || queuedFiles.length === 0;
     dropTarget.setAttribute("aria-disabled", String(busy));
     if (!busy) dropTarget.classList.remove("is-dragging");
   }
@@ -275,10 +279,21 @@ export function createPdfToMarkdownClient(root, options = {}) {
   }
 
   function renderLedger() {
-    fileLedger.replaceChildren(...ledgerEntries.map((entry) => {
+    fileLedger.replaceChildren(...ledgerEntries.map((entry, index) => {
       const row = createElement("li");
       const reason = entry.failure ? pdfToMarkdownMessage(failureCode(entry.failure)) : "";
       row.textContent = `${entry.filename} · ${entry.status}${reason ? ` · ${reason}` : ""}`;
+      if (queuedFiles.length) {
+        row.className = "tools-file-row";
+        row.append(createFileRemoveButton(createElement, entry.filename, () => {
+          if (activeConversion || !queuedFiles.length) return;
+          queuedFiles = queuedFiles.filter((_, position) => position !== index);
+          ledgerEntries = ledgerEntries.filter((_, position) => position !== index);
+          renderLedger();
+          setConversionBusy(false);
+          focusAfterFileRemoval(fileLedger, index, fileInput);
+        }));
+      }
       return row;
     }));
     fileLedger.hidden = ledgerEntries.length === 0;
@@ -392,6 +407,7 @@ export function createPdfToMarkdownClient(root, options = {}) {
     invalidateActiveDownload();
     activeConversion = null;
     clearDownloadUrl();
+    queuedFiles = [];
     ledgerEntries = [];
     fileLedger.replaceChildren();
     fileLedger.hidden = true;
@@ -441,28 +457,42 @@ export function createPdfToMarkdownClient(root, options = {}) {
     }
   }
 
-  async function processFiles(nextFiles) {
-    if (activeConversion) return false;
-    const files = Array.from(nextFiles ?? []);
-    fileInput.value = "";
-    if (files.length === 0) return false;
-
+  function clearPreviousConversion() {
     interactionGeneration += 1;
-    const generation = interactionGeneration;
     invalidateActiveDownload();
     clearDownloadUrl();
     clearResultState();
     errorPanel.hidden = true;
+  }
+
+  function readyEntries(files) {
+    return files.map((file) => Object.freeze({
+      filename: displayFilename(file),
+      status: "ready",
+      failure: null,
+    }));
+  }
+
+  function queueFiles(nextFiles) {
+    if (activeConversion || !nextFiles.length) return;
+    clearPreviousConversion();
+    progressPanel.hidden = true;
+    queuedFiles = nextFiles;
+    ledgerEntries = readyEntries(queuedFiles);
+    renderLedger();
+    setConversionBusy(false);
+  }
+
+  async function convertFiles(files, entries) {
+    if (activeConversion || !files.length) return false;
+    clearPreviousConversion();
+    const generation = interactionGeneration;
+    queuedFiles = [];
+    ledgerEntries = entries;
     progressPanel.hidden = false;
     progress.value = 0;
     progress.max = files.length;
     status.textContent = "Preparing the PDFs.";
-    ledgerEntries = files.map((file, index) => Object.freeze({
-      filename: displayFilename(file),
-      index,
-      status: "ready",
-      failure: null,
-    }));
     renderLedger();
     setConversionBusy(true);
 
@@ -528,6 +558,13 @@ export function createPdfToMarkdownClient(root, options = {}) {
       showError(safeBatchError(error));
       return false;
     }
+  }
+
+  async function processFiles(nextFiles) {
+    if (activeConversion) return false;
+    fileInput.value = "";
+    const files = Array.from(nextFiles ?? []);
+    return convertFiles(files, readyEntries(files));
   }
 
   function processFile(file) {
@@ -596,7 +633,12 @@ export function createPdfToMarkdownClient(root, options = {}) {
     }
   }
 
-  fileInput.addEventListener("change", () => processFiles(Array.from(fileInput.files ?? [])));
+  fileInput.addEventListener("change", () => {
+    const files = Array.from(fileInput.files ?? []);
+    fileInput.value = "";
+    queueFiles(files);
+  });
+  convertButton.addEventListener("click", () => convertFiles(queuedFiles, ledgerEntries));
   for (const type of ["dragenter", "dragover"]) {
     dropTarget.addEventListener(type, (event) => {
       event.preventDefault();
@@ -610,7 +652,7 @@ export function createPdfToMarkdownClient(root, options = {}) {
     });
   }
   dropTarget.addEventListener("drop", (event) => (
-    processFiles(Array.from(event.dataTransfer?.files ?? []))
+    queueFiles(Array.from(event.dataTransfer?.files ?? []))
   ));
   cancelButton.addEventListener("click", () => reset());
   for (const button of resetButtons) button.addEventListener("click", () => reset());

@@ -4,7 +4,7 @@ import {
   SafeRelayImportError,
 } from "../latex-tools/source-loader.mjs";
 import { attachOverleafZipGuide } from "../latex-tools/overleaf-zip-guide.mjs";
-import { showZipSelection } from "../latex-tools/zip-selection.mjs";
+import { bindZipRemoval, showZipSelection } from "../latex-tools/zip-selection.mjs";
 
 const REVIEW_BATCH = 100;
 const REVIEW_CATEGORIES = new Set(["minor", "substantial", "ignore"]);
@@ -165,6 +165,7 @@ function sourceSide(root, side) {
     fileInput: query(panel, "[data-source-file]"),
     dropTarget: query(panel, "[data-source-drop]"),
     zipSelection: panel.querySelector("[data-zip-selection]"),
+    removeZip: panel.querySelector("[data-remove-zip]"),
   });
 }
 
@@ -258,7 +259,7 @@ export function createLatexChangeMarkerClient(root, options = {}) {
   const resetButtons = [...root.querySelectorAll("[data-reset]")];
   const sourceControls = [
     ...root.querySelectorAll(
-      '[data-source-side] input, [data-open-overleaf], [data-compare], input[name="marker-media-mode"]',
+      '[data-source-side] input, [data-open-overleaf], [data-remove-zip], [data-compare], input[name="marker-media-mode"]',
     ),
   ];
   const lifecycle = createChangeMarkerRunLifecycle();
@@ -302,7 +303,7 @@ export function createLatexChangeMarkerClient(root, options = {}) {
       side.urlInput.value = "";
       zipGuides.get(side).update();
       side.fileInput.value = "";
-      showZipSelection(side.zipSelection, side.fileInput);
+      showZipSelection(side.zipSelection, side.fileInput, side.removeZip);
       side.dropTarget.classList.remove("is-dragging");
     }
   }
@@ -660,13 +661,14 @@ export function createLatexChangeMarkerClient(root, options = {}) {
     ["original", original],
     ["revised", revised],
   ]) {
+    bindZipRemoval(elements.removeZip, elements.fileInput);
     elements.urlInput.addEventListener("input", () => {
       if (elements.urlInput.value) clearOtherSource(elements, "url");
-      showZipSelection(elements.zipSelection, elements.fileInput);
+      showZipSelection(elements.zipSelection, elements.fileInput, elements.removeZip);
     });
     elements.fileInput.addEventListener("change", () => {
       if (elements.fileInput.files?.length) clearOtherSource(elements, "file");
-      showZipSelection(elements.zipSelection, elements.fileInput);
+      showZipSelection(elements.zipSelection, elements.fileInput, elements.removeZip);
       zipGuides.get(elements).update();
     });
     for (const type of ["dragenter", "dragover"]) {
@@ -689,7 +691,7 @@ export function createLatexChangeMarkerClient(root, options = {}) {
         transfer.items.add(file);
         elements.fileInput.files = transfer.files;
         clearOtherSource(elements, "file");
-        showZipSelection(elements.zipSelection, elements.fileInput);
+        showZipSelection(elements.zipSelection, elements.fileInput, elements.removeZip);
         zipGuides.get(elements).update();
       } catch {
         elements.fileInput.click();

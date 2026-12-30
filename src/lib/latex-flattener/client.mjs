@@ -6,7 +6,7 @@ import {
   SafeRelayImportError,
 } from "../latex-tools/source-loader.mjs";
 import { attachOverleafZipGuide } from "../latex-tools/overleaf-zip-guide.mjs";
-import { showZipSelection } from "../latex-tools/zip-selection.mjs";
+import { bindZipRemoval, showZipSelection } from "../latex-tools/zip-selection.mjs";
 
 export { normalizePublicOverleafViewUrl, relayFailureMessage };
 
@@ -74,6 +74,7 @@ export function createLatexFlattenerClient(root, options = {}) {
   const relayNotice = query(root, "[data-relay-notice]");
   const fileInput = query(root, "#project-zip");
   const zipSelection = query(root, "[data-zip-selection]");
+  const removeZip = query(root, "[data-remove-zip]");
   const outputTitleInput = query(root, "#output-title");
   const renameMainInput = query(root, "#rename-main");
   const dropTarget = query(root, "[data-drop-target]");
@@ -139,7 +140,7 @@ export function createLatexFlattenerClient(root, options = {}) {
     revokeDownload();
     activeInputType = "";
     clearSourceInputs(urlInput, fileInput, outputTitleInput);
-    showZipSelection(zipSelection, fileInput);
+    showZipSelection(zipSelection, fileInput, removeZip);
     renameMainInput.checked = false;
     zipGuide.update();
     rootOptions.replaceChildren();
@@ -404,9 +405,10 @@ export function createLatexFlattenerClient(root, options = {}) {
   }
 
   importButton.addEventListener("click", startProject);
+  bindZipRemoval(removeZip, fileInput);
   urlInput.addEventListener("input", () => {
     if (urlInput.value) fileInput.value = "";
-    showZipSelection(zipSelection, fileInput);
+    showZipSelection(zipSelection, fileInput, removeZip);
   });
   outputTitleInput.addEventListener("input", () => {
     const hasTitle = Boolean(outputTitleInput.value.trim());
@@ -421,7 +423,7 @@ export function createLatexFlattenerClient(root, options = {}) {
 
   fileInput.addEventListener("change", () => {
     if (fileInput.files?.length) urlInput.value = "";
-    showZipSelection(zipSelection, fileInput);
+    showZipSelection(zipSelection, fileInput, removeZip);
     zipGuide.update();
   });
 

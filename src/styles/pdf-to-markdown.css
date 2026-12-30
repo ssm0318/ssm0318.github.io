@@ -90,15 +90,8 @@
   opacity: 0.62;
 }
 
-#pdf-source {
-  width: 100%;
-  color: var(--tools-muted);
-  font: inherit;
-  font-size: 0.8rem;
-}
-
 .pdf-privacy {
-  grid-row: 3 / span 2;
+  grid-row: 3;
   grid-column: 2;
   align-self: stretch;
   padding: 0.8rem;
@@ -138,6 +131,11 @@
   font-size: 0.72rem;
   line-height: 1.4;
   overflow-wrap: anywhere;
+}
+
+.pdf-convert-button {
+  grid-column: 1 / -1;
+  justify-self: start;
 }
 
 .pdf-progress,

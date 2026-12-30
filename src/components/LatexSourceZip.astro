@@ -9,4 +9,7 @@ const { id } = Astro.props;
   <span>Choose a source ZIP</span>
   <small id={`${id}-hint`}>or drop it here · up to 100 MiB</small>
 </label>
-<p class="latex-zip-selection" data-zip-selection role="status" hidden></p>
+<div class="tools-file-row" hidden>
+  <p class="latex-zip-selection" data-zip-selection role="status" hidden></p>
+  <button class="tools-file-remove" data-remove-zip type="button" hidden>Remove</button>
+</div>
